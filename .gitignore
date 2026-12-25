@@ -1,0 +1,19 @@
+# Build output
+output/
+bin/
+obj/
+
+# Test artifacts
+tests/results/
+TestResults.xml
+coverage/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Local-only scratch
+*.local.ps1
+.env

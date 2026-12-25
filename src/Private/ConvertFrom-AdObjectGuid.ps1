@@ -1,0 +1,21 @@
+#Requires -Version 7.4
+<#
+.SYNOPSIS
+    Converts a raw 16-byte objectGuid to a System.Guid.
+#>
+function ConvertFrom-AdObjectGuid {
+    [CmdletBinding()]
+    [OutputType([System.Guid])]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [Alias('objectGuid')]
+        [AllowEmptyCollection()]
+        [byte[]]$ObjectGuid
+    )
+    process {
+        if ($ObjectGuid.Count -ne 16) {
+            throw (ConvertTo-IdEntityErrorRecord -Message ('Invalid objectGuid: expected 16 bytes, got {0}.' -f $ObjectGuid.Count) -ErrorId 'IdEntityInvalidGuidLength' -Category InvalidData -TargetObject $ObjectGuid)
+        }
+        [System.Guid]::new($ObjectGuid)
+    }
+}
