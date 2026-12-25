@@ -21,10 +21,11 @@
     TypesToProcess              = @()
     RequiredAssemblies          = @()
     # Microsoft.Graph / Microsoft.Entra are OPTIONAL and intentionally NOT
-    # listed here: the AD (LDAP) half must work without them installed. The
-    # Entra cmdlets detect their absence and prompt to install on demand.
+    # listed in RequiredModules: the AD (LDAP) half must work without them
+    # installed. The Entra cmdlets detect their absence and prompt to install
+    # on demand. (ExternalModuleDependencies is only valid inside
+    # RequiredModules entries, so it is not used here.)
     RequiredModules             = @()
-    ExternalModuleDependencies  = @('Microsoft.Graph', 'Microsoft.Entra')
     CompatiblePSEditions        = @('Core')
     PrivateData                 = @{
         PSData = @{

@@ -25,21 +25,39 @@ Describe 'Get-AdUserAccountControlFlags' {
     }
 
     It 'decodes 514 as disabled normal account (bit 2 + 512)' {
-        $result = InModuleScope -ModuleName IdEntity { Get-AdUserAccountControlFlags -UserAccountControl 514 }
-        $result.HasFlag([IdEntityUserAccountControl]::AccountDisable) | Should -BeTrue
-        $result.HasFlag([IdEntityUserAccountControl]::NormalAccount) | Should -BeTrue
+        $result = InModuleScope -ModuleName IdEntity {
+            $flags = Get-AdUserAccountControlFlags -UserAccountControl 514
+            @(
+                $flags.HasFlag([IdEntityUserAccountControl]::AccountDisable),
+                $flags.HasFlag([IdEntityUserAccountControl]::NormalAccount)
+            )
+        }
+        $result[0] | Should -BeTrue
+        $result[1] | Should -BeTrue
     }
 
     It 'decodes 66048 (512 + 65536) as a normal account with a non-expiring password' {
-        $result = InModuleScope -ModuleName IdEntity { Get-AdUserAccountControlFlags -UserAccountControl 66048 }
-        $result.HasFlag([IdEntityUserAccountControl]::NormalAccount) | Should -BeTrue
-        $result.HasFlag([IdEntityUserAccountControl]::DontExpirePassword) | Should -BeTrue
+        $result = InModuleScope -ModuleName IdEntity {
+            $flags = Get-AdUserAccountControlFlags -UserAccountControl 66048
+            @(
+                $flags.HasFlag([IdEntityUserAccountControl]::NormalAccount),
+                $flags.HasFlag([IdEntityUserAccountControl]::DontExpirePassword)
+            )
+        }
+        $result[0] | Should -BeTrue
+        $result[1] | Should -BeTrue
     }
 
-    It 'decodes a typical computer account 4098 (8192 + 2)' {
-        $result = InModuleScope -ModuleName IdEntity { Get-AdUserAccountControlFlags -UserAccountControl 4098 }
-        $result.HasFlag([IdEntityUserAccountControl]::WorkstationTrustAccount) | Should -BeTrue
-        $result.HasFlag([IdEntityUserAccountControl]::AccountDisable) | Should -BeTrue
+    It 'decodes a typical computer account 4098 (0x1002 = WorkstationTrustAccount + AccountDisable)' {
+        $result = InModuleScope -ModuleName IdEntity {
+            $flags = Get-AdUserAccountControlFlags -UserAccountControl 4098
+            @(
+                $flags.HasFlag([IdEntityUserAccountControl]::WorkstationTrustAccount),
+                $flags.HasFlag([IdEntityUserAccountControl]::AccountDisable)
+            )
+        }
+        $result[0] | Should -BeTrue
+        $result[1] | Should -BeTrue
     }
 
     It 'decodes 0 without throwing' {

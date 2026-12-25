@@ -8,7 +8,8 @@ function ConvertFrom-AdObjectGuid {
     [OutputType([System.Guid])]
     param(
         [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
-        [Alias('objectGuid')]
+        # NOTE: no Alias here - an alias differing only by case from the
+        # parameter name (objectGuid vs ObjectGuid) is a binding conflict.
         [AllowEmptyCollection()]
         [byte[]]$ObjectGuid
     )

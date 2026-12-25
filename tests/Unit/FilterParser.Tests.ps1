@@ -94,7 +94,7 @@ Describe 'ConvertTo-IdEntityLdapFilter' {
             @{ Filter = "Name -eq 'a' -or Name -eq 'b' -or Name -eq 'c'"
                Expected = '(|(name=a)(name=b)(name=c))' }
             @{ Filter = "-not (Enabled -eq `$false)"
-               Expected = '(!(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' }
+               Expected = '(!(userAccountControl:1.2.840.113556.1.4.803:=2))' }
         ) {
             $result = InModuleScope -ModuleName IdEntity -Parameters @{ Filter = $_.Filter } {
                 param($Filter)
@@ -113,9 +113,9 @@ Describe 'ConvertTo-IdEntityLdapFilter' {
         It '<Filter> => <Expected>' -ForEach @(
             @{ Filter = "Name -eq 'a*b'";              Expected = '(name=a\2ab)' }
             @{ Filter = "Name -eq 'a(b)c'";            Expected = '(name=a\28b\29c)' }
-            @{ Filter = "Name -eq 'back\\slash'";      Expected = '(name=back\5cslash)' }
+            @{ Filter = 'Name -eq ''back\slash''';     Expected = '(name=back\5cslash)' }
             @{ Filter = "Name -like 'a?c*'";           Expected = '(name=a*c*)' }
-            @{ Filter = "Name -eq '' (paren'";         Expected = '(name=\20\28paren)' }
+            @{ Filter = "Name -eq ' (paren'";           Expected = '(name=\20\28paren)' }
         ) {
             $result = InModuleScope -ModuleName IdEntity -Parameters @{ Filter = $_.Filter } {
                 param($Filter)
@@ -126,7 +126,7 @@ Describe 'ConvertTo-IdEntityLdapFilter' {
 
         It "accepts single-quote doubling inside values" {
             $result = InModuleScope -ModuleName IdEntity { ConvertTo-IdEntityLdapFilter -Filter "Name -eq 'O''Brien'" }
-            $result | Should -BeExactly '(name=OBrien)' -Because "the doubled '' unescapes to a literal single quote"
+            $result | Should -BeExactly "(name=O'Brien)" -Because "the doubled '' unescapes to a literal single quote"
         }
     }
 
@@ -177,7 +177,7 @@ Describe 'ConvertTo-IdEntityLdapEscapedString' {
         @{ Value = 'paren(open)';        PreserveWildcards = $false; Expected = 'paren\28open\29' }
         @{ Value = ' trailing ';         PreserveWildcards = $false; Expected = '\20trailing\20' }
         @{ Value = '';                   PreserveWildcards = $false; Expected = '' }
-        @{ Value = 'tab`tx';             PreserveWildcards = $false; Expected = "tab\09x" }
+        @{ Value = "tab`tx";                  PreserveWildcards = $false; Expected = "tab\09x" }
     ) {
         $result = InModuleScope -ModuleName IdEntity -Parameters @{ Value = $_.Value; KeepWildcards = $_.PreserveWildcards } {
             param($Value, $KeepWildcards)

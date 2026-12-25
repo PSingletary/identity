@@ -72,8 +72,8 @@ enum IdEntityUserAccountControl {
     TempDuplicateAccount          = 256
     NormalAccount                 = 512
     InterdomainTrustAccount       = 2048
-    WorkstationTrustAccount       = 8192
-    ServerTrustAccount            = 32768
+    WorkstationTrustAccount       = 4096
+    ServerTrustAccount            = 8192
     DontExpirePassword            = 65536
     MnsLogonAccount               = 131072
     SmartcardRequired             = 262144
@@ -243,7 +243,7 @@ class IdEntityFilterParser {
                 $mustEscape = $isEdgeSpace
             }
             if ($mustEscape) {
-                [void]$builder.Append('\').Append($code.ToString('X2'))
+                [void]$builder.Append('\').Append($code.ToString('x2'))
             }
             else {
                 [void]$builder.Append($char)
@@ -267,13 +267,15 @@ class IdEntityFilterParser {
             $pattern,
             [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor
             [System.Text.RegularExpressions.RegexOptions]::IgnorePatternWhitespace)
-        $tokens = [System.Collections.Generic.List[IdEntityFilterToken]]::new()
-        $position = 0
-        while ($position -lt $FilterText.Length) {
-            $match = $regex.Match($FilterText, $position)
-            if (-not $match.Success -or $match.Index -ne $position) {
-                $tail = $FilterText.Substring($position, [System.Math]::Min(20, $FilterText.Length - $position))
-                throw [System.ArgumentException]::new(("Unable to parse filter at position {0}: '{1}'." -f $position, $tail))
+        # NOTE: locals here are deliberately NOT named $tokens/$position -
+        # inside PowerShell class methods those bind to the class members.
+        $tokenList = [System.Collections.Generic.List[IdEntityFilterToken]]::new()
+        $scanIndex = 0
+        while ($scanIndex -lt $FilterText.Length) {
+            $match = $regex.Match($FilterText, $scanIndex)
+            if (-not $match.Success -or $match.Index -ne $scanIndex) {
+                $tail = $FilterText.Substring($scanIndex, [System.Math]::Min(20, $FilterText.Length - $scanIndex))
+                throw [System.ArgumentException]::new(("Unable to parse filter at position {0}: '{1}'." -f $scanIndex, $tail))
             }
             if (-not $match.Groups['whitespace'].Success) {
                 $kind = $null
@@ -283,14 +285,14 @@ class IdEntityFilterParser {
                         break
                     }
                 }
-                $tokens.Add([IdEntityFilterToken]::new($kind, $match.Groups[$kind].Value))
+                $tokenList.Add([IdEntityFilterToken]::new($kind, $match.Groups[$kind].Value))
             }
-            $position = $match.Index + $match.Length
+            $scanIndex = $match.Index + $match.Length
         }
-        if ($tokens.Count -eq 0) {
+        if ($tokenList.Count -eq 0) {
             throw [System.ArgumentException]::new('Filter is empty.')
         }
-        return $tokens
+        return $tokenList
     }
 
     static [string] ToLdapFilter([object]$Filter, [System.Collections.Generic.Dictionary[string, IdEntityFilterProperty]]$PropertyMap) {
@@ -302,8 +304,8 @@ class IdEntityFilterParser {
         if ([string]::IsNullOrWhiteSpace($text)) {
             throw [System.ArgumentException]::new('Filter is empty.')
         }
-        $tokens = [IdEntityFilterParser]::Tokenize($text)
-        $parser = [IdEntityFilterParser]::new($tokens, $PropertyMap)
+        $tokenList = [IdEntityFilterParser]::Tokenize($text)
+        $parser = [IdEntityFilterParser]::new($tokenList, $PropertyMap)
         $result = $parser.ParseOr()
         if (-not $parser.AtEnd()) {
             $next = $parser.Peek()
@@ -544,6 +546,9 @@ class IdEntityFilterParser {
                 throw [System.ArgumentException]::new(("Operator '{0}' is not supported." -f $OperatorToken.Value))
             }
         }
+        # Unreachable: every operator above returns or throws. Required so the
+        # class compiler can verify all code paths of this [string] method.
+        throw [System.ArgumentException]::new(('Unhandled operator comparison for property {0}.' -f $propertyName))
     }
 }
 
