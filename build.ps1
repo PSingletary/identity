@@ -109,7 +109,7 @@ if (-not $SkipAnalyzer -and (Get-Module -ListAvailable -Name PSScriptAnalyzer)) 
         $findings | Select-Object RuleName, Severity, ScriptName, Line, Message | Format-Table -AutoSize
     }
     else {
-        Write-Information -MessageData 'ScriptAnalyzer: clean at Information severity.'
+        Write-Output 'ScriptAnalyzer: clean at Information severity.'
     }
 }
 
@@ -117,4 +117,4 @@ if ($RunTests) {
     & (Join-Path -Path $PSScriptRoot -ChildPath 'tests/run-tests.ps1')
 }
 
-Write-Information -MessageData ("Built IdEntity $moduleVersion -> $outputModuleDirectory ({0} private + {1} public function files)." -f $privateFiles.Count, $publicFiles.Count)
+Write-Output ("Built IdEntity $moduleVersion -> $outputModuleDirectory ({0} private + {1} public function files)." -f $privateFiles.Count, $publicFiles.Count)
