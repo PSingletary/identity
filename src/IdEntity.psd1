@@ -17,7 +17,7 @@
     # (Public/*.ps1 basenames only) define the exported surface; build.ps1
     # rewrites this to the explicit function list in the shipped manifest.
     FunctionsToExport           = @('*')
-    FormatsToProcess            = @()
+    FormatsToProcess            = @('IdEntity.Formats.ps1xml')
     TypesToProcess              = @()
     RequiredAssemblies          = @()
     # Microsoft.Graph / Microsoft.Entra are OPTIONAL and intentionally NOT

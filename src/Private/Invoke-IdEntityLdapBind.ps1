@@ -64,19 +64,27 @@ function Invoke-IdEntityLdapBind {
                 }
             }
         }
-        catch [System.DirectoryServices.Protocols.LdapException] {
-            # LdapException.ErrorCode IS the raw LDAP wire code (e.g. 49, 52).
-            # Do NOT route through the .NET ResultCode enum: the Unix
-            # implementation carries sequential indices, not wire codes.
-            $wireCode = $_.Exception.ErrorCode
-            $friendly = Get-IdEntityLdapResultMessage -ResultCode $wireCode
-            $wrapped = [IdEntityLdapException]::new(("LDAP bind failed (result code {0}): {1}" -f $wireCode, $friendly), $_.Exception)
-            $wrapped.ResultCode = $wireCode
-            $wrapped.ServerName = $Server
-            throw (ConvertTo-IdEntityErrorRecord -Message $wrapped.Message -ErrorId 'IdEntityLdapError' -Category ConnectionError -TargetObject $Server)
+        catch [System.DirectoryServices.Protocols.DirectoryOperationException] {
+            throw (ConvertTo-IdEntityErrorRecord -Message ("The directory server rejected the request: {0}" -f $_.Exception.Message) -ErrorId 'IdEntityDirectoryError' -Category InvalidOperation -TargetObject $Server)
         }
         catch [System.TimeoutException] {
             throw (ConvertTo-IdEntityErrorRecord -Message ("LDAP bind to '{0}' timed out. The server may be unreachable or the port wrong; raise OperationTimeoutSeconds via -SessionOption if needed." -f $Server) -ErrorId 'IdEntityLdapTimeout' -Category ConnectionError -TargetObject $Server)
+        }
+        catch {
+            # PowerShell can wrap the underlying LdapException in runtime
+            # wrappers (MethodInvocationException / ScriptMethodRuntimeException);
+            # walk the chain so no LDAP failure escapes the mapping.
+            $ldapError = $_.Exception
+            while ($null -ne $ldapError -and $ldapError -isnot [System.DirectoryServices.Protocols.LdapException]) {
+                $ldapError = $ldapError.InnerException
+            }
+            if ($null -eq $ldapError) { throw }
+            $wireCode = $ldapError.ErrorCode
+            $friendly = Get-IdEntityLdapResultMessage -ResultCode $wireCode
+            $wrapped = [IdEntityLdapException]::new(("LDAP bind failed (result code {0}): {1}" -f $wireCode, $friendly), $ldapError)
+            $wrapped.ResultCode = $wireCode
+            $wrapped.ServerName = $Server
+            throw (ConvertTo-IdEntityErrorRecord -Message $wrapped.Message -ErrorId 'IdEntityLdapError' -Category ConnectionError -TargetObject $Server)
         }
     }
 }
