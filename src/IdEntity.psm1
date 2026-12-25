@@ -27,11 +27,15 @@ Set-StrictMode -Version 3.0
 
 class IdEntityLdapException : System.Exception {
     <#
-        Wraps an LDAP failure with the .NET LdapConnection result code, the
-        server that was contacted, and the DN the operation targeted, so
-        cmdlets can raise actionable errors.
+        Wraps an LDAP failure with the raw LDAP result code (RFC 4511 wire
+        code, e.g. 49 invalid credentials, 52 unavailable), the server that
+        was contacted, and the DN the operation targeted.
+
+        NOTE: the numeric value is deliberately NOT the .NET ResultCode enum -
+        the Unix implementation of that enum carries sequential indices
+        (e.g. Unavailable = 28), not the wire codes (52).
     #>
-    [System.DirectoryServices.Protocols.ResultCode]$ResultCode
+    [int]$ResultCode = 0
     [string]$ServerName
     [string]$DistinguishedName
 
@@ -551,6 +555,47 @@ class IdEntityFilterParser {
         throw [System.ArgumentException]::new(('Unhandled operator comparison for property {0}.' -f $propertyName))
     }
 }
+
+# =============================================================================
+# AD session types & module-level session pool
+# =============================================================================
+
+class IdEntityAdSessionOption {
+    <#
+        Advanced per-session settings passed via Connect-AdDirectory
+        -SessionOption (hashtable or an instance of this class).
+    #>
+    [int]$OperationTimeoutSeconds = 30
+    [int]$PageSize = 1000
+    [System.DirectoryServices.Protocols.ReferralChasingOptions]$ReferralChasing = [System.DirectoryServices.Protocols.ReferralChasingOptions]::None
+    # Ignored on Unix: .NET's Unix LdapSessionOptions does not allow setting the
+    # certificate validation callback / TrustedCertificatesDirectory pre-connect.
+    # macOS/Linux users must trust the CA in the SYSTEM trust store instead.
+    [string]$CertificateAuthorityPath = ''
+    [bool]$SkipCertificateValidation = $false
+}
+
+class IdEntityTlsAttempt {
+    <#
+        One connection attempt within a TLS plan: Mode is the resolved TLS mode
+        (Ldaps/StartTls/None), with the port and flags to use.
+    #>
+    [string]$Mode
+    [int]$Port
+    [bool]$UseSsl
+    [bool]$UseStartTls
+
+    IdEntityTlsAttempt([string]$mode, [int]$port, [bool]$useSsl, [bool]$useStartTls) {
+        $this.Mode = $mode
+        $this.Port = $port
+        $this.UseSsl = $useSsl
+        $this.UseStartTls = $useStartTls
+    }
+}
+
+# Session pool: key "server:port:authtype:username" -> session record.
+$script:IdEntityAdSessions = @{}
+$script:IdEntityDefaultAdSessionKey = $null
 
 # --- IdEntity: static module code END ---
 

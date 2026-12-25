@@ -31,16 +31,16 @@ Describe 'ConvertTo-IdEntityErrorRecord' {
 }
 
 Describe 'IdEntityLdapException' {
-    It 'carries the LDAP result code, server, and DN' {
+    It 'carries the raw LDAP wire result code, server, and DN' {
         $exception = InModuleScope -ModuleName IdEntity {
             $e = [IdEntityLdapException]::new('LDAP unavailable')
-            $e.ResultCode = [System.DirectoryServices.Protocols.ResultCode]::Unavailable
+            $e.ResultCode = 52   # RFC 4511 wire code for unavailable (NOT the .NET enum index)
             $e.ServerName = 'dc01.corp.example.com'
             $e.DistinguishedName = 'CN=jdoe,OU=Users,DC=corp,DC=example,DC=com'
             $e
         }
         $exception.Message | Should -Be 'LDAP unavailable'
-        $exception.ResultCode.ToString() | Should -Be 'Unavailable'
+        $exception.ResultCode | Should -Be 52
         $exception.ServerName | Should -Be 'dc01.corp.example.com'
         $exception.DistinguishedName | Should -Be 'CN=jdoe,OU=Users,DC=corp,DC=example,DC=com'
     }
