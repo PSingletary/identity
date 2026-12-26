@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function New-IdEntityCertificateValidator {
 <#
 .SYNOPSIS
     Builds the VerifyServerCertificateCallback delegate used for LDAPS/StartTLS
@@ -17,7 +19,6 @@
     macOS/Linux, trust the CA in the SYSTEM trust store instead, e.g.:
       security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ca.pem
 #>
-function New-IdEntityCertificateValidator {
     [CmdletBinding()]
     [OutputType([System.DirectoryServices.Protocols.VerifyServerCertificateCallback])]
     param(

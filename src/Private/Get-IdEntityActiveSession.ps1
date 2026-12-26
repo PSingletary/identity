@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-IdEntityActiveSession {
 <#
 .SYNOPSIS
     Resolves the AD session a cmdlet should use: the -Session parameter value
@@ -8,7 +10,6 @@
     Throws an actionable error when no session exists (the caller has not run
     Connect-AdDirectory yet).
 #>
-function Get-IdEntityActiveSession {
     [CmdletBinding()]
     [OutputType([pscustomobject])]
     param(

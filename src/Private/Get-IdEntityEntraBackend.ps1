@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-IdEntityEntraBackend {
 <#
 .SYNOPSIS
     Resolves which Entra backend (Microsoft.Graph primary, Microsoft.Entra
@@ -18,7 +20,6 @@
     -Import loads the backend module into the session on first use.
     Returns a hashtable: @{ ModuleName; Type; Connected; ConnectedAtUtc }.
 #>
-function Get-IdEntityEntraBackend {
     [CmdletBinding()]
     param(
         [switch]$UseEntraModule,

@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function ConvertTo-IdEntityLdapFilter {
 <#
 .SYNOPSIS
     Converts an RSAT ActiveDirectory-style -Filter expression to an RFC 4515
@@ -31,7 +33,6 @@
     ConvertTo-IdEntityLdapFilter -Filter "Name -like 'j*' -and Enabled -eq `$true"
     # -> (&(name=j*)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))
 #>
-function ConvertTo-IdEntityLdapFilter {
     [CmdletBinding()]
     [OutputType([string])]
     param(

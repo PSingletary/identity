@@ -1,9 +1,10 @@
 #Requires -Version 7.4
+
+function Invoke-IdEntityLdapModify {
 <#
 .SYNOPSIS
     Sends a ModifyRequest with the given DirectoryAttributeModification list.
 #>
-function Invoke-IdEntityLdapModify {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

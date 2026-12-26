@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function New-AdComputer {
 <#
 .SYNOPSIS
     Creates an Active Directory computer account.
@@ -9,10 +11,28 @@
     from the session's domain (the naming context converted to DNS form) when
     not given.
 
+.PARAMETER Name
+    The common name (CN) / relative distinguished name of the new object.
+.PARAMETER SamAccountName
+    The pre-Windows-2000 logon name (sAMAccountName). Defaults to Name when
+    omitted.
+.PARAMETER DNSHostName
+    The computer's fully qualified domain name, written to the dNSHostName
+    attribute.
+.PARAMETER Description
+    The value written to the description attribute.
+.PARAMETER Path
+    The Distinguished Name of the OU or container in which the object is
+    created.
+.PARAMETER OtherAttributes
+    Hashtable of raw LDAP attribute names and values written at creation
+    time, for example @{ description = 'lab'; objectSid = $byteArray }.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     New-AdComputer -Name 'PC1' -Path 'OU=Computers,DC=corp,DC=example,DC=com'
 #>
-function New-AdComputer {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     [OutputType('IdEntity.AdComputer')]
     param(

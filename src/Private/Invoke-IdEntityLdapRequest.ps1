@@ -1,11 +1,12 @@
 #Requires -Version 7.4
+
+function Invoke-IdEntityLdapRequest {
 <#
 .SYNOPSIS
     Sends a DirectoryRequest over a session's connection, transparently
     reconnecting once when the server reports 0x51 (unavailable), and maps
     failures to actionable IdEntity errors.
 #>
-function Invoke-IdEntityLdapRequest {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

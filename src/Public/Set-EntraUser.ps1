@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Set-EntraUser {
 <#
 .SYNOPSIS
     Updates an Entra ID user (Update-MgUser via the active backend).
@@ -7,10 +9,37 @@
     Only the parameters actually provided are sent; -OtherProperties merges
     arbitrary additional user attributes (e.g. @{ jobTitle = 'IT'; city = 'Austin' }).
 
+.PARAMETER Identity
+    The Entra object this command acts on: a user, group, or service
+    principal identified by UPN, displayName, or objectId (GUID).
+.PARAMETER DisplayName
+    The display name of the new object.
+.PARAMETER GivenName
+    The Graph givenName property of the user.
+.PARAMETER Surname
+    The Graph surname property of the user.
+.PARAMETER JobTitle
+    The Graph jobTitle property of the user.
+.PARAMETER Department
+    The Graph department property of the user.
+.PARAMETER StreetAddress
+    The Graph streetAddress property of the user.
+.PARAMETER City
+    The Graph city property of the user.
+.PARAMETER State
+    The Graph state property of the user.
+.PARAMETER PostalCode
+    The Graph postalCode property of the user.
+.PARAMETER MobilePhone
+    The Graph mobilePhone property of the user.
+.PARAMETER AccountEnabled
+    Enable or disable the account for sign-in.
+.PARAMETER OtherProperties
+    Hashtable of additional Graph properties set on the object, for example
+    @{ jobTitle = 'Analyst' }.
 .EXAMPLE
     Set-EntraUser -Identity jdoe@corp.example.com -DisplayName 'John Q. Doe'
 #>
-function Set-EntraUser {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory, Position = 0)]

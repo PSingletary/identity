@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-AdRootDSE {
 <#
 .SYNOPSIS
     Gets the rootDSE of the connected domain controller.
@@ -9,11 +11,13 @@
     domainControllerFunctionality, supportedLDAPVersions, dnsHostName,
     currentTime, and every other attribute the server publishes.
 
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Connect-AdDirectory -Domain corp.example.com
     Get-AdRootDSE | Select-Object defaultNamingContext, supportedSASLMechanisms
 #>
-function Get-AdRootDSE {
     [CmdletBinding()]
     [OutputType('IdEntity.AdRootDSE')]
     param(

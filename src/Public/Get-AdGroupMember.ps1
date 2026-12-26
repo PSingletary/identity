@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-AdGroupMember {
 <#
 .SYNOPSIS
     Gets the members of an Active Directory group.
@@ -17,13 +19,21 @@
     AdComputer) with Name, SamAccountName, DistinguishedName, ObjectClass,
     ObjectGUID, ObjectSID.
 
+.PARAMETER Identity
+    The AD group whose members are listed. Accepts a Distinguished Name,
+    GUID, SID, or sAMAccountName.
+.PARAMETER Recursive
+    Expand nested group membership transitively using the LDAP
+    matching-rule-in-chain control (OID 1.2.840.113556.1.4.1941).
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Get-AdGroupMember -Identity 'Domain Admins'
 
 .EXAMPLE
     Get-AdGroupMember -Identity 'Lab Users' -Recursive
 #>
-function Get-AdGroupMember {
     [CmdletBinding()]
     [OutputType('IdEntity.AdUser', 'IdEntity.AdGroup', 'IdEntity.AdComputer', 'IdEntity.AdObject')]
     param(

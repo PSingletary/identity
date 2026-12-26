@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Remove-AdGroupMember {
 <#
 .SYNOPSIS
     Removes members from an Active Directory group.
@@ -8,10 +10,18 @@
     (sAMAccountName, DN, GUID, or SID), each resolved to its DN, then removed
     with a single 'member' attribute Delete modification.
 
+.PARAMETER Identity
+    The AD group the members are removed from. Accepts a Distinguished Name,
+    GUID, SID, or sAMAccountName.
+.PARAMETER Members
+    The accounts removed from the group: Distinguished Names,
+    sAMAccountNames, SIDs, or GUIDs.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Remove-AdGroupMember -Identity 'Lab Users' -Members jdoe -Confirm:$false
 #>
-function Remove-AdGroupMember {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory, Position = 0)]

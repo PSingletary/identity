@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-EntraSignInLog {
 <#
 .SYNOPSIS
     Gets Entra ID sign-in audit log entries (Get-MgAuditLogSignIn via the
@@ -10,10 +12,16 @@
     through everything matching. Requires AuditLog.Read.All / the
     'Audit Reader' role.
 
+.PARAMETER Filter
+    OData filter over sign-in log entries, for example "userPrincipalName eq
+    'jdoe@corp.example.com'".
+.PARAMETER Top
+    Maximum number of sign-in entries to return.
+.PARAMETER All
+    Return every page of results instead of the first page.
 .EXAMPLE
     Get-EntraSignInLog -Filter "status/errorCode eq 50053" -Top 100
 #>
-function Get-EntraSignInLog {
     [CmdletBinding()]
     param(
         [string]$Filter,

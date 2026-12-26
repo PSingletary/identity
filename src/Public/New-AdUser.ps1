@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function New-AdUser {
 <#
 .SYNOPSIS
     Creates an Active Directory user.
@@ -12,10 +14,39 @@
     -Name becomes the CN; -SamAccountName defaults to -Name; -Path defaults
     to the domain naming context.
 
+.PARAMETER Name
+    The common name (CN) / relative distinguished name of the new object.
+.PARAMETER SamAccountName
+    The pre-Windows-2000 logon name (sAMAccountName). Defaults to Name when
+    omitted.
+.PARAMETER AccountPassword
+    PSCredential whose password becomes the account password. UTF-16LE
+    encoded per KB269190 and written only over LDAPS or a Kerberos-sealed
+    connection.
+.PARAMETER GivenName
+    The value written to the givenName attribute.
+.PARAMETER Surname
+    The value written to the sn attribute.
+.PARAMETER DisplayName
+    The value written to the displayName attribute.
+.PARAMETER Description
+    The value written to the description attribute.
+.PARAMETER EmailAddress
+    The value written to the mail attribute.
+.PARAMETER UserPrincipalName
+    The value written to the userPrincipalName attribute.
+.PARAMETER Path
+    The Distinguished Name of the OU or container in which the object is
+    created.
+.PARAMETER OtherAttributes
+    Hashtable of raw LDAP attribute names and values written at creation
+    time, for example @{ description = 'lab'; objectSid = $byteArray }.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     New-AdUser -Name 'John Doe' -SamAccountName jdoe -AccountPassword (Read-Host -AsSecureString) -Path 'OU=Users,DC=corp,DC=example,DC=com'
 #>
-function New-AdUser {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     [OutputType('IdEntity.AdUser')]
     param(

@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function New-EntraUser {
 <#
 .SYNOPSIS
     Creates an Entra ID user (New-MgUser via the active backend).
@@ -11,10 +13,24 @@
     -OtherProperties merges additional user properties into the request
     (e.g. @{ jobTitle = 'Lab' }; strings/ints/bools pass through).
 
+.PARAMETER DisplayName
+    The display name of the new object.
+.PARAMETER UserPrincipalName
+    The user principal name (sign-in name) of the new user, e.g.
+    jdoe@corp.example.com.
+.PARAMETER MailNickname
+    The mail nickname (alias) of the new object.
+.PARAMETER Password
+    The initial password for the new user. Held in memory only; never
+    written to logs.
+.PARAMETER ForceChangePasswordNextSignIn
+    Require the user to change the password at first sign-in.
+.PARAMETER OtherProperties
+    Hashtable of additional Graph properties set on the object, for example
+    @{ jobTitle = 'Analyst' }.
 .EXAMPLE
     New-EntraUser -DisplayName 'John Doe' -UserPrincipalName jdoe@corp.example.com -Password $sec -MailNickname jdoe
 #>
-function New-EntraUser {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory)]

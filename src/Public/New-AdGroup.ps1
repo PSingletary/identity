@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function New-AdGroup {
 <#
 .SYNOPSIS
     Creates an Active Directory group.
@@ -9,10 +11,32 @@
     -SamAccountName defaults to -Name; -Path defaults to the domain naming
     context; -OtherAttributes adds raw attributes.
 
+.PARAMETER Name
+    The common name (CN) / relative distinguished name of the new object.
+.PARAMETER SamAccountName
+    The pre-Windows-2000 logon name (sAMAccountName). Defaults to Name when
+    omitted.
+.PARAMETER GroupScope
+    DomainLocal, Global, or Universal.
+.PARAMETER GroupCategory
+    Security or Distribution.
+.PARAMETER Description
+    The value written to the description attribute.
+.PARAMETER Path
+    The Distinguished Name of the OU or container in which the object is
+    created.
+.PARAMETER Members
+    Initial members added to the group right after creation: Distinguished
+    Names, sAMAccountNames, SIDs, or GUIDs.
+.PARAMETER OtherAttributes
+    Hashtable of raw LDAP attribute names and values written at creation
+    time, for example @{ description = 'lab'; objectSid = $byteArray }.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     New-AdGroup -Name 'Lab Users' -GroupScope Global -GroupCategory Security
 #>
-function New-AdGroup {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     [OutputType('IdEntity.AdGroup')]
     param(

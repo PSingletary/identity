@@ -1,11 +1,12 @@
 #Requires -Version 7.4
+
+function Get-IdEntityDefaultNamingContext {
 <#
 .SYNOPSIS
     Returns the default naming context (e.g. DC=corp,DC=example,DC=com) for a
     session, fetching it from the rootDSE once and caching it on the session
     record.
 #>
-function Get-IdEntityDefaultNamingContext {
     [CmdletBinding()]
     [OutputType([string])]
     param(

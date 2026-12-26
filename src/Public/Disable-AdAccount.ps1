@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Disable-AdAccount {
 <#
 .SYNOPSIS
     Disables an Active Directory account (user or computer).
@@ -6,10 +8,17 @@
 .DESCRIPTION
     Read-modify-write of the ACCOUNTDISABLE bit (0x2) in userAccountControl;
     the current value is fetched first so unrelated flags are preserved.
+.PARAMETER Identity
+    The AD object this command acts on: a group for the group cmdlets, the
+    account for the user/computer cmdlets. Accepts a Distinguished Name,
+    object GUID, SID, or sAMAccountName, resolved the same way as the RSAT
+    ActiveDirectory module.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Disable-AdAccount -Identity jdoe
 #>
-function Disable-AdAccount {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory, Position = 0)]

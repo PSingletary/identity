@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-IdEntityAdObject {
 <#
 .SYNOPSIS
     Shared core behind Get-AdUser / Get-AdGroup / Get-AdComputer /
@@ -11,7 +13,6 @@
     and '*' for all attributes. $DefaultProperties is the type's default
     property set (always fetched, always present on the output object).
 #>
-function Get-IdEntityAdObject {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

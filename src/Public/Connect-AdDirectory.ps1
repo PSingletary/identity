@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Connect-AdDirectory {
 <#
 .SYNOPSIS
     Creates a cross-platform LDAP session to an Active Directory domain
@@ -35,13 +37,40 @@
     setting the callback pre-connect - import the CA into the SYSTEM trust
     store instead (see docs/AUTH-MATRIX.md).
 
+.PARAMETER Server
+    The domain controller to connect to, as a host name or URI (for example
+    dc01.corp.example.com). Omit to use the session or DNS SRV
+    auto-discovery.
+.PARAMETER Domain
+    The target AD domain for the connection.
+.PARAMETER Port
+    Override the LDAP port. Defaults to 389 (636 for Ldaps).
+.PARAMETER TlsMode
+    Channel security for the connection: Ldaps (implicit TLS on port 636),
+    StartTls (negotiated TLS upgrade on port 389), or None (plaintext; on
+    Unix, Negotiate is unavailable so Basic needs -AllowUnencrypted).
+.PARAMETER AuthType
+    Bind type: Negotiate (default) or Basic. Basic requires an encrypted
+    channel unless -AllowUnencrypted is passed.
+.PARAMETER Credential
+    The PSCredential used to bind to the directory. Simple binds carrying
+    this credential are only permitted over an encrypted channel (LDAPS or
+    StartTLS) unless -AllowUnencrypted is passed.
+.PARAMETER ClientCertificate
+    A TLS client certificate (X509Certificate2) presented for TLS
+    certificate-based authentication.
+.PARAMETER AllowUnencrypted
+    Explicitly permit a plaintext credential over an unencrypted channel.
+    Security hazard: the password travels in cleartext.
+.PARAMETER SessionOption
+    Advanced connection options from New-AdDirectorySessionOption, e.g.
+    timeouts and referral chasing.
 .EXAMPLE
     Connect-AdDirectory -Server dc01.corp.example.com -TlsMode Ldaps -AuthType Basic -Credential (Get-Credential)
 
 .EXAMPLE
     Connect-AdDirectory -Domain corp.example.com   # DNS SRV discovery + Negotiate via kinit ticket
 #>
-function Connect-AdDirectory {
     [CmdletBinding()]
     [OutputType('IdEntity.AdSession')]
     param(

@@ -102,6 +102,15 @@ Initial release: complete cross-platform AD (LDAP) CRUD plus the Entra ID
   against the `Public/` source basenames, explicit empty
   `CmdletsToExport`/`AliasesToExport`, `Test-ModuleManifest` validation,
   and the Gallery-required metadata fields.
+- **Full parameter documentation**: every one of the 236 declared
+  parameters across the 46 exported cmdlets carries a `.PARAMETER` entry
+  (RSAT semantics for AD, Graph semantics for Entra, session/TLS/auth
+  parameters documented per cmdlet). Help blocks live INSIDE the function
+  body - a file opening with `#Requires` breaks Get-Help association for
+  a before-function comment block, silently rendering metadata-only
+  help. Two new standards tests pin this: one asserts every declared
+  parameter is documented, one asserts Get-Help actually attaches the
+  descriptions (regression guard for the placement quirk).
 - **Repo hygiene**: `.editorconfig` (PoshCode layout rules) and
   `.gitattributes` (LF normalization for identical files across the
   macOS/Linux/Windows CI matrix).

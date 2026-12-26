@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-AdHybridUser {
 <#
 .SYNOPSIS
     Hybrid bridge: returns an on-prem AD user and its Entra ID counterpart
@@ -16,12 +18,18 @@
     When the Entra side is unavailable (not connected), the AD half is
     still returned with a warning and Entra = $null.
 
+.PARAMETER Identity
+    The AD account (Distinguished Name, GUID, SID, or sAMAccountName). Its
+    SID is matched against the Entra onPremisesSecurityIdentifier, falling
+    back to the userPrincipalName when no synced match exists.
+.PARAMETER Session
+    The IdEntity AD session used to read the on-premises half. Omit to use
+    the current default session (see Connect-AdDirectory).
 .EXAMPLE
     Connect-AdDirectory -Domain corp.example.com
     Connect-IdEntityEntra -Scopes User.Read.All
     Get-AdHybridUser -Identity jdoe
 #>
-function Get-AdHybridUser {
     [CmdletBinding()]
     [OutputType('IdEntity.AdHybridUser')]
     param(

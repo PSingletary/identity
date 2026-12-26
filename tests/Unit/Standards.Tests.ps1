@@ -95,6 +95,44 @@ Describe 'Microsoft + PoshCode standards conformance' {
         @($script:manifestData.PrivateData.PSData.Tags).Count | Should -BeGreaterThan 0
     }
 
+    It 'documents every declared parameter of every exported cmdlet' {
+        # PoshCode "Documentation and Comments": every parameter gets a
+        # .PARAMETER entry. Inherited common parameters (WhatIf, Confirm)
+        # are excluded - Get-Help renders those automatically.
+        $common = @('WhatIf','Confirm','Verbose','Debug','ErrorAction','WarningAction','InformationAction','ErrorVariable','WarningVariable','InformationVariable','OutVariable','OutBuffer','PipelineVariable','ProgressAction')
+        $missing = @()
+        $publicDir = Join-Path (Split-Path $moduleManifest) 'Public'
+        foreach ($name in $script:exported) {
+            $file = Join-Path $publicDir "$name.ps1"
+            $tokens = $null; $parseErrors = $null
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile($file, [ref]$tokens, [ref]$parseErrors)
+            $func = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true)
+            if (-not $func -or -not $func.Body.ParamBlock) { $missing += "$name (no param block)"; continue }
+            $content = Get-Content $file -Raw
+            $documented = @([regex]::Matches($content, '(?m)^\s*\.PARAMETER\s+(\w+)') | ForEach-Object { $_.Groups[1].Value })
+            foreach ($param in @($func.Body.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })) {
+                if ($param -in $common) { continue }
+                if ($param -notin $documented) { $missing += "$name -$param" }
+            }
+        }
+        $missing | Should -BeNullOrEmpty
+    }
+
+    It 'renders parameter help through Get-Help (comment block associates)' {
+        # Regression guard for the #Requires + before-function help-block
+        # placement quirk: a <# #> block BEFORE `function` fails to
+        # associate when the file opens with #Requires, so Get-Help
+        # silently renders metadata-only help. Help must live INSIDE the
+        # function body. This asserts descriptions actually attach.
+        $rendered = 0
+        foreach ($name in $script:exported) {
+            $help = Get-Help $name -Full
+            $described = @(@($help.parameters.parameter) | Where-Object { $_.PSObject.Properties['description'] -and $_.description })
+            if ($described.Count -gt 0) { $rendered++ }
+        }
+        $rendered | Should -Be $script:exported.Count
+    }
+
     It 'keeps source free of trailing whitespace (PoshCode style)' {
         $offenders = @()
         Get-ChildItem (Join-Path (Split-Path $moduleManifest) 'Private'), (Join-Path (Split-Path $moduleManifest) 'Public') -Filter *.ps1 |

@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-IdEntityLdapResultMessage {
 <#
 .SYNOPSIS
     Maps an LDAP result code (RFC 4511 wire code, e.g. 49) to actionable,
@@ -10,7 +12,6 @@
     carries sequential indices (e.g. Unavailable = 28), not the wire codes
     (Unavailable = 52).
 #>
-function Get-IdEntityLdapResultMessage {
     [CmdletBinding()]
     [OutputType([string])]
     param(

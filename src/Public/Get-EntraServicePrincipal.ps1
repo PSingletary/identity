@@ -1,14 +1,25 @@
 #Requires -Version 7.4
+
+function Get-EntraServicePrincipal {
 <#
 .SYNOPSIS
     Gets Entra ID enterprise applications / service principals
     (Get-MgServicePrincipal via the active backend).
 
+.PARAMETER Identity
+    The Entra object this command acts on: a user, group, or service
+    principal identified by UPN, displayName, or objectId (GUID).
+.PARAMETER Filter
+    Microsoft Graph OData filter expression, for example
+    "startswith(displayName,'Lab')".
+.PARAMETER SearchString
+    Substring matched against displayName, UPN, and mail (Graph $search).
+.PARAMETER All
+    Return every page of results instead of the first page.
 .EXAMPLE
     Get-EntraServicePrincipal -Identity 'SharePoint Online'
     Get-EntraServicePrincipal -Filter "startsWith(displayName, 'Microsoft')" -All
 #>
-function Get-EntraServicePrincipal {
     [CmdletBinding()]
     param(
         [Parameter(Position = 0)]

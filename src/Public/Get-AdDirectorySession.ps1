@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-AdDirectorySession {
 <#
 .SYNOPSIS
     Lists the active IdEntity AD (LDAP) sessions.
@@ -9,10 +11,11 @@
     cmdlets when -Session is omitted. -Default returns only the default
     session.
 
+.PARAMETER Default
+    Return only the current default session instead of all sessions.
 .EXAMPLE
     Get-AdDirectorySession
 #>
-function Get-AdDirectorySession {
     [CmdletBinding()]
     [OutputType('IdEntity.AdSession')]
     param(

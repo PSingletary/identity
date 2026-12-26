@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function New-EntraGroup {
 <#
 .SYNOPSIS
     Creates an Entra ID group (New-MgGroup via the active backend).
@@ -8,10 +10,25 @@
     a Microsoft 365 group. -OtherProperties merges additional group
     attributes.
 
+.PARAMETER DisplayName
+    The display name of the new object.
+.PARAMETER MailNickname
+    The mail nickname (alias) of the new object.
+.PARAMETER Description
+    The group description (Graph description property).
+.PARAMETER Unified
+    Create a Microsoft 365 group instead of a plain security/distribution
+    group.
+.PARAMETER MailEnabled
+    Create the group mail-enabled (requires an Exchange Online backend).
+.PARAMETER SecurityEnabled
+    Create the group security-enabled.
+.PARAMETER OtherProperties
+    Hashtable of additional Graph properties set on the object, for example
+    @{ jobTitle = 'Analyst' }.
 .EXAMPLE
     New-EntraGroup -DisplayName 'Lab Users' -MailNickname 'labusers'
 #>
-function New-EntraGroup {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory)]

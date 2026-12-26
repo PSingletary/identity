@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Set-AdAccountPassword {
 <#
 .SYNOPSIS
     Resets an Active Directory account password (the critical write path).
@@ -16,10 +18,24 @@
     cleartext simple bind (Basic auth, TlsMode None) is refused with an
     actionable error before any bytes leave the machine.
 
+.PARAMETER Identity
+    The AD object this command acts on: a group for the group cmdlets, the
+    account for the user/computer cmdlets. Accepts a Distinguished Name,
+    object GUID, SID, or sAMAccountName, resolved the same way as the RSAT
+    ActiveDirectory module.
+.PARAMETER New
+    PSCredential carrying the new password. Transmitted only over LDAPS or a
+    Kerberos-sealed connection (unicodePwd writes are refused on plaintext
+    channels).
+.PARAMETER Old
+    The account's current password, required when changing a password as a
+    non-administrator.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Set-AdAccountPassword -Identity jdoe -New (Read-Host -AsSecureString)
 #>
-function Set-AdAccountPassword {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory, Position = 0)]

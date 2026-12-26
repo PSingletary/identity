@@ -1,10 +1,11 @@
 #Requires -Version 7.4
+
+function ConvertFrom-IdEntitySessionOption {
 <#
 .SYNOPSIS
     Normalizes the -SessionOption argument of Connect-AdDirectory into an
     IdEntityAdSessionOption instance with defaults.
 #>
-function ConvertFrom-IdEntitySessionOption {
     [CmdletBinding()]
     [OutputType([IdEntityAdSessionOption])]
     param(

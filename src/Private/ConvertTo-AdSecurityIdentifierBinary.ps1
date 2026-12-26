@@ -1,9 +1,10 @@
 #Requires -Version 7.4
+
+function ConvertTo-AdSecurityIdentifierBinary {
 <#
 .SYNOPSIS
     Converts an SDDL-form SID string ('S-1-5-21-...') to raw binary bytes.
 #>
-function ConvertTo-AdSecurityIdentifierBinary {
     [CmdletBinding()]
     [OutputType([byte[]])]
     param(

@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Invoke-IdEntityLdapSearch {
 <#
 .SYNOPSIS
     Runs a paged LDAP search (PageResultRequestControl) and emits the
@@ -14,7 +16,6 @@
     NOTE: the paging response control is detected by duck typing (an object
     with a Cookie property), so unit tests can substitute fake responses.
 #>
-function Invoke-IdEntityLdapSearch {
     [CmdletBinding()]
     [OutputType([object])]
     param(

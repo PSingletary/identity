@@ -1,11 +1,12 @@
 #Requires -Version 7.4
+
+function Repair-IdEntityAdSession {
 <#
 .SYNOPSIS
     Rebuilds a broken AD session (e.g. after LdapException 0x51 - server
     unavailable) from the record's stored connection parameters, rebinding
     with the stored credential. Used transparently by request cmdlets.
 #>
-function Repair-IdEntityAdSession {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

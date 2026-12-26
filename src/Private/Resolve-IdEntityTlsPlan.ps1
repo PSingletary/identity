@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Resolve-IdEntityTlsPlan {
 <#
 .SYNOPSIS
     Resolves a Connect-AdDirectory TLS mode into an ordered list of connection
@@ -18,7 +20,6 @@
     Plaintext guard: Basic auth with no TLS attempt at all is refused with a
     terminating error unless -AllowUnencrypted is passed.
 #>
-function Resolve-IdEntityTlsPlan {
     [CmdletBinding()]
     [OutputType([IdEntityTlsAttempt[]])]
     param(

@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Rename-AdObject {
 <#
 .SYNOPSIS
     Renames an Active Directory object (changes its RDN).
@@ -8,10 +10,19 @@
     attribute prefix (CN/OU/DC) is preserved. The old RDN value is removed
     (DeleteOldRdn).
 
+.PARAMETER Identity
+    The AD object this command acts on: a group for the group cmdlets, the
+    account for the user/computer cmdlets. Accepts a Distinguished Name,
+    object GUID, SID, or sAMAccountName, resolved the same way as the RSAT
+    ActiveDirectory module.
+.PARAMETER NewName
+    The new common name (CN) for the object.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Rename-AdObject -Identity 'CN=Old Name,OU=Users,DC=corp,DC=example,DC=com' -NewName 'New Name'
 #>
-function Rename-AdObject {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory, Position = 0)]

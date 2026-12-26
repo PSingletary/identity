@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function ConvertTo-IdEntityLdapModification {
 <#
 .SYNOPSIS
     Builds a DirectoryAttributeModification for a ModifyRequest.
@@ -11,7 +13,6 @@
     attribute; with values it deletes those specific values (RSAT -Remove vs
     -Clear semantics).
 #>
-function ConvertTo-IdEntityLdapModification {
     [CmdletBinding()]
     # [object[]] listed because of the comma-wrap return (a bare
     # DirectoryAttributeModification return would be enumerated by the output

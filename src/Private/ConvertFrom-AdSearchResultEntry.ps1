@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function ConvertFrom-AdSearchResultEntry {
 <#
 .SYNOPSIS
     Projects a SearchResultEntry into a PowerShell object whose properties
@@ -19,7 +21,6 @@
       guidance this is far cheaper than per-property Add-Member on the
       hot path (it runs for every attribute of every search result).
 #>
-function ConvertFrom-AdSearchResultEntry {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

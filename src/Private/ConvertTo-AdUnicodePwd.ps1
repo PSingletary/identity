@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function ConvertTo-AdUnicodePwd {
 <#
 .SYNOPSIS
     Encodes a password for the Active Directory unicodePwd attribute per
@@ -13,7 +15,6 @@
 
     The plain text never leaves this function and is never logged.
 #>
-function ConvertTo-AdUnicodePwd {
     [CmdletBinding()]
     # [object[]] listed because of the comma-wrap return (a bare byte[] return
     # would be enumerated by the output pipeline; see the note in process).

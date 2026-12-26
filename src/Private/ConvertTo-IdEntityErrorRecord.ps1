@@ -1,9 +1,10 @@
 #Requires -Version 7.4
+
+function ConvertTo-IdEntityErrorRecord {
 <#
 .SYNOPSIS
     Builds the standardized ErrorRecord every IdEntity cmdlet throws.
 #>
-function ConvertTo-IdEntityErrorRecord {
     [CmdletBinding()]
     [OutputType([System.Management.Automation.ErrorRecord])]
     param(

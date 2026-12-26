@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-IdEntityRangedAttribute {
 <#
 .SYNOPSIS
     Retrieves ALL values of a potentially multi-valued attribute, following
@@ -12,7 +14,6 @@
        ends with '-*'.
     Returns the combined value list (strings).
 #>
-function Get-IdEntityRangedAttribute {
     [CmdletBinding()]
     [OutputType([string[]])]
     param(

@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-IdEntityObjectLdapFilter {
 <#
 .SYNOPSIS
     Builds the LDAP search plan for an -Identity value: the filter to use, or
@@ -17,7 +19,6 @@
 
     Returns a hashtable: @{ Filter; Base; Scope }.
 #>
-function Get-IdEntityObjectLdapFilter {
     [CmdletBinding()]
     [OutputType([hashtable])]
     param(

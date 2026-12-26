@@ -1,11 +1,12 @@
 #Requires -Version 7.4
+
+function ConvertFrom-IdEntityResolvConf {
 <#
 .SYNOPSIS
     Parses resolv.conf content into the list of nameserver addresses (pure
     function; used on Unix where .NET's interface enumeration may not report
     the configured resolvers on every platform).
 #>
-function ConvertFrom-IdEntityResolvConf {
     [CmdletBinding()]
     [OutputType([string])]
     param(

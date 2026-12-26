@@ -1,10 +1,11 @@
 #Requires -Version 7.4
+
+function New-IdEntityDnsSrvQuery {
 <#
 .SYNOPSIS
     Builds the raw DNS query packet for an SRV record lookup (no external
     dependencies - the wire format is RFC 1035).
 #>
-function New-IdEntityDnsSrvQuery {
     [CmdletBinding()]
     [OutputType([byte[]])]
     param(

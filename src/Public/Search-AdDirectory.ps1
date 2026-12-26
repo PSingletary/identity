@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Search-AdDirectory {
 <#
 .SYNOPSIS
     Generic paged LDAP search against the connected domain controller.
@@ -8,10 +10,24 @@
     base, any scope. Entries are decoded into IdEntity.AdObject output with
     the object's class inferred for the PSTypeName.
 
+.PARAMETER LdapFilter
+    Native LDAP filter used as-is against the directory, for example
+    '(objectCategory=person)'.
+.PARAMETER SearchBase
+    The Distinguished Name of the OU or container to search under.
+.PARAMETER SearchScope
+    How deep to search from SearchBase: Base, OneLevel, or Subtree.
+.PARAMETER Properties
+    Additional LDAP attribute names to fetch and expose on the returned
+    objects.
+.PARAMETER ResultSetSize
+    Maximum number of objects to return (0 = unlimited).
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Search-AdDirectory -LdapFilter '(&(objectClass=user)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' -Properties mail
 #>
-function Search-AdDirectory {
     [CmdletBinding()]
     [OutputType('IdEntity.AdObject', 'IdEntity.AdUser', 'IdEntity.AdGroup', 'IdEntity.AdComputer')]
     param(

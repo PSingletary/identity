@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Test-AdCredential {
 <#
 .SYNOPSIS
     Validates a credential by attempting a FRESH bind against the domain
@@ -14,10 +16,29 @@
     session's server; the same plaintext refusal rules as Connect-AdDirectory
     apply (-AllowUnencrypted to override).
 
+.PARAMETER Credential
+    The PSCredential used to bind to the directory. Simple binds carrying
+    this credential are only permitted over an encrypted channel (LDAPS or
+    StartTLS) unless -AllowUnencrypted is passed.
+.PARAMETER Server
+    The domain controller to connect to, as a host name or URI (for example
+    dc01.corp.example.com). Omit to use the session or DNS SRV
+    auto-discovery.
+.PARAMETER TlsMode
+    Channel security for the connection: Ldaps (implicit TLS on port 636),
+    StartTls (negotiated TLS upgrade on port 389), or None (plaintext; on
+    Unix, Negotiate is unavailable so Basic needs -AllowUnencrypted).
+.PARAMETER Port
+    Override the LDAP port. Defaults to 389 (636 for Ldaps).
+.PARAMETER AllowUnencrypted
+    Explicitly permit a plaintext credential over an unencrypted channel.
+    Security hazard: the password travels in cleartext.
+.PARAMETER Session
+    Test against this existing IdEntity session's connection settings
+    instead of opening a new connection.
 .EXAMPLE
     Test-AdCredential -Credential (Get-Credential)
 #>
-function Test-AdCredential {
     [CmdletBinding()]
     [OutputType([bool])]
     param(

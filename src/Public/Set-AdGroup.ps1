@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Set-AdGroup {
 <#
 .SYNOPSIS
     Modifies an Active Directory group.
@@ -8,10 +10,35 @@
     -Replace, -Remove, -Clear), plus -Description / -ManagedBy convenience
     parameters and -GroupScope / -GroupCategory, which recompute groupType
     from the current value (read-modify-write).
+.PARAMETER Identity
+    The AD object this command acts on: a group for the group cmdlets, the
+    account for the user/computer cmdlets. Accepts a Distinguished Name,
+    object GUID, SID, or sAMAccountName, resolved the same way as the RSAT
+    ActiveDirectory module.
+.PARAMETER Add
+    Hashtable of multi-valued attributes whose values are appended.
+.PARAMETER Replace
+    Hashtable of attributes whose values are overwritten (also used for
+    single-valued attributes).
+.PARAMETER Remove
+    Hashtable of multi-valued attributes whose values are removed.
+.PARAMETER Clear
+    List of attribute names to clear (unset) on the object.
+.PARAMETER Description
+    The value written to the description attribute.
+.PARAMETER ManagedBy
+    The group owner, written to the managedBy attribute. Accepts the same
+    identity forms as -Identity.
+.PARAMETER GroupScope
+    DomainLocal, Global, or Universal.
+.PARAMETER GroupCategory
+    Security or Distribution.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Set-AdGroup -Identity 'Lab Users' -Description 'Lab access group' -Confirm:$false
 #>
-function Set-AdGroup {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory, Position = 0)]

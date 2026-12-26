@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function New-IdEntityLdapConnection {
 <#
 .SYNOPSIS
     Creates the System.DirectoryServices.Protocols LdapConnection for one TLS
@@ -15,7 +17,6 @@
       - QueryClientCertificate (TLS client cert for SASL EXTERNAL): set by the
         caller via the ClientCertificates collection / -ClientCertificate.
 #>
-function New-IdEntityLdapConnection {
     [CmdletBinding()]
     [OutputType([System.DirectoryServices.Protocols.LdapConnection])]
     param(

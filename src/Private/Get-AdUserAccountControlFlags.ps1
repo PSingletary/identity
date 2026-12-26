@@ -1,10 +1,11 @@
 #Requires -Version 7.4
+
+function Get-AdUserAccountControlFlags {
 <#
 .SYNOPSIS
     Decodes a raw userAccountControl integer into the IdEntityUserAccountControl
     [Flags] enum (NormalAccount, AccountDisable, DontExpirePassword, ...).
 #>
-function Get-AdUserAccountControlFlags {
     [CmdletBinding()]
     [OutputType([IdEntityUserAccountControl])]
     param(

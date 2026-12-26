@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function New-IdEntityAdSessionView {
 <#
 .SYNOPSIS
     Builds the pipeline-visible view of an AD session record: every property
@@ -14,7 +16,6 @@
     record by Key in Get-IdEntityActiveSession, so reconnects and
     connection updates keep working.
 #>
-function New-IdEntityAdSessionView {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Connect-IdEntityEntra {
 <#
 .SYNOPSIS
     Connects to Microsoft Entra ID via the Microsoft Graph PowerShell SDK
@@ -23,6 +25,33 @@
     If no backend module is installed, you are offered an interactive
     install (the AD half of IdEntity works without either module).
 
+.PARAMETER Scopes
+    Additional delegated Graph scopes requested at sign-in, on top of the
+    cmdlet defaults (see docs/entra-scopes.md).
+.PARAMETER UseDeviceCode
+    Authenticate with the device-code flow (no browser on this machine).
+.PARAMETER AppOnly
+    Authenticate as the app itself (client credentials flow) instead of as a
+    signed-in user. Requires -TenantId and -ClientId plus a certificate or
+    secret.
+.PARAMETER ClientId
+    The application (client) ID for app-only authentication.
+.PARAMETER TenantId
+    The Entra tenant ID (or verified domain name) to authenticate into.
+.PARAMETER CertificateThumbprint
+    Thumbprint of the certificate used to sign the app-only token. Mutually
+    exclusive with -ClientSecret.
+.PARAMETER ClientSecret
+    The app-only client secret. Mutually exclusive with
+    -CertificateThumbprint; certificate auth is preferred.
+.PARAMETER Environment
+    The national cloud to target: Global (default), USGov, USGovDoD,
+    Germany, or China.
+.PARAMETER UseEntraModule
+    Prefer the Microsoft.Entra authentication module over Microsoft.Graph
+    when both are installed.
+.PARAMETER NoWelcome
+    Suppress the sign-in banner output.
 .EXAMPLE
     Connect-IdEntityEntra -Scopes User.ReadWrite.All, Group.ReadWrite.All
 
@@ -32,7 +61,6 @@
 .EXAMPLE
     Connect-IdEntityEntra -UseEntraModule -Scopes User.Read.All
 #>
-function Connect-IdEntityEntra {
     [CmdletBinding()]
     param(
         [string[]]$Scopes,

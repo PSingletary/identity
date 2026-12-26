@@ -1,9 +1,10 @@
 #Requires -Version 7.4
+
+function ConvertFrom-AdObjectGuid {
 <#
 .SYNOPSIS
     Converts a raw 16-byte objectGuid to a System.Guid.
 #>
-function ConvertFrom-AdObjectGuid {
     [CmdletBinding()]
     [OutputType([System.Guid])]
     param(

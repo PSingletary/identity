@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-EntraUser {
 <#
 .SYNOPSIS
     Gets Entra ID users (Get-MgUser / Get-EntraUser via the active backend).
@@ -9,10 +11,19 @@
     -All: page through every matching user.
     Requires Connect-IdEntityEntra first. Required Graph scope: User.Read.All.
 
+.PARAMETER Identity
+    The Entra object this command acts on: a user, group, or service
+    principal identified by UPN, displayName, or objectId (GUID).
+.PARAMETER Filter
+    Microsoft Graph OData filter expression, for example
+    "startswith(displayName,'Lab')".
+.PARAMETER SearchString
+    Substring matched against displayName, UPN, and mail (Graph $search).
+.PARAMETER All
+    Return every page of results instead of the first page.
 .EXAMPLE
     Get-EntraUser -Identity jdoe@corp.example.com
 #>
-function Get-EntraUser {
     [CmdletBinding()]
     param(
         [Parameter(Position = 0)]

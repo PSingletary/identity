@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function ConvertFrom-IdEntityDnsResponse {
 <#
 .SYNOPSIS
     Parses a raw DNS response packet and returns the SRV records it contains
@@ -8,7 +10,6 @@
     Returns PSCustomObject records: Priority, Weight, Port, Target - sorted by
     Priority ascending, then Weight descending. Non-SRV answers are skipped.
 #>
-function ConvertFrom-IdEntityDnsResponse {
     [CmdletBinding()]
     [OutputType([pscustomobject])]
     param(

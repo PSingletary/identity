@@ -1,11 +1,12 @@
 #Requires -Version 7.4
+
+function ConvertTo-IdEntityDnValue {
 <#
 .SYNOPSIS
     Escapes a value for use inside a distinguished name component (RDN) per
     RFC 4514: leading/trailing spaces, and the DN special characters
     " + , ; < > \ and NUL.
 #>
-function ConvertTo-IdEntityDnValue {
     [CmdletBinding()]
     [OutputType([string])]
     param(

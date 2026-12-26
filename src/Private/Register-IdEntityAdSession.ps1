@@ -1,10 +1,11 @@
 #Requires -Version 7.4
+
+function Register-IdEntityAdSession {
 <#
 .SYNOPSIS
     Adds or replaces a session in the module-level AD session pool
     (keyed by server:port:authtype:username) and stamps the record's Key.
 #>
-function Register-IdEntityAdSession {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

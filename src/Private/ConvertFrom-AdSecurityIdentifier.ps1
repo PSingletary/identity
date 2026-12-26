@@ -1,9 +1,10 @@
 #Requires -Version 7.4
+
+function ConvertFrom-AdSecurityIdentifier {
 <#
 .SYNOPSIS
     Converts a raw binary security identifier (SID) to its string (SDDL) form.
 #>
-function ConvertFrom-AdSecurityIdentifier {
     [CmdletBinding()]
     [OutputType([string])]
     param(

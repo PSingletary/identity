@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Resolve-AdDomainController {
 <#
 .SYNOPSIS
     Discovers Active Directory domain controllers via the standard DNS SRV
@@ -11,7 +13,6 @@
     Weight, Port, Target) instead. Resolution order: -DnsServer if given,
     else the system resolvers (see Get-IdEntityDnsServerAddress).
 #>
-function Resolve-AdDomainController {
     [CmdletBinding()]
     [OutputType([string], [pscustomobject])]
     param(

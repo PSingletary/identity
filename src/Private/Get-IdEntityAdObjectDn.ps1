@@ -1,10 +1,11 @@
 #Requires -Version 7.4
+
+function Get-IdEntityAdObjectDn {
 <#
 .SYNOPSIS
     Resolves an -Identity (name, DN, GUID, or SID) to its SearchResultEntry
     and throws an actionable ObjectNotFound error when nothing matches.
 #>
-function Get-IdEntityAdObjectDn {
     [CmdletBinding()]
     [OutputType([object])]
     param(

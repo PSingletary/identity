@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function ConvertFrom-AdLdapAttributeValue {
 <#
 .SYNOPSIS
     Decodes one or more raw LDAP attribute values (byte[] or string) into
@@ -13,7 +15,6 @@
     - Everything else -> UTF-8 string when the bytes decode to printable
       text, otherwise the raw byte[].
 #>
-function ConvertFrom-AdLdapAttributeValue {
     [CmdletBinding()]
     [OutputType([object], [object[]])]
     param(

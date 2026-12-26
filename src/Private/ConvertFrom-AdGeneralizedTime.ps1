@@ -1,10 +1,11 @@
 #Requires -Version 7.4
+
+function ConvertFrom-AdGeneralizedTime {
 <#
 .SYNOPSIS
     Converts an Active Directory generalized-time string (e.g.
     '20260125120530.0Z', '20260125120530+0200') to a DateTimeOffset.
 #>
-function ConvertFrom-AdGeneralizedTime {
     [CmdletBinding()]
     [OutputType([System.DateTimeOffset])]
     param(

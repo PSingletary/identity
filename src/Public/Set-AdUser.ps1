@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Set-AdUser {
 <#
 .SYNOPSIS
     Modifies an Active Directory user.
@@ -13,10 +15,59 @@
 
     plus common convenience parameters (each only applied when given).
 
+.PARAMETER Identity
+    The AD object this command acts on: a group for the group cmdlets, the
+    account for the user/computer cmdlets. Accepts a Distinguished Name,
+    object GUID, SID, or sAMAccountName, resolved the same way as the RSAT
+    ActiveDirectory module.
+.PARAMETER Add
+    Hashtable of multi-valued attributes whose values are appended.
+.PARAMETER Replace
+    Hashtable of attributes whose values are overwritten (also used for
+    single-valued attributes).
+.PARAMETER Remove
+    Hashtable of multi-valued attributes whose values are removed.
+.PARAMETER Clear
+    List of attribute names to clear (unset) on the object.
+.PARAMETER GivenName
+    The value written to the givenName attribute.
+.PARAMETER Surname
+    The value written to the sn attribute.
+.PARAMETER DisplayName
+    The value written to the displayName attribute.
+.PARAMETER Description
+    The value written to the description attribute.
+.PARAMETER EmailAddress
+    The value written to the mail attribute.
+.PARAMETER UserPrincipalName
+    The value written to the userPrincipalName attribute.
+.PARAMETER Department
+    The value written to the department attribute.
+.PARAMETER Title
+    The value written to the title attribute.
+.PARAMETER Manager
+    The user's manager, written to the manager attribute. Accepts the same
+    identity forms as -Identity.
+.PARAMETER City
+    The value written to the l attribute.
+.PARAMETER State
+    The value written to the st attribute.
+.PARAMETER StreetAddress
+    The value written to the streetAddress attribute.
+.PARAMETER PostalCode
+    The value written to the postalCode attribute.
+.PARAMETER OfficePhone
+    The value written to the telephoneNumber attribute.
+.PARAMETER MobilePhone
+    The value written to the mobile attribute.
+.PARAMETER HomePage
+    The value written to the wWWHomePage attribute.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Set-AdUser -Identity jdoe -EmailAddress 'jdoe@corp.example.com' -Replace @{ description = 'Lab user' }
 #>
-function Set-AdUser {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory, Position = 0)]

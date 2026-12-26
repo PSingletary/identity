@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function ConvertFrom-AdFileTime {
 <#
 .SYNOPSIS
     Converts a Windows FILETIME (100ns intervals since 1601-01-01 UTC) to a
@@ -10,7 +12,6 @@
     expires, e.g. accountExpires) return $null, mirroring how the RSAT
     ActiveDirectory cmdlets display these sentinels.
 #>
-function ConvertFrom-AdFileTime {
     [CmdletBinding()]
     [OutputType([System.DateTimeOffset])]
     param(

@@ -1,11 +1,12 @@
 #Requires -Version 7.4
+
+function Invoke-IdEntityLdapDelete {
 <#
 .SYNOPSIS
     Sends a DeleteRequest, optionally with the AD tree-delete control
     (OID 1.2.840.113556.1.4.805) that removes a subtree (e.g. a non-empty OU)
     in a single operation.
 #>
-function Invoke-IdEntityLdapDelete {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

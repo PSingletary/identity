@@ -1,10 +1,11 @@
 #Requires -Version 7.4
+
+function Send-IdEntityDnsQuery {
 <#
 .SYNOPSIS
     Sends a raw DNS query over UDP to a resolver and returns the raw response
     bytes.
 #>
-function Send-IdEntityDnsQuery {
     [CmdletBinding()]
     [OutputType([byte[]])]
     param(

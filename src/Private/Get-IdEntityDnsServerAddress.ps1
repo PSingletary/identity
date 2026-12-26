@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Get-IdEntityDnsServerAddress {
 <#
 .SYNOPSIS
     Returns the system DNS server addresses, cross-platform: /etc/resolv.conf
@@ -6,7 +8,6 @@
     127.0.0.1 as the last resort (typical for systemd-resolved/mDNSResponder
     setups that proxy through a local resolver).
 #>
-function Get-IdEntityDnsServerAddress {
     [CmdletBinding()]
     [OutputType([string])]
     param(

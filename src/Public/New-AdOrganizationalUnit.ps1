@@ -1,12 +1,26 @@
 #Requires -Version 7.4
+
+function New-AdOrganizationalUnit {
 <#
 .SYNOPSIS
     Creates an Active Directory organizational unit.
 
+.PARAMETER Name
+    The common name (CN) / relative distinguished name of the new object.
+.PARAMETER Description
+    The value written to the description attribute.
+.PARAMETER Path
+    The Distinguished Name of the OU or container in which the object is
+    created.
+.PARAMETER OtherAttributes
+    Hashtable of raw LDAP attribute names and values written at creation
+    time, for example @{ description = 'lab'; objectSid = $byteArray }.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     New-AdOrganizationalUnit -Name 'Lab' -Path 'DC=corp,DC=example,DC=com' -Description 'Lab machines'
 #>
-function New-AdOrganizationalUnit {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     [OutputType('IdEntity.AdOrganizationalUnit')]
     param(

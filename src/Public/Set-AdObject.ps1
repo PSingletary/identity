@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Set-AdObject {
 <#
 .SYNOPSIS
     Modifies any Active Directory object's attributes.
@@ -7,10 +9,28 @@
     Mirrors the RSAT Set-ADObject attribute-operation parameters: -Add,
     -Replace, -Remove (delete specific values), and -Clear (delete entire
     attributes).
+.PARAMETER Identity
+    The AD object this command acts on: a group for the group cmdlets, the
+    account for the user/computer cmdlets. Accepts a Distinguished Name,
+    object GUID, SID, or sAMAccountName, resolved the same way as the RSAT
+    ActiveDirectory module.
+.PARAMETER Add
+    Hashtable of multi-valued attributes whose values are appended.
+.PARAMETER Replace
+    Hashtable of attributes whose values are overwritten (also used for
+    single-valued attributes).
+.PARAMETER Remove
+    Hashtable of multi-valued attributes whose values are removed.
+.PARAMETER Clear
+    List of attribute names to clear (unset) on the object.
+.PARAMETER Description
+    The value written to the description attribute.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Set-AdObject -Identity 'CN=Stale Contact,DC=corp,DC=example,DC=com' -Replace @{ description = 'archived' } -Confirm:$false
 #>
-function Set-AdObject {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory, Position = 0)]

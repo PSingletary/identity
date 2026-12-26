@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Invoke-IdEntityLdapBind {
 <#
 .SYNOPSIS
     Performs the StartTLS step (Windows) and the LDAP bind, mapping failures to
@@ -18,7 +20,6 @@
     Errors are wrapped in IdEntityLdapException (ResultCode, ServerName) and
     surfaced as terminating IdEntityLdapError ErrorRecords.
 #>
-function Invoke-IdEntityLdapBind {
     [CmdletBinding()]
     param(
         # Typed loosely ([object], not LdapConnection) so Pester mocks can

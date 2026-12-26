@@ -1,10 +1,11 @@
 #Requires -Version 7.4
+
+function Unregister-IdEntityAdSession {
 <#
 .SYNOPSIS
     Disposes and removes a session from the module-level AD session pool,
     reassigning the default session if the removed one was the default.
 #>
-function Unregister-IdEntityAdSession {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

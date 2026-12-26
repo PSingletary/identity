@@ -1,4 +1,6 @@
 #Requires -Version 7.4
+
+function Invoke-IdEntityEntraCommand {
 <#
 .SYNOPSIS
     The single execution seam for every Entra cmdlet: resolves the backend
@@ -18,7 +20,6 @@
 
     This function is the mock seam for the domain-free unit tests.
 #>
-function Invoke-IdEntityEntraCommand {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

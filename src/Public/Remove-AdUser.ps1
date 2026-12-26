@@ -1,11 +1,20 @@
 #Requires -Version 7.4
+
+function Remove-AdUser {
 <#
 .SYNOPSIS
     Removes an Active Directory user.
+.PARAMETER Identity
+    The AD object this command acts on: a group for the group cmdlets, the
+    account for the user/computer cmdlets. Accepts a Distinguished Name,
+    object GUID, SID, or sAMAccountName, resolved the same way as the RSAT
+    ActiveDirectory module.
+.PARAMETER Session
+    The IdEntity AD session to run against. Omit to use the current default
+    session (see Connect-AdDirectory).
 .EXAMPLE
     Remove-AdUser -Identity jdoe -Confirm:$false
 #>
-function Remove-AdUser {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory, Position = 0)]
