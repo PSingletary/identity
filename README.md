@@ -67,4 +67,4 @@ Invoke-ScriptAnalyzer -Path ./src -Recurse
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Copyright (c) 2026 `<PROJECT_OWNER>`.
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Patrick Singletary.

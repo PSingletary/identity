@@ -60,5 +60,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   LastLogonDate, ...) to LDAP attributes including bitwise
   `userAccountControl` tests (`1.2.840.113556.1.4.803` matching rule).
 
-[Unreleased]: https://github.com/PROJECT_OWNER/identity/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/PROJECT_OWNER/identity/releases/tag/v0.1.0
+- **AD write cmdlets** (full CRUD; all with `-WhatIf`/`-Confirm`):
+  - `New-AdUser` (passwordless creation = disabled account per AD rules;
+    with `-AccountPassword` = enabled + quoted UTF-16LE `unicodePwd`),
+    `New-AdGroup` (groupType computed from -GroupScope/-GroupCategory),
+    `New-AdOrganizationalUnit`, `New-AdComputer` (`$`-suffixed
+    sAMAccountName, UAC 4096, derived dNSHostName).
+  - `Set-AdUser` / `Set-AdGroup` / `Set-AdObject` with the RSAT
+    `-Add/-Replace/-Remove/-Clear` attribute operations plus convenience
+    parameters; `Set-AdGroup` recomputes groupType read-modify-write.
+  - `Set-AdAccountPassword` - the KB269190 `unicodePwd` rule: UTF-16LE bytes
+    of the password wrapped in literal double quotes; admin reset = single
+    Replace, self-change (`-Old`) = Delete+Add pair; cleartext simple-bind
+    sessions are refused up front.
+  - `Enable-AdAccount` / `Disable-AdAccount` (read-modify-write of the
+    ACCOUNTDISABLE bit - never clobbers unrelated flags) and
+    `Unlock-AdAccount` (lockoutTime = 0).
+  - `Add-AdGroupMember` / `Remove-AdGroupMember` (identities resolved to
+    DNs, single member modification per call).
+  - `Move-AdObject` (ModifyDNRequest reparent) / `Rename-AdObject`
+    (RDN-preserving rename, DeleteOldRdn).
+  - `Remove-AdUser/Group/Computer/Object/OrganizationalUnit`; the OU and
+    Object variants use the AD tree-delete control
+    (1.2.840.113556.1.4.805) with `-Recursive`/`-TreeDelete`.
+
+[Unreleased]: https://github.com/patricksingletary/identity/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/patricksingletary/identity/releases/tag/v0.1.0

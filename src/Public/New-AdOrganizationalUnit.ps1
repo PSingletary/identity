@@ -1,0 +1,48 @@
+#Requires -Version 7.4
+<#
+.SYNOPSIS
+    Creates an Active Directory organizational unit.
+
+.EXAMPLE
+    New-AdOrganizationalUnit -Name 'Lab' -Path 'DC=corp,DC=example,DC=com' -Description 'Lab machines'
+#>
+function New-AdOrganizationalUnit {
+    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
+    [OutputType('IdEntity.AdOrganizationalUnit')]
+    param(
+        [Parameter(Mandatory, Position = 0)]
+        [string]$Name,
+        [string]$Description,
+        [string]$Path,
+        [hashtable]$OtherAttributes,
+        [object]$Session
+    )
+    process {
+        $activeSession = Get-IdEntityActiveSession -Session $Session
+        $targetPath = $Path
+        if (-not $targetPath) { $targetPath = Get-IdEntityDefaultNamingContext -Session $activeSession }
+        $dn = 'OU=' + (ConvertTo-IdEntityDnValue -Value $Name) + ',' + $targetPath
+
+        $attributes = [System.Collections.Generic.List[System.DirectoryServices.Protocols.DirectoryAttribute]]::new()
+        $classAttribute = [System.DirectoryServices.Protocols.DirectoryAttribute]::new('objectClass')
+        [void]$classAttribute.Add('organizationalUnit')
+        $attributes.Add($classAttribute)
+        if ($Description) {
+            $attribute = [System.DirectoryServices.Protocols.DirectoryAttribute]::new('description')
+            [void]$attribute.Add($Description)
+            $attributes.Add($attribute)
+        }
+        if ($OtherAttributes) {
+            foreach ($entry in $OtherAttributes.GetEnumerator()) {
+                $attribute = [System.DirectoryServices.Protocols.DirectoryAttribute]::new([string]$entry.Key)
+                foreach ($value in @($entry.Value)) { [void]$attribute.Add([string]$value) }
+                $attributes.Add($attribute)
+            }
+        }
+
+        if (-not $PSCmdlet.ShouldProcess($dn, 'create AD organizational unit')) { return }
+        $request = [System.DirectoryServices.Protocols.AddRequest]::new($dn, $attributes.ToArray())
+        $null = Invoke-IdEntityLdapRequest -Session $activeSession -Request $request
+        Write-Verbose "Created organizational unit '$dn'."
+    }
+}
