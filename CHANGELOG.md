@@ -9,57 +9,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - Unreleased
 
+Initial release: complete cross-platform AD (LDAP) CRUD plus the Entra ID
+(Graph) layer, documentation set, CI, and integration harness.
+
 ### Added
 
+- **Session layer**: `Connect-AdDirectory` (TLS-first: Auto/Ldaps/StartTls/None,
+  with Auto = LDAPS-only on macOS/Linux because the .NET Unix
+  `System.DirectoryServices.Protocols` exposes no public
+  `StartTransportLayerSecurity`; Basic/Negotiate/Anonymous/client-certificate
+  authentication; a plaintext simple bind is refused without an explicit
+  `-AllowUnencrypted` acknowledgement), DNS SRV-based DC auto-discovery
+  (`_ldap._tcp.dc._msdcs.<domain>`, implemented as a pure .NET UDP client
+  with full RFC 1035 wire parsing), a pooled session table with automatic
+  reconnect on server-unavailable (0x51), and
+  `Get-AdDirectorySession` / `Disconnect-AdDirectory`.
 - **AD read cmdlets** (require an active `Connect-AdDirectory` session):
-  - `Get-AdRootDSE` - decoded rootDSE (naming contexts, supported SASL
+  - `Get-AdRootDSE` — decoded rootDSE (naming contexts, supported SASL
     mechanisms, DC functionality level, ...).
   - `Get-AdUser`, `Get-AdGroup`, `Get-AdComputer`, `Get-AdOrganizationalUnit`,
-    `Get-AdObject` - by `-Identity` (sAMAccountName/name, DN, GUID, SID) or
+    `Get-AdObject` — by `-Identity` (sAMAccountName/name, DN, GUID, SID) or
     `-Filter` (RSAT-style) / `-LdapFilter`, with paged searches
     (`PageResultRequestControl`), `-ResultSetSize`, `-SearchBase`/`-Scope`,
     comma-separated `-Properties`, and classic-AD-style output objects
     (computed `Enabled`, `LockedOut`, `GroupCategory`, `GroupScope`).
-  - `Get-AdGroupMember` - direct members with full ranged retrieval for
+  - `Get-AdGroupMember` — direct members with full ranged retrieval for
     >1500-member groups (`member;range=` chunks); `-Recursive` uses the
     LDAP_MATCHING_RULE_TRANSITIVE_EVAL matching rule (1.2.840.113556.1.4.1941)
     and flattens nested groups.
-  - `Search-AdDirectory` - generic paged LDAP search with decoded output.
-  - `Test-AdCredential` - fresh-bind validation (invalid credentials return
+  - `Search-AdDirectory` — generic paged LDAP search with decoded output.
+  - `Test-AdCredential` — fresh-bind validation (invalid credentials return
     `$false`; infrastructure failures throw).
-- LDAP transport core: request executor with automatic reconnect on
-  server-unavailable (0x51) using the stored session parameters, default
-  naming-context discovery with per-session caching, generalized-time and
-  attribute-value decoding (SID/GUID/FILETIME/integers/UTF-8 heuristics),
-  and classic-cmdlet table formatting (`IdEntity.Formats.ps1xml`).
-- Notable platform findings baked into the implementation: the .NET Unix
-  `ResultCode` enum carries sequential indices instead of RFC 4511 wire
-  codes (all error mapping uses the raw `LdapException.ErrorCode`), and
-  integer-syntax AD values arrive as decimal strings, not binary FILETIMEs.
-
-- Project scaffold: `src/` module layout (`Public/`, `Private/`), MIT `LICENSE`,
-  `build.ps1` (single-file module composer, ModuleBuilder-equivalent), Pester 5
-  unit-test harness, and CI-ready test runner (`tests/run-tests.ps1`).
-- Error model: `IdEntityLdapException` (wraps LDAP `ResultCode` + server + DN)
-  and `IdEntityGraphException` (wraps Graph HTTP status / request id), plus the
-  `ConvertTo-IdEntityErrorRecord` helper used by all cmdlets.
-- Pure converters (unit-tested, domain-independent):
-  - `ConvertFrom-AdSecurityIdentifier` / `ConvertTo-AdSecurityIdentifierBinary`
-    (binary SID <-> SDDL string, per [MS-DTYP] encoding).
-  - `ConvertFrom-AdObjectGuid` (16 raw bytes -> `System.Guid`).
-  - `ConvertFrom-AdFileTime` / `ConvertTo-AdFileTime` (Windows FILETIME <->
-    `DateTimeOffset`, with 0 / `Int64.MaxValue` "never" sentinel handling).
-  - `Get-AdUserAccountControlFlags` (int -> decoded `[Flags]` enum
-    `IdEntityUserAccountControl`, matching RSAT ActiveDirectory semantics).
-  - `ConvertTo-IdEntityLdapEscapedString` (RFC 4515 escaping, optional
-    wildcard preservation for `-like` patterns).
-- RSAT-style `-Filter` parser (`ConvertTo-IdEntityLdapFilter`): supports
-  `-eq/-ne/-like/-notlike/-gt/-ge/-lt/-le`, `-and/-or/-not`, parentheses,
-  `$true/$false/$null` and DateTime values; maps RSAT ActiveDirectory property
-  vocabulary (Name, Surname, Enabled, LockedOut, PasswordNeverExpires,
-  LastLogonDate, ...) to LDAP attributes including bitwise
-  `userAccountControl` tests (`1.2.840.113556.1.4.803` matching rule).
-
 - **AD write cmdlets** (full CRUD; all with `-WhatIf`/`-Confirm`):
   - `New-AdUser` (passwordless creation = disabled account per AD rules;
     with `-AccountPassword` = enabled + quoted UTF-16LE `unicodePwd`),
@@ -69,12 +49,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `Set-AdUser` / `Set-AdGroup` / `Set-AdObject` with the RSAT
     `-Add/-Replace/-Remove/-Clear` attribute operations plus convenience
     parameters; `Set-AdGroup` recomputes groupType read-modify-write.
-  - `Set-AdAccountPassword` - the KB269190 `unicodePwd` rule: UTF-16LE bytes
+  - `Set-AdAccountPassword` — the KB269190 `unicodePwd` rule: UTF-16LE bytes
     of the password wrapped in literal double quotes; admin reset = single
     Replace, self-change (`-Old`) = Delete+Add pair; cleartext simple-bind
     sessions are refused up front.
   - `Enable-AdAccount` / `Disable-AdAccount` (read-modify-write of the
-    ACCOUNTDISABLE bit - never clobbers unrelated flags) and
+    ACCOUNTDISABLE bit — never clobbers unrelated flags) and
     `Unlock-AdAccount` (lockoutTime = 0).
   - `Add-AdGroupMember` / `Remove-AdGroupMember` (identities resolved to
     DNs, single member modification per call).
@@ -83,6 +63,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `Remove-AdUser/Group/Computer/Object/OrganizationalUnit`; the OU and
     Object variants use the AD tree-delete control
     (1.2.840.113556.1.4.805) with `-Recursive`/`-TreeDelete`.
+- **Entra ID layer**: `Connect-IdEntityEntra` (Microsoft.Graph primary /
+  `Microsoft.Entra` alternative via `-UseEntraModule`; delegated, device
+  code, and app-only certificate/secret flows; national clouds), plus
+  `Get/New/Set/Remove-EntraUser`, `Get/New/Remove-EntraGroup`,
+  `Add/Remove-EntraGroupMember`, `Get-EntraServicePrincipal`,
+  `Set-EntraUserPassword`, `Get-EntraSignInLog`, and the hybrid bridge
+  `Get-AdHybridUser` (matches on `onPremisesSecurityIdentifier`, falls back
+  to UPN, degrades to AD-only with a warning). Backends are optional and
+  lazily detected with an interactive install offer; the execution seam
+  translates `-Mg` → `-Entra` command names and adaptively filters the
+  parameter splat against the loaded SDK's real parameter surface.
+- **Core plumbing**: request executor with automatic 0x51 reconnect,
+  default naming-context discovery with per-session caching, generalized-time
+  and attribute-value decoding (SID/GUID/FILETIME/integers/UTF-8 heuristics),
+  classic-cmdlet table formatting (`IdEntity.Formats.ps1xml`), error model
+  (`IdEntityLdapException` with raw wire codes, `IdEntityGraphException`),
+  pure converters (binary SID ↔ SDDL, objectGuid, FILETIME, UAC flags decoder,
+  RFC 4515 escaper), and the RSAT-style `-Filter` parser (bitwise
+  userAccountControl matching rules included).
+- **Documentation set**: `docs/AUTH-MATRIX.md` (every auth × TLS × platform
+  combination, grounded in reflection probes of .NET 10 / pwsh 7.5),
+  `docs/MIGRATION.md` (RSAT `ActiveDirectory` + retired `AzureAD`/`MSOnline`
+  mapping tables), `docs/COMPARISON.md` (vs PSOpenAD, with credit to
+  jborean93's prior art), `docs/entra-scopes.md` (least-privilege Graph
+  scopes per cmdlet), `docs/macOS-kerberos-setup.md`, and a README with the
+  six quickstarts (macOS+Kerberos, LDAPS simple bind, client-cert, anonymous,
+  Entra interactive, Entra app-only).
+- **CI + harness**: GitHub Actions 3-OS test matrix (unit tests, ScriptAnalyzer
+  gate, build + import-speed smoke), PSGallery publish workflow on `v*` tags,
+  and a Samba AD DC docker-compose harness for the gated integration suite
+  (`tests/Integration/`).
 
-[Unreleased]: https://github.com/patricksingletary/identity/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/patricksingletary/identity/releases/tag/v0.1.0
+### Notable platform findings baked into the implementation
+
+- The .NET Unix `ResultCode` enum carries **sequential indices instead of
+  RFC 4511 wire codes** (e.g. `Unavailable = 28`, not 52) — all error
+  mapping uses the raw `LdapException.ErrorCode`.
+- Integer-syntax AD values arrive on the wire as **decimal strings**, not
+  binary FILETIMEs; the decoder normalizes accordingly.
+- On Unix, `LdapSessionOptions` allows only `ProtocolVersion`,
+  `ReferralChasing`, and `SecureSocketLayer` to be set pre-connect —
+  `VerifyServerCertificate` / `TrustedCertificatesDirectory` throw 0x51, so
+  custom CA validation on macOS/Linux must go through the system trust
+  store (documented in AUTH-MATRIX.md).
+
+[Unreleased]: https://github.com/PSingletary/identity/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/PSingletary/identity/releases/tag/v0.1.0

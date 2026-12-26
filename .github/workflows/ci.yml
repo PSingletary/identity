@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pwsh (non-Windows)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if ! command -v pwsh >/dev/null 2>&1; then
+            if [[ "$(uname -s)" == "Darwin" ]]; then
+              brew install --cask powershell
+            else
+              sudo apt-get update && sudo apt-get install -y powershell
+            fi
+          fi
+          pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+
+      - name: Install Pester 5 + ScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.7.0 -MaximumVersion 5.99.0 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Unit tests (domain-free)
+        shell: pwsh
+        run: ./tests/run-tests.ps1
+
+      - name: ScriptAnalyzer gate (0 findings at Information)
+        shell: pwsh
+        run: |
+          $findings = @(Invoke-ScriptAnalyzer -Path ./src -Recurse -Severity Information)
+          if ($findings.Count -gt 0) {
+            $findings | Format-Table RuleName, Severity, ScriptName, Line, Message -AutoSize
+            throw "ScriptAnalyzer reported $($findings.Count) finding(s)."
+          }
+          "ScriptAnalyzer: clean."
+
+      - name: Build + import smoke
+        shell: pwsh
+        run: |
+          ./build.ps1 -SkipAnalyzer
+          $elapsed = Measure-Command { Import-Module ./output/IdEntity/IdEntity.psd1 -Force -ErrorAction Stop }
+          if ($elapsed.TotalMilliseconds -gt 3000) { throw "Module import took $($elapsed.TotalMilliseconds) ms (gate: < 3000 ms)." }
+          "Import: $([int]$elapsed.TotalMilliseconds) ms; exported: $((Get-Command -Module IdEntity).Count) cmdlets."

@@ -9,12 +9,14 @@
     Microsoft.Graph / Microsoft.Entra modules).
 
     -Integration adds tests/Integration, which are tagged 'Integration' and
-    gated behind environment variables (IDENTITY_TEST_DC, IDENTITY_TEST_LDAPS_PORT,
-    etc. - see tests/Integration/README.md and docs/ci-integration.md). Without
-    those variables the integration tests skip themselves.
+    gated behind environment variables (IDENTITY_TEST_DC,
+    IDENTITY_TEST_USER, IDENTITY_TEST_PASSWORD - see
+    tests/Integration/README.md). Without those variables the integration
+    tests skip themselves.
 
-    The process exit code equals the number of failed tests, so CI can fail a
-    step on any non-zero value.
+    The process exit code equals the number of failed tests plus the number
+    of failed containers (a file that errors during discovery must fail the
+    run), so CI can fail a step on any non-zero value.
 #>
 [CmdletBinding()]
 param(
@@ -45,6 +47,13 @@ else {
 }
 
 $result = Invoke-Pester -Configuration $configuration
-$summary = 'Tests: {0} passed, {1} failed, {2} skipped.' -f $result.PassedCount, $result.FailedCount, $result.SkippedCount
+# A container that fails DISCOVERY (e.g. a parse error in a test file)
+# reports FailedCount 0 - include container failures in the exit code so
+# CI does not treat a broken container as green.
+$containerFailures = 0
+if ($result.PSObject.Properties['FailedContainersCount']) {
+    $containerFailures = [int]$result.FailedContainersCount
+}
+$summary = 'Tests: {0} passed, {1} failed, {2} skipped; containers failed: {3}.' -f $result.PassedCount, $result.FailedCount, $result.SkippedCount, $containerFailures
 Write-Information -MessageData $summary
-exit $result.FailedCount
+exit ($result.FailedCount + $containerFailures)

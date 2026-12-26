@@ -1,0 +1,28 @@
+# Throwaway Samba AD DC for the IdEntity integration tests.
+# Realm: corp.example.com  Admin: CORP\Administrator / P@ssw0rd-lab!
+# See tests/Integration/README.md before using.
+services:
+  samba-dc:
+    image: nowsci/samba-domain:latest
+    container_name: idententity-samba-dc
+    environment:
+      DOMAIN: CORP
+      DOMAINPASS: P@ssw0rd-lab!
+      DNS: true
+      DNS_FORWARDER: "8.8.8.8"
+      NBT: false
+    ports:
+      - "53:53/udp"
+      - "88:88"          # Kerberos
+      - "389:389"        # LDAP (plaintext + StartTLS)
+      - "636:636"        # LDAPS
+      - "464:464"
+      - "135:135"
+    cap_add:
+      - SYS_ADMIN
+    tmpfs:
+      - /run
+      - /run/lock
+    hostname: dc01
+    domainname: corp.example.com
+    restart: unless-stopped

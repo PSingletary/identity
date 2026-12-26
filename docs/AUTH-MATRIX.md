@@ -1,0 +1,96 @@
+# AUTH-MATRIX.md — Authentication × TLS × Platform
+
+Every combination of authentication type and TLS mode on each supported
+platform, with what works, what fails, and why. Grounded in verification
+against .NET 10 / PowerShell 7.5 on macOS (the Unix
+`System.DirectoryServices.Protocols` implementation) and the Windows
+implementation shipped with PowerShell 7.
+
+Platforms: **macOS**, **Linux**, **Windows**. TLS modes: **Ldaps** (port 636
++ `SessionOptions.SecureSocketLayer`), **StartTls** (port 389 +
+`StartTransportLayerSecurity()`), **None** (plaintext port 389). Auth types:
+**Basic** (simple bind), **Negotiate** (Kerberos via GSSAPI on Unix, SSPI on
+Windows), **Anonymous**, **Cert** (SASL EXTERNAL with a TLS client
+certificate).
+
+## Matrix
+
+| Auth \ TLS | Ldaps (636) | StartTls (389+TLS) | None (389) |
+|---|---|---|---|
+| **Basic** | ✅ macOS / Linux / Windows | ✅ Windows only | ⚠️ refused without `-AllowUnencrypted` (all platforms) |
+| **Negotiate** | ✅ Windows; ⚠️ macOS/Linux (see note K) | ✅ Windows only | ✅ Windows; ⚠️ macOS/Linux (see note K) |
+| **Anonymous** | ✅ macOS / Linux / Windows | ✅ Windows only | ✅ macOS / Linux / Windows (if the DC allows) |
+| **Cert (SASL EXTERNAL)** | ✅ Windows only | ✅ Windows only | n/a (no TLS channel) |
+
+## Notes
+
+**Note K (Negotiate on macOS/Linux).** .NET's Unix implementation performs
+SASL through the system GSSAPI library (Heimdal on macOS; MIT krb5 on most
+Linux distributions). Requirements: `kinit user@REALM` before connecting
+(realm UPPERCASE), a valid `/etc/krb5.conf` pointing at the AD KDC, and a
+DC that permits SASL GSSAPI. If the server rejects the mechanism (wire
+code 7, "authentication method not supported") or the bind fails, use
+`-AuthType Basic -TlsMode Ldaps` — functionally equivalent for
+administration. See docs/macOS-kerberos-setup.md. Negotiate binds without
+TLS are acceptable because Kerberos signs/seals the channel itself.
+
+**Note C (certificate validation).**
+
+- Windows: full control — `-SessionOption @{ CertificateAuthorityPath = ... }`
+  (custom CA chain via the `VerifyServerCertificate` callback) and
+  `SkipCertificateValidation` both work.
+- macOS/Linux: **.NET does not allow setting the certificate-validation
+  callback or `TrustedCertificatesDirectory` before the connection exists**
+  (the property setters fail with LDAP 0x51). Consequences:
+  - `CertificateAuthorityPath` is ignored (a warning explains this) —
+    trust the CA in the **system trust store** instead, e.g. on macOS:
+    `sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ca.pem`
+    (Linux: add to the system CA bundle and run `update-ca-trust` /
+    `update-ca-certificates`).
+  - `SkipCertificateValidation` is ignored (warning) — there is no way to
+    disable validation on Unix; an untrusted server cert fails the
+    connection. This is intentional on .NET's side.
+
+**Note S (StartTls).** The Unix implementation of
+`System.DirectoryServices.Protocols` has **no public
+`StartTransportLayerSecurity()` method** (verified by reflection), so
+`-TlsMode StartTls` is a `PlatformNotSupported` error on macOS/Linux.
+`-TlsMode Auto` handles this: on Windows it tries LDAPS then StartTLS; on
+macOS/Linux it is LDAPS-only (mirroring Maester's AD connector behavior).
+
+**Note E (SASL EXTERNAL / client certificate).** SASL EXTERNAL requires the
+TLS client certificate to be offered through `SessionOptions.QueryClientCertificate`,
+which (like the validation callback) is not usable pre-connect on Unix.
+`Connect-AdDirectory -ClientCertificate` therefore errors with guidance on
+macOS/Linux. Windows supports it fully.
+
+**Note P (password operations).** AD itself requires a confidential channel
+for `unicodePwd`: `Set-AdAccountPassword` refuses a cleartext simple-bind
+session (Basic auth + TlsMode None) up front. Kerberos-sealed (Negotiate)
+sessions and TLS sessions are both accepted by AD.
+
+**Note R (plaintext refusal).** `-AuthType Basic` with no TLS on any
+platform is refused by the module itself (`IdEntityPlaintextBindRefused`)
+unless you pass `-AllowUnencrypted` — a simple bind without TLS sends the
+password in cleartext, and Windows Server 2025+ DCs reject it by default.
+Negotiate and Anonymous are never refused on channel-security grounds
+(Kerberos protects itself; anonymous carries no secret).
+
+## PowerShell-command cheat sheet
+
+```powershell
+# macOS/Linux, safest and most common: LDAPS + simple bind
+Connect-AdDirectory -Server dc01.corp.example.com -TlsMode Ldaps `
+    -AuthType Basic -Credential (Get-Credential)
+
+# macOS with a Kerberos ticket (see docs/macOS-kerberos-setup.md)
+kinit patrick@CORP.EXAMPLE.COM
+Connect-AdDirectory -Server dc01.corp.example.com -AuthType Negotiate
+
+# Windows, client certificate (SASL EXTERNAL)
+$cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::CreateFromPemFile('user.pem')
+Connect-AdDirectory -Server dc01 -AuthType Basic -ClientCertificate $cert -TlsMode Ldaps
+
+# Discovery via DNS SRV + Auto TLS
+Connect-AdDirectory -Domain corp.example.com
+```

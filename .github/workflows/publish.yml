@@ -1,0 +1,52 @@
+name: Publish to PowerShell Gallery
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: psgallery
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pwsh
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if ! command -v pwsh >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y powershell
+          fi
+
+      - name: Install Pester 5 + ScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.7.0 -MaximumVersion 5.99.0 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Verify the tag matches the manifest version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}" -replace '^v', ''
+          $manifest = Import-PowerShellDataFile ./src/IdEntity.psd1
+          if ($manifest.ModuleVersion -ne $tag) {
+            throw "Tag $tag does not match manifest version $($manifest.ModuleVersion)."
+          }
+
+      - name: Gates (tests, analyzer, build)
+        shell: pwsh
+        run: |
+          ./tests/run-tests.ps1
+          $findings = @(Invoke-ScriptAnalyzer -Path ./src -Recurse -Severity Information)
+          if ($findings.Count -gt 0) { throw "ScriptAnalyzer reported $($findings.Count) finding(s)." }
+          ./build.ps1 -SkipAnalyzer
+          Import-Module ./output/IdEntity/IdEntity.psd1 -Force -ErrorAction Stop
+          "Built and imported $tag."
+
+      - name: Publish to PSGallery
+        shell: pwsh
+        run: |
+          Publish-Module -Path ./output/IdEntity -NuGetApiKey $env:PSGALLERY_API_KEY -Confirm:$false
+        env:
+          PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}

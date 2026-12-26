@@ -30,8 +30,8 @@
     PrivateData                 = @{
         PSData = @{
             Tags         = @('ActiveDirectory', 'Entra', 'EntraID', 'Graph', 'LDAP', 'CrossPlatform', 'macOS', 'Linux', 'Windows', 'PS7')
-            LicenseUri   = 'https://github.com/patricksingletary/identity/blob/main/LICENSE'
-            ProjectUri   = 'https://github.com/patricksingletary/identity'
+            LicenseUri   = 'https://github.com/PSingletary/identity/blob/main/LICENSE'
+            ProjectUri   = 'https://github.com/PSingletary/identity'
             ReleaseNotes = 'See CHANGELOG.md. Initial scaffold: converters, filter parser, error model.'
         }
     }
