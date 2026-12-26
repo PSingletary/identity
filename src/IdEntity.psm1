@@ -597,6 +597,10 @@ class IdEntityTlsAttempt {
 $script:IdEntityAdSessions = @{}
 $script:IdEntityDefaultAdSessionKey = $null
 
+# Entra backend session record once Connect-IdEntityEntra succeeds:
+# @{ ModuleName; Type = 'Graph'|'Entra'; Connected; ConnectedAtUtc }
+$script:IdEntityEntraBackend = $null
+
 # --- IdEntity: static module code END ---
 
 # =============================================================================
