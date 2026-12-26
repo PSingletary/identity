@@ -8,6 +8,8 @@
     everything under it in one operation using the AD tree-delete control
     (OID 1.2.840.113556.1.4.805). Without -Recursive the server rejects the
     delete when the OU still contains children.
+.EXAMPLE
+    Remove-AdOrganizationalUnit -Identity 'OU=Lab,DC=corp,DC=example,DC=com' -Recursive -Confirm:$false
 #>
 function Remove-AdOrganizationalUnit {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]

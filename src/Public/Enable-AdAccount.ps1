@@ -7,6 +7,8 @@
     Read-modify-write of the ACCOUNTDISABLE bit (0x2) in userAccountControl:
     the current value is fetched first, so unrelated flags are never lost
     (avoids the classic "replace with 0 clears everything" bug).
+.EXAMPLE
+    Enable-AdAccount -Identity jdoe
 #>
 function Enable-AdAccount {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]

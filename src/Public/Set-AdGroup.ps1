@@ -8,6 +8,8 @@
     -Replace, -Remove, -Clear), plus -Description / -ManagedBy convenience
     parameters and -GroupScope / -GroupCategory, which recompute groupType
     from the current value (read-modify-write).
+.EXAMPLE
+    Set-AdGroup -Identity 'Lab Users' -Description 'Lab access group' -Confirm:$false
 #>
 function Set-AdGroup {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]

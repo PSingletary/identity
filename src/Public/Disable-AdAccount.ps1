@@ -6,6 +6,8 @@
 .DESCRIPTION
     Read-modify-write of the ACCOUNTDISABLE bit (0x2) in userAccountControl;
     the current value is fetched first so unrelated flags are preserved.
+.EXAMPLE
+    Disable-AdAccount -Identity jdoe
 #>
 function Disable-AdAccount {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]

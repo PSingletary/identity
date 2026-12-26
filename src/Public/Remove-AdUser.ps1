@@ -2,6 +2,8 @@
 <#
 .SYNOPSIS
     Removes an Active Directory user.
+.EXAMPLE
+    Remove-AdUser -Identity jdoe -Confirm:$false
 #>
 function Remove-AdUser {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]

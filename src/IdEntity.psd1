@@ -16,7 +16,54 @@
     # '*' during development lets the module's own Export-ModuleMember call
     # (Public/*.ps1 basenames only) define the exported surface; build.ps1
     # rewrites this to the explicit function list in the shipped manifest.
-    FunctionsToExport           = @('*')
+    FunctionsToExport           = @(
+    'Add-AdGroupMember',
+    'Add-EntraGroupMember',
+    'Connect-AdDirectory',
+    'Connect-IdEntityEntra',
+    'Disable-AdAccount',
+    'Disconnect-AdDirectory',
+    'Enable-AdAccount',
+    'Get-AdComputer',
+    'Get-AdDirectorySession',
+    'Get-AdGroup',
+    'Get-AdGroupMember',
+    'Get-AdHybridUser',
+    'Get-AdObject',
+    'Get-AdOrganizationalUnit',
+    'Get-AdRootDSE',
+    'Get-AdUser',
+    'Get-EntraGroup',
+    'Get-EntraServicePrincipal',
+    'Get-EntraSignInLog',
+    'Get-EntraUser',
+    'Move-AdObject',
+    'New-AdComputer',
+    'New-AdGroup',
+    'New-AdOrganizationalUnit',
+    'New-AdUser',
+    'New-EntraGroup',
+    'New-EntraUser',
+    'Remove-AdComputer',
+    'Remove-AdGroup',
+    'Remove-AdGroupMember',
+    'Remove-AdObject',
+    'Remove-AdOrganizationalUnit',
+    'Remove-AdUser',
+    'Remove-EntraGroup',
+    'Remove-EntraGroupMember',
+    'Remove-EntraUser',
+    'Rename-AdObject',
+    'Search-AdDirectory',
+    'Set-AdAccountPassword',
+    'Set-AdGroup',
+    'Set-AdObject',
+    'Set-AdUser',
+    'Set-EntraUser',
+    'Set-EntraUserPassword',
+    'Test-AdCredential',
+    'Unlock-AdAccount'
+)
     FormatsToProcess            = @('IdEntity.Formats.ps1xml')
     TypesToProcess              = @()
     RequiredAssemblies          = @()

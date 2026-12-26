@@ -7,6 +7,8 @@
     Mirrors the RSAT Set-ADObject attribute-operation parameters: -Add,
     -Replace, -Remove (delete specific values), and -Clear (delete entire
     attributes).
+.EXAMPLE
+    Set-AdObject -Identity 'CN=Stale Contact,DC=corp,DC=example,DC=com' -Replace @{ description = 'archived' } -Confirm:$false
 #>
 function Set-AdObject {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]

@@ -2,6 +2,8 @@
 <#
 .SYNOPSIS
     Removes an Active Directory group.
+.EXAMPLE
+    Remove-AdGroup -Identity 'Lab Users' -Confirm:$false
 #>
 function Remove-AdGroup {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]

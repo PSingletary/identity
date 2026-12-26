@@ -2,6 +2,8 @@
 <#
 .SYNOPSIS
     Removes an Active Directory computer account.
+.EXAMPLE
+    Remove-AdComputer -Identity WS-001 -Confirm:$false
 #>
 function Remove-AdComputer {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]

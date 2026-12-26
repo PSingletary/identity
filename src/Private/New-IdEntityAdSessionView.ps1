@@ -21,11 +21,14 @@ function New-IdEntityAdSessionView {
         [pscustomobject]$Record
     )
     process {
-        $view = [pscustomobject]@{}
+        # OrderedDictionary + one [pscustomobject] conversion instead of
+        # per-property Add-Member (Microsoft scripting-performance guidance).
+        $properties = [ordered]@{}
         foreach ($property in $Record.PSObject.Properties) {
             if ($property.Name -eq 'Credential') { continue }
-            $view | Add-Member -NotePropertyName $property.Name -NotePropertyValue $property.Value
+            $properties[$property.Name] = $property.Value
         }
+        $view = [pscustomobject]$properties
         $view.PSObject.TypeNames.Insert(0, 'IdEntity.AdSession')
         return $view
     }

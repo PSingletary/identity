@@ -7,6 +7,8 @@
     Mirrors RSAT Remove-ADObject. -TreeDelete adds the AD tree-delete control
     (OID 1.2.840.113556.1.4.805) so a container with children is removed in a
     single operation.
+.EXAMPLE
+    Remove-AdObject -Identity 'CN=Stale Contact,DC=corp,DC=example,DC=com' -Confirm:$false
 #>
 function Remove-AdObject {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]

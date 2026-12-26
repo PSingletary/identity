@@ -14,6 +14,10 @@
       (user -> IdEntity.AdUser, group -> IdEntity.AdGroup, computer ->
       IdEntity.AdComputer, else IdEntity.AdObject); used by Get-AdGroupMember
       and Search-AdDirectory. Without it, -PSTypeName is used as given.
+    - Properties are collected into an OrderedDictionary and converted once
+      with [pscustomobject] - per Microsoft's scripting-performance
+      guidance this is far cheaper than per-property Add-Member on the
+      hot path (it runs for every attribute of every search result).
 #>
 function ConvertFrom-AdSearchResultEntry {
     [CmdletBinding()]
@@ -26,14 +30,16 @@ function ConvertFrom-AdSearchResultEntry {
         [string[]]$EnsureProperties = @()
     )
     process {
-        $object = [pscustomobject]@{}
         $typeName = $PSTypeName
         $objectClass = $null
         $userAccountControl = $null
         $groupType = $null
         $lockoutTime = $null
 
-        $object | Add-Member -NotePropertyName DistinguishedName -NotePropertyValue ([string]$Entry.DistinguishedName)
+        $properties = [ordered]@{
+            DistinguishedName = [string]$Entry.DistinguishedName
+        }
+        $classValues = [System.Collections.Generic.List[string]]::new()
         foreach ($attribute in $Entry.Attributes) {
             $rawValues = $null
             try {
@@ -45,17 +51,16 @@ function ConvertFrom-AdSearchResultEntry {
             if ($attribute.Name -ieq 'objectClass') {
                 # RSAT semantics: ObjectClass is the LEAF class (e.g. 'user'),
                 # not the full top-down class list.
-                $classValues = @()
                 foreach ($classValue in $rawValues) {
                     $text = if ($classValue -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($classValue) } else { "$classValue" }
-                    $classValues += $text
+                    $classValues.Add($text)
                 }
-                $objectClass = $classValues[-1]
-                $object | Add-Member -NotePropertyName objectClass -NotePropertyValue $objectClass
+                $objectClass = $classValues[$classValues.Count - 1]
+                $properties['objectClass'] = $objectClass
                 continue
             }
             $decoded = ConvertFrom-AdLdapAttributeValue -Name $attribute.Name -Values $rawValues
-            $object | Add-Member -NotePropertyName $attribute.Name -NotePropertyValue $decoded
+            $properties[$attribute.Name] = $decoded
             switch ($attribute.Name.ToLowerInvariant()) {
                 'useraccountcontrol' { $userAccountControl = $decoded }
                 'grouptype' { $groupType = $decoded }
@@ -65,20 +70,26 @@ function ConvertFrom-AdSearchResultEntry {
 
         # Computed properties (RSAT ActiveDirectory semantics).
         if ($null -ne $userAccountControl) {
-            $object | Add-Member -NotePropertyName Enabled -NotePropertyValue (($userAccountControl -band 2) -eq 0)
+            $properties['Enabled'] = (($userAccountControl -band 2) -eq 0)
         }
         if ($null -ne $lockoutTime) {
-            $object | Add-Member -NotePropertyName LockedOut -NotePropertyValue (($lockoutTime -as [long]) -gt 0)
+            $properties['LockedOut'] = (($lockoutTime -as [long]) -gt 0)
         }
         if ($null -ne $groupType) {
             $isSecurity = ($groupType -band 0x80000000) -ne 0
-            $category = if ($isSecurity) { 'Security' } else { 'Distribution' }
-            $scope = if (($groupType -band 2) -ne 0) { 'Global' }
+            $properties['GroupCategory'] = if ($isSecurity) { 'Security' } else { 'Distribution' }
+            $properties['GroupScope'] = if (($groupType -band 2) -ne 0) { 'Global' }
             elseif (($groupType -band 4) -ne 0) { 'DomainLocal' }
             elseif (($groupType -band 8) -ne 0) { 'Universal' }
             else { 'Unknown' }
-            $object | Add-Member -NotePropertyName GroupCategory -NotePropertyValue $category
-            $object | Add-Member -NotePropertyName GroupScope -NotePropertyValue $scope
+        }
+
+        # RSAT-style: requested properties exist (as $null) even when the
+        # server did not return them.
+        foreach ($propertyName in $EnsureProperties) {
+            if (-not $properties.Contains($propertyName)) {
+                $properties[$propertyName] = $null
+            }
         }
 
         if ($InferTypeFromObjectClass -and $objectClass) {
@@ -90,13 +101,8 @@ function ConvertFrom-AdSearchResultEntry {
                 default { $typeName = 'IdEntity.AdObject' }
             }
         }
+        $object = [pscustomobject]$properties
         $object.PSObject.TypeNames.Insert(0, $typeName)
-
-        foreach ($propertyName in $EnsureProperties) {
-            if (-not $object.PSObject.Properties[$propertyName]) {
-                $object | Add-Member -NotePropertyName $propertyName -NotePropertyValue $null
-            }
-        }
         return $object
     }
 }

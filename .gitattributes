@@ -1,0 +1,19 @@
+# Normalize line endings to LF on checkin, working-tree LF everywhere
+# (cross-platform project: macOS/Linux/Windows CI must see identical files).
+* text=auto eol=lf
+
+*.ps1 text eol=lf
+*.psd1 text eol=lf
+*.psm1 text eol=lf
+*.ps1xml text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+
+# Windows scripts keep CRLF where the platform requires it
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary
+*.png binary
+*.jpg binary
+*.ico binary

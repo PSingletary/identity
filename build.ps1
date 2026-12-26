@@ -87,7 +87,10 @@ Set-Content -LiteralPath (Join-Path -Path $outputModuleDirectory -ChildPath 'IdE
 # --- manifest: copy with version + export list rewritten ---------------------
 $manifestText = Get-Content -LiteralPath $manifestPath -Raw
 $manifestText = $manifestText -replace "ModuleVersion(\s*)=\s*'[^']*'", "ModuleVersion`$1= '$moduleVersion'"
-$manifestText = $manifestText -replace "(?m)^\s*FunctionsToExport\s*=\s*.*$", "    FunctionsToExport           = @($exportList)"
+# Consume the WHOLE @(...) value (it may span multiple lines in the source
+# manifest) - a single-line `.*$` pattern orphans continuation lines and
+# produces an unparseable manifest.
+$manifestText = $manifestText -replace "(?ms)^\s*FunctionsToExport\s*=\s*@\([^)]*\)", "    FunctionsToExport           = @($exportList)"
 Set-Content -LiteralPath (Join-Path -Path $outputModuleDirectory -ChildPath 'IdEntity.psd1') -Value $manifestText
 
 # --- ship files alongside the module -----------------------------------------

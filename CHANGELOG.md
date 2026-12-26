@@ -94,6 +94,17 @@ Initial release: complete cross-platform AD (LDAP) CRUD plus the Entra ID
   gate, build + import-speed smoke), PSGallery publish workflow on `v*` tags,
   and a Samba AD DC docker-compose harness for the gated integration suite
   (`tests/Integration/`).
+- **Standards conformance suite** (`tests/Unit/Standards.Tests.ps1`),
+  grounded in Microsoft Learn and PoshCode guidance: approved verbs for
+  every cmdlet, comment-based help with a synopsis AND example for every
+  exported command, explicit `FunctionsToExport` (no wildcards - per
+  Microsoft's module-authoring performance guidance) with a drift guard
+  against the `Public/` source basenames, explicit empty
+  `CmdletsToExport`/`AliasesToExport`, `Test-ModuleManifest` validation,
+  and the Gallery-required metadata fields.
+- **Repo hygiene**: `.editorconfig` (PoshCode layout rules) and
+  `.gitattributes` (LF normalization for identical files across the
+  macOS/Linux/Windows CI matrix).
 
 ### Notable platform findings baked into the implementation
 

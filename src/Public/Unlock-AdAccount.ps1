@@ -2,6 +2,8 @@
 <#
 .SYNOPSIS
     Unlocks a locked-out Active Directory account (lockoutTime = 0).
+.EXAMPLE
+    Unlock-AdAccount -Identity jdoe   # clears lockoutTime after an AD lockout
 #>
 function Unlock-AdAccount {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
