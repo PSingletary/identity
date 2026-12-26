@@ -17,7 +17,10 @@ AfterAll {
 Describe 'ConvertFrom-IdEntitySessionOption' {
     It 'returns defaults when no option is given' {
         $option = InModuleScope -ModuleName IdEntity { ConvertFrom-IdEntitySessionOption -SessionOption $null }
-        $option | Should -BeOfType [IdEntityAdSessionOption]
+        # Type-NAME assertion, not a [type] literal: Pester 5 (CI) cannot
+        # resolve module-defined classes from `Should -BeOfType [<class>]`
+        # in test scope; Pester 6 can. The name check works on both.
+        $option.GetType().Name | Should -Be 'IdEntityAdSessionOption'
         $option.OperationTimeoutSeconds | Should -Be 30
         $option.PageSize | Should -Be 1000
         $option.ReferralChasing | Should -Be 'None'
