@@ -1,0 +1,32 @@
+#Requires -Version 7.4
+<#
+.SYNOPSIS
+    Builds the pipeline-visible view of an AD session record: every property
+    except Credential.
+
+.DESCRIPTION
+    The internal pool record retains the caller's PSCredential so
+    Repair-IdEntityAdSession can transparently rebind after server
+    failures. That credential must NOT be reachable from the objects
+    handed to user code (red-team finding SEC-04, option B), so
+    Connect-AdDirectory and Get-AdDirectorySession return this view.
+    Cmdlets receiving a view as -Session resolve it back to the live pool
+    record by Key in Get-IdEntityActiveSession, so reconnects and
+    connection updates keep working.
+#>
+function New-IdEntityAdSessionView {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)]
+        [pscustomobject]$Record
+    )
+    process {
+        $view = [pscustomobject]@{}
+        foreach ($property in $Record.PSObject.Properties) {
+            if ($property.Name -eq 'Credential') { continue }
+            $view | Add-Member -NotePropertyName $property.Name -NotePropertyValue $property.Value
+        }
+        $view.PSObject.TypeNames.Insert(0, 'IdEntity.AdSession')
+        return $view
+    }
+}

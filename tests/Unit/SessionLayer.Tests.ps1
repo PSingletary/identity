@@ -157,6 +157,29 @@ Describe 'Connect-AdDirectory (mocked transport)' {
         @(Get-AdDirectorySession).Count | Should -Be 1
     }
 
+    It 'never exposes the credential on session objects (SEC-04 option B)' {
+        $credential = [pscredential]::new('CORP\admin', (ConvertTo-SecureString 'pw' -AsPlainText -Force))
+        $session = Connect-AdDirectory -Server 'dc01.corp.example.com' -AuthType Basic -TlsMode Ldaps -Credential $credential
+        $session.PSObject.Properties['Credential'] | Should -BeNullOrEmpty
+        (Get-AdDirectorySession).PSObject.Properties['Credential'] | Should -BeNullOrEmpty
+        (Get-AdDirectorySession -Default).PSObject.Properties['Credential'] | Should -BeNullOrEmpty
+        # the internal pool record still holds the credential for reconnect
+        $pool = InModuleScope -ModuleName IdEntity { $script:IdEntityAdSessions }
+        @($pool.Values).Count | Should -Be 1
+        @($pool.Values)[0].Credential | Should -Be $credential
+    }
+
+    It 'resolves session views back to the internal pool record by Key' {
+        $credential = [pscredential]::new('CORP\admin', (ConvertTo-SecureString 'pw' -AsPlainText -Force))
+        $session = Connect-AdDirectory -Server 'dc01.corp.example.com' -AuthType Basic -TlsMode Ldaps -Credential $credential
+        $resolved = InModuleScope -ModuleName IdEntity -Parameters @{ View = $session } {
+            param($View)
+            Get-IdEntityActiveSession -Session $View
+        }
+        $resolved.PSObject.Properties['Credential'] | Should -Not -BeNullOrEmpty
+        $resolved.Credential | Should -Be $credential
+    }
+
     It 'requires -Server or -Domain' {
         { Connect-AdDirectory -AuthType Anonymous } | Should -Throw -ErrorId 'IdEntityServerOrDomainRequired'
     }

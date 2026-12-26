@@ -19,6 +19,13 @@ function Get-IdEntityActiveSession {
             if (-not $Session.Key -or -not $Session.Connection) {
                 throw (ConvertTo-IdEntityErrorRecord -Message 'The -Session object is not a valid IdEntity session (expected a Connect-AdDirectory / Get-AdDirectorySession result).' -ErrorId 'IdEntityInvalidSession' -Category InvalidArgument -TargetObject $Session)
             }
+            # Prefer the LIVE pool record (SEC-04): session objects returned
+            # to the pipeline are views without the Credential; resolving by
+            # Key gives cmdlets the internal record so transparent reconnect
+            # and post-repair Connection updates keep working.
+            if ($script:IdEntityAdSessions.ContainsKey([string]$Session.Key)) {
+                return $script:IdEntityAdSessions[[string]$Session.Key]
+            }
             return $Session
         }
         if ($script:IdEntityDefaultAdSessionKey -and $script:IdEntityAdSessions.ContainsKey($script:IdEntityDefaultAdSessionKey)) {

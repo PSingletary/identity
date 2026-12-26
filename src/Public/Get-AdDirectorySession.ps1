@@ -22,16 +22,18 @@ function Get-AdDirectorySession {
     process {
         if ($Default) {
             if ($script:IdEntityDefaultAdSessionKey -and $script:IdEntityAdSessions.ContainsKey($script:IdEntityDefaultAdSessionKey)) {
-                $record = $script:IdEntityAdSessions[$script:IdEntityDefaultAdSessionKey]
-                $record | Add-Member -Force -NotePropertyName IsDefault -NotePropertyValue $true
-                return $record
+                # Views never expose the Credential property (SEC-04).
+                $view = New-IdEntityAdSessionView -Record $script:IdEntityAdSessions[$script:IdEntityDefaultAdSessionKey]
+                $view | Add-Member -Force -NotePropertyName IsDefault -NotePropertyValue $true
+                return $view
             }
             return
         }
         $records = @($script:IdEntityAdSessions.Values) | Sort-Object CreatedAtUtc
         foreach ($record in $records) {
-            $record | Add-Member -Force -NotePropertyName IsDefault -NotePropertyValue ($record.Key -eq $script:IdEntityDefaultAdSessionKey)
-            Write-Output $record
+            $view = New-IdEntityAdSessionView -Record $record
+            $view | Add-Member -Force -NotePropertyName IsDefault -NotePropertyValue ($record.Key -eq $script:IdEntityDefaultAdSessionKey)
+            Write-Output $view
         }
     }
 }

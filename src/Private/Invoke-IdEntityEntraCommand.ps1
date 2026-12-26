@@ -44,7 +44,10 @@ function Invoke-IdEntityEntraCommand {
                 $splat[$key] = $Parameters[$key]
             }
             else {
-                Write-Verbose ("Parameter '-{0}' is not accepted by '{1}'; skipping (SDK version difference)." -f $key, $backendCommand)
+                # SEC-05: a dropped parameter can silently change what the
+                # operation did (e.g. a renamed PasswordProfile after SDK
+                # drift) - surface it in default output, not just verbose.
+                Write-Warning ("Parameter '-{0}' is not accepted by '{1}'; the operation ran without it (SDK version difference)." -f $key, $backendCommand)
             }
         }
 

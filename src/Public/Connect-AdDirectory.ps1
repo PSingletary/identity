@@ -123,9 +123,13 @@ function Connect-AdDirectory {
                     CreatedAtUtc = [datetimeoffset]::UtcNow
                 }
                 Register-IdEntityAdSession -Record $record
-                $record | Add-Member -Force -NotePropertyName IsDefault -NotePropertyValue ($record.Key -eq $script:IdEntityDefaultAdSessionKey)
+                # Return the pipeline view WITHOUT the Credential property
+                # (SEC-04): the credential stays on the internal pool record
+                # for transparent reconnect, never on user-visible objects.
+                $view = New-IdEntityAdSessionView -Record $record
+                $view | Add-Member -Force -NotePropertyName IsDefault -NotePropertyValue ($record.Key -eq $script:IdEntityDefaultAdSessionKey)
                 Write-Verbose ("Connected to {0}:{1} (TLS: {2}, auth: {3})." -f $Server, $attempt.Port, $attempt.Mode, $effectiveAuth)
-                return $record
+                return $view
             }
             catch {
                 $lastError = $_

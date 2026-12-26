@@ -15,7 +15,7 @@ jobs:
         os: [macos-latest, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (SEC-02: SHA-pinned)
 
       - name: Install pwsh (non-Windows)
         if: runner.os != 'Windows'
@@ -33,8 +33,10 @@ jobs:
       - name: Install Pester 5 + ScriptAnalyzer
         shell: pwsh
         run: |
-          Install-Module Pester -MinimumVersion 5.7.0 -MaximumVersion 5.99.0 -Force -SkipPublisherCheck -Scope CurrentUser
-          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          # SEC-03: exact pins - unpinned Gallery installs would let a
+          # compromised 5.x/1.x release execute with runner privileges.
+          Install-Module Pester -RequiredVersion 5.9.2 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
 
       - name: Unit tests (domain-free)
         shell: pwsh

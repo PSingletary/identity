@@ -17,3 +17,6 @@ coverage/
 # Local-only scratch
 *.local.ps1
 .env
+
+# Red-team findings ledger - NEVER COMMIT (curated vuln menu if leaked)
+red-team-output/

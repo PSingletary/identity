@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: psgallery
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (SEC-02: SHA-pinned, mutable tags are a supply-chain vector)
 
       - name: Install pwsh
         if: runner.os != 'Windows'
@@ -22,17 +22,23 @@ jobs:
       - name: Install Pester 5 + ScriptAnalyzer
         shell: pwsh
         run: |
-          Install-Module Pester -MinimumVersion 5.7.0 -MaximumVersion 5.99.0 -Force -SkipPublisherCheck -Scope CurrentUser
-          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          # SEC-03: exact pins - unpinned Gallery installs would let a
+          # compromised 5.x/1.x release execute with runner privileges.
+          Install-Module Pester -RequiredVersion 5.9.2 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
 
       - name: Verify the tag matches the manifest version
         shell: pwsh
+        # SEC-01: the tag name is untrusted input - pass it through env:
+        # indirection, NEVER interpolate ${{ }} into a run: script.
         run: |
-          $tag = "${{ github.ref_name }}" -replace '^v', ''
+          $tag = $env:REF_NAME -replace '^v', ''
           $manifest = Import-PowerShellDataFile ./src/IdEntity.psd1
           if ($manifest.ModuleVersion -ne $tag) {
             throw "Tag $tag does not match manifest version $($manifest.ModuleVersion)."
           }
+        env:
+          REF_NAME: ${{ github.ref_name }}
 
       - name: Gates (tests, analyzer, build)
         shell: pwsh

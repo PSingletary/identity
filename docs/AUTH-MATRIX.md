@@ -94,3 +94,22 @@ Connect-AdDirectory -Server dc01 -AuthType Basic -ClientCertificate $cert -TlsMo
 # Discovery via DNS SRV + Auto TLS
 Connect-AdDirectory -Domain corp.example.com
 ```
+
+## Credential retention in sessions (security note)
+
+Pooled AD sessions keep the caller's PSCredential so they can transparently
+reconnect after a server failure (LDAP 0x51). Two properties of this design:
+
+- **Session objects never expose the credential.** The objects returned by
+  `Connect-AdDirectory` and `Get-AdDirectorySession` are views without the
+  Credential property; the credential lives only on the module-internal
+  pool record for the rebind path.
+- **On macOS/Linux, .NET SecureString is plaintext in process memory.**
+  This is a .NET-on-Unix platform property (there is no DPAPI), not an
+  IdEntity behavior; anything running in the same PowerShell process can
+  read process memory. Keep long-lived sessions short on shared hosts and
+  run `Disconnect-AdDirectory` when done — it disposes the connection and
+  drops the retained credential.
+
+Negotiate/Kerberos sessions store no credential at all (the GSSAPI ticket
+cache is used).
