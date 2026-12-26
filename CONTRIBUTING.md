@@ -58,30 +58,26 @@ The repository is mirrored between GitHub and Tangled (ATProto git):
   (GitHub Actions run the 3-OS test matrix; tags `v*` publish to the
   PowerShell Gallery via `.github/workflows/publish.yml` with the
   `PSGALLERY_API_KEY` secret).
-- **Mirror**: Tangled at `https://tangled.org/<owner>/identity`
+- **Mirror**: Tangled at `https://tangled.org/psingletary.com/identity-mirror`
   (ATProto git; issues and pull requests live wherever you prefer to
   receive them).
 
-### Creating the Tangled mirror (one-time)
+### Tangled mirror (already set up)
 
-The `tangled` CLI requires an owner-authorized login
-(`tangled auth login <handle>` — a browser click), then:
+The mirror repo was created via the tangled.org web UI and is on
+`knot1.tangled.sh` (repo DID `did:plc:twwaknc7dyrvj3fwzcmcmpra`,
+SHA-1 object format — matching this repository's history). The remote is
+configured as `tangled`:
 
 ```bash
-tangled repo create identity \
-    --description "Cross-platform PowerShell AD + Entra ID module" \
-    --knot knot1.tangled.sh \
-    --visibility public \
-    --default-branch main
-
-# IMPORTANT: check the object format before adding the remote. If the
-# knot creates the repository as SHA-256 and your checkout is SHA-1,
-# git cannot push the existing history — re-init or pick a knot/format
-# that matches (git rev-parse --show-object-format).
-tangled auth setup-git --repo <owner>/identity   # per-checkout credential helper
-git remote add tangled https://tangled.org/<owner>/identity
-git push tangled main
+git remote add tangled psingletary.com@tangled.org:did:plc:twwaknc7dyrvj3fwzcmcmpra
+git push -u tangled main
 ```
+
+Pushes use SSH with the handle as the user; if SSH is not yet authorized
+on a new checkout, `tangled auth login psingletary.com` followed by
+`tangled auth setup-git --repo psingletary.com/identity-mirror` configures
+the per-checkout credential helper.
 
 Everyday mirroring is then `git push origin main && git push tangled main`.
 
