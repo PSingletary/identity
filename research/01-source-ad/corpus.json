@@ -1,0 +1,3199 @@
+[
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-unicodepwd",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-unicodepwd",
+    "title": "Unicode-Pwd attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:unicodePwd",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T16:57:35Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The password of the user in Windows NT one-way format (OWF). Windows 2000 uses the Windows NT OWF. This property is used only by the operating system.",
+        "context": "description"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.90 |",
+        "context": "history table"
+      },
+      {
+        "text": "| Ldap-Display-Name | unicodePwd |",
+        "context": "history table"
+      },
+      {
+        "text": "| Size | - |",
+        "context": "history table"
+      },
+      {
+        "text": "| Is-Single-Valued | True |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| Update Privilege | Domain administrator or account owner. |",
+        "context": "history table"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Schema entry. Syntax Object(Replica-Link) (anchor text only; the cell is a link, so it is recorded in notes). Attribute-Id 1.2.840.113556.1.4.90. System-Id-Guid bf9679e1-0de6-11d0-a285-00aa003049e2. Value is the NT OWF, not reversible; never readable via LDAP.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/6e803168-f140-4d23-b2d3-c3a8ab5917d2",
+    "final_url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/6e803168-f140-4d23-b2d3-c3a8ab5917d2",
+    "title": "[MS-ADTS]: unicodePwd | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:unicodePwd",
+    "last_updated": "2025-04-08",
+    "fetched_utc": "2026-12-27T16:57:35Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This attribute is written by an LDAP Modify under the following restricted conditions.",
+        "context": "3.1.1.3.1.5.1 opening paragraph"
+      },
+      {
+        "text": "If the Modify request contains a single replace operation containing a value Vrep for unicodePwd, the server considers the request to be an administrative reset of the password, that is, a password modification without knowledge of the old password.",
+        "context": "delete+add = change; single replace = admin reset"
+      },
+      {
+        "text": "For the password reset to succeed, the server enforces the requirement that the client possess the \"User-Force-Change-Password\" control access right on the user or inetOrgPerson object whose password is to be reset.",
+        "context": "access rights required"
+      },
+      {
+        "text": "then the DC permits modification of the unicodePwd attribute over a connection that is neither SSL/TLS-encrypted nor SASL-encrypted.",
+        "context": "AD LDS dSHeuristics exception"
+      },
+      {
+        "text": "The syntax of the unicodePwd attribute is Object(Replica-Link).",
+        "context": "syntax sentence (line break inside the page)"
+      },
+      {
+        "text": "The 10-byte octet string is then BER-encoded and sent in an LDAP Modify request as described previously.",
+        "context": "encoding example"
+      },
+      {
+        "text": "Vpassword is the value the DC uses for the password—the actual password, not a password hash.",
+        "context": "decoding procedure"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Semantics page for unicodePwd writes: LDAPS (128-bit+) or SASL-layer encryption required; delete+add = password change (needs User-Change-Password and the old password), single replace = admin reset (needs User-Force-Change-Password). Value must be UTF-16LE quoted password, BER-encoded. Inline links on the page prevent quoting the SSL/TLS and SASL sentences verbatim.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-useraccountcontrol",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-useraccountcontrol",
+    "title": "User-Account-Control attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:userAccountControl",
+    "last_updated": "2021-08-19",
+    "fetched_utc": "2026-12-27T16:57:35Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Flags that control the behavior of the user account.",
+        "context": "description"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.8 |",
+        "context": "history table"
+      },
+      {
+        "text": "This attribute value can be zero or a combination of one or more of the following values.",
+        "context": "Remarks: flag table preamble"
+      },
+      {
+        "text": "The user account is disabled.",
+        "context": "Remarks row 0x00000002"
+      },
+      {
+        "text": "The account is currently locked out.",
+        "context": "Remarks row 0x00000010"
+      },
+      {
+        "text": "The password for this account will never expire.",
+        "context": "Remarks row 0x00010000"
+      },
+      {
+        "text": "The account is enabled for delegation. This is a security-sensitive setting; accounts with this option enabled should be strictly controlled.",
+        "context": "Remarks row 0x01000000"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Schema + Remarks flag table with ADS_UF_* identifiers and 0x hex values (identifiers are links; flag values/descriptions quoted). Syntax Enumeration, 4 bytes, Attribute-Id 1.2.840.113556.1.4.8. Indexed=True, in Global Catalog=True.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties",
+    "final_url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties",
+    "title": "UserAccountControl property flags - Windows Server | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:userAccountControl",
+    "last_updated": "2026-02-12",
+    "fetched_utc": "2026-12-27T16:57:35Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The flags are cumulative. To disable a user's account, set the UserAccountControl attribute to 0x0202 (0x002 + 0x0200). In decimal, it's 514 (2 + 512).",
+        "context": "List of property flags preamble"
+      },
+      {
+        "text": "You can't set some of the values on a user or computer object because these values can be set or reset only by the directory service.",
+        "context": "flags you cannot set"
+      },
+      {
+        "text": "ACCOUNTDISABLE | 0x0002 | 2",
+        "context": "flag table row"
+      },
+      {
+        "text": "NORMAL\\_ACCOUNT | 0x0200 | 512",
+        "context": "flag table row"
+      },
+      {
+        "text": "DONT\\_EXPIRE\\_PASSWORD | 0x10000 | 65536",
+        "context": "flag table row (name spelled DONT_EXPIRE_PASSWORD here)"
+      },
+      {
+        "text": "DONT\\_EXPIRE\\_PASSWD - Represents the password, which should never expire on the account.",
+        "context": "Property flag descriptions (name spelled DONT_EXPIRE_PASSWD here)"
+      },
+      {
+        "text": "Typical user: 0x200 (512)",
+        "context": "default values"
+      }
+    ],
+    "relevance": "high",
+    "notes": "KB 305144 re-published on learn.microsoft.com: hex + decimal flag table, which flags are directory-service-only, default values. Same page spells the no-expiry bit DONT_EXPIRE_PASSWORD in the table and DONT_EXPIRE_PASSWD in the prose; adschema spells it ADS_UF_DONT_EXPIRE_PASSWD - both spellings quoted.",
+    "conflict": true
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adsi/search-filter-syntax",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adsi/search-filter-syntax",
+    "title": "Search Filter Syntax - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ldap:filter-syntax",
+    "last_updated": "2021-03-25",
+    "fetched_utc": "2026-12-27T16:57:35Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "ADSI supports the LDAP search filters as defined in RFC2254.",
+        "context": "intro"
+      },
+      {
+        "text": "In addition to the operators above, LDAP defines two matching rule object identifiers (OIDs) that can be used to perform bitwise comparisons of numeric values.",
+        "context": "Operators: matching-rule OIDs"
+      },
+      {
+        "text": "The following table lists the matching rule OIDs implemented by LDAP.",
+        "context": "Operators"
+      },
+      {
+        "text": "1.2.840.113556.1.4.803",
+        "context": "matching rule table row 1 - LDAP_MATCHING_RULE_BIT_AND"
+      },
+      {
+        "text": "A match is found only if all bits from the attribute match the value. This rule is equivalent to a bitwise AND operator.",
+        "context": "1.2.840.113556.1.4.803 description"
+      },
+      {
+        "text": "1.2.840.113556.1.4.804",
+        "context": "matching rule table row 2 - LDAP_MATCHING_RULE_BIT_OR"
+      },
+      {
+        "text": "1.2.840.113556.1.4.1941",
+        "context": "matching rule table row 3 - LDAP_MATCHING_RULE_IN_CHAIN"
+      },
+      {
+        "text": "Be aware that spaces cannot be used in this string.",
+        "context": "value must be a decimal number, no spaces"
+      },
+      {
+        "text": "(&(objectCategory=group)(groupType:1.2.840.113556.1.4.803:=2147483648))",
+        "context": "example: bitwise security-group filter"
+      },
+      {
+        "text": "(memberof:1.2.840.113556.1.4.1941:=cn=Group1,OU=groupsOU,DC=x)",
+        "context": "example: in-chain memberOf query"
+      }
+    ],
+    "relevance": "high",
+    "notes": "The bitwise matching-rule OIDs used in filters (803 AND, 804 OR, 1941 IN_CHAIN), the <attribute>:<OID>:=<value> form, decimal-only constraint, special-character escapes (\\2a \\28 \\29 \\5c \\00 \\2f).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-pwdlastset",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-pwdlastset",
+    "title": "Pwd-Last-Set attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:pwdLastSet",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T16:59:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The date and time that the password for this account was last changed. This value is stored as a large integer that represents the number of 100 nanosecond intervals since January 1, 1601 (UTC).",
+        "context": "description"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.96 |",
+        "context": "history table"
+      },
+      {
+        "text": "| Size | 8 bytes |",
+        "context": "history table"
+      },
+      {
+        "text": "| Update Privilege | This value is set by the system. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Update Frequency | Each time the password is changed. |",
+        "context": "history table"
+      },
+      {
+        "text": "The high part of this large integer corresponds to the dwHighDateTime member of the",
+        "context": "Remarks: FILETIME split"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax Interval (anchor text; the syntax cell is a link), 8 bytes, Attribute-Id 1.2.840.113556.1.4.96, system-set. Description states the 0-value meaning (must set password at next logon unless UF_DONT_EXPIRE_PASSWD) but the sentence contains an inline link so it is not quoted here - see unverified_claims.md.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-lastlogontimestamp",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-lastlogontimestamp",
+    "title": "Last-Logon-Timestamp attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:lastLogonTimestamp",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T16:59:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This is the time that the user last logged into the domain. This value is stored as a large integer that represents the number of 100-nanosecond intervals since January 1, 1601 (UTC).",
+        "context": "description"
+      },
+      {
+        "text": "The initial update after the raise of the domain functional level is calculated as 14 days minus random percentage of 5 days.",
+        "context": "description: update interval"
+      },
+      {
+        "text": "| Update Frequency | When the user logs on, and if this value is older than the current time minus the value of msDS-LogonTimeSyncInterval. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.1696 |",
+        "context": "history table"
+      },
+      {
+        "text": "| Is Indexed | True |",
+        "context": "Windows Server 2008+ table"
+      },
+      {
+        "text": "| In Global Catalog | True |",
+        "context": "Windows Server 2008+ table"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax Interval, Attribute-Id 1.2.840.113556.1.4.1696, indexed/GC-replicated since Windows Server 2008. Updated only when older than current_time - msDS-LogonTimeSyncInterval; initial interval 14 days minus random up to 5 days. Not a live value.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-lastlogon",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-lastlogon",
+    "title": "Last-Logon attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:lastLogon",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T16:59:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The last time the user logged on. This value is stored as a large integer that represents the number of 100-nanosecond intervals since January 1, 1601 (UTC). A value of zero means that the last logon time is unknown.",
+        "context": "description"
+      },
+      {
+        "text": "This attribute is not replicated and is maintained separately on each domain controller in the domain.",
+        "context": "Remarks"
+      },
+      {
+        "text": "To get an accurate value for the user's last logon in the domain, the Last-Logon attribute for the user must be retrieved from every domain controller in the domain.",
+        "context": "Remarks"
+      },
+      {
+        "text": "The largest value that is retrieved is the true last logon time for that user.",
+        "context": "Remarks"
+      },
+      {
+        "text": "| Update Frequency | Each time the user logs on. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.52 |",
+        "context": "history table"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax Interval, Attribute-Id 1.2.840.113556.1.4.52. Not replicated - per-DC value; true last logon = maximum over every DC. Contrast with lastLogonTimestamp.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-ms-ds-consistencyguid",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-ms-ds-consistencyguid",
+    "title": "MS-DS-Consistency-Guid attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:ms-DS-ConsistencyGuid",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T16:59:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This attribute is used to check consistency between the directory and another object, database, or application, by comparing GUIDs.",
+        "context": "description"
+      },
+      {
+        "text": "| Ldap-Display-Name | mS-DS-ConsistencyGuid |",
+        "context": "history table (LDAP display name casing)"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.1360 |",
+        "context": "history table"
+      },
+      {
+        "text": "Object(Replica-Link)",
+        "context": "Syntax cell anchor text (cell is a link)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "LDAP display name is mS-DS-ConsistencyGuid (lowercase s after m). Syntax Object(Replica-Link), Attribute-Id 1.2.840.113556.1.4.1360, single-valued, System-Only=False, classes used in Top (applies to any object class). Writable - see Entra Connect sourceAnchor row.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/plan-connect-design-concepts",
+    "final_url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/plan-connect-design-concepts",
+    "title": "Microsoft Entra Connect: Design concepts - Microsoft Entra ID | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:ms-DS-ConsistencyGuid",
+    "last_updated": "2025-04-09",
+    "fetched_utc": "2026-12-27T16:59:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The sourceAnchor attribute is defined as an attribute immutable during the lifetime of an object. It uniquely identifies an object as being the same object on-premises and in Microsoft Entra ID. The attribute is also called immutableId and the two names are used interchangeably.",
+        "context": "sourceAnchor"
+      },
+      {
+        "text": "If you've a single forest on-premises, then the attribute you should use is objectGUID.",
+        "context": "Selecting a good sourceAnchor attribute"
+      },
+      {
+        "text": "By default, Microsoft Entra Connect (version 1.1.486.0 and older) uses objectGUID as the sourceAnchor attribute. ObjectGUID is system-generated. You can't specify its value when creating on-premises AD objects.",
+        "context": "Using ms-DS-ConsistencyGuid as sourceAnchor"
+      },
+      {
+        "text": "For any given on-premises AD User object whose ms-DS-ConsistencyGuid attribute isn't populated, Microsoft Entra Connect writes its objectGUID value back to the ms-DS-ConsistencyGuid attribute in on-premises Active Directory.",
+        "context": "Using ms-DS-ConsistencyGuid as sourceAnchor"
+      },
+      {
+        "text": "For this feature to work, the AD DS account used to synchronize with on-premises Active Directory must be granted write permission to the ms-DS-ConsistencyGuid attribute in on-premises Active Directory.",
+        "context": "Permission required"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Ties objectGUID, ms-DS-ConsistencyGuid and cloud immutableId together: sourceAnchor == immutableId; objectGUID default (system-generated, not settable); ms-DS-ConsistencyGuid is the configurable alternative written by Entra Connect when empty; needs write permission on the attribute. Topic overlaps stream ENTRA.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-samaccountname",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-samaccountname",
+    "title": "SAM-Account-Name attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:sAMAccountName",
+    "last_updated": "2024-09-10",
+    "fetched_utc": "2026-12-27T16:59:38Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The logon name used to support clients and servers running earlier versions of the operating system, such as Windows NT 4.0, Windows 95, Windows 98, and LAN Manager.",
+        "context": "description"
+      },
+      {
+        "text": "This attribute must be 20 characters or fewer to support earlier clients, and cannot contain any of these characters:",
+        "context": "description: length and forbidden characters"
+      },
+      {
+        "text": "| Size | 20 characters or fewer. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.221 |",
+        "context": "history table"
+      },
+      {
+        "text": "| Update Frequency | This value should be assigned when the account record is created, and should not change. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Is Indexed | True |",
+        "context": "Windows Server 2012 table"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax String(Unicode), Attribute-Id 1.2.840.113556.1.4.221, 20-character legacy limit and forbidden character list (/ \\ [ ] : ; | = , + * ? < >). Indexed and in Global Catalog. Assigned at creation, should not change.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-userprincipalname",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-userprincipalname",
+    "title": "User-Principal-Name attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:userPrincipalName",
+    "last_updated": "2025-01-09",
+    "fetched_utc": "2026-12-27T16:59:38Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This attribute contains the UPN that is an Internet-style login name for a user based on the Internet standard",
+        "context": "description (sentence continues with a linked RFC 822 reference)"
+      },
+      {
+        "text": "The UPN is shorter than the distinguished name and easier to remember.",
+        "context": "description"
+      },
+      {
+        "text": "By convention, this should map to the user email name.",
+        "context": "description"
+      },
+      {
+        "text": "| Update Frequency | In theory this should never change. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Update Privilege | Domain administrator or account owner. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.656 |",
+        "context": "history table"
+      },
+      {
+        "text": "In ADAM, this attribute is not required to be in the Internet standard RFC 822 format; it can be a simple name.",
+        "context": "Remarks"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax String(Unicode), Attribute-Id 1.2.840.113556.1.4.656, indexed, GC. Internet-style RFC 822 login name (UPN), not the DN and not the sAMAccountName.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-member",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-member",
+    "title": "Member attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:member",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T16:59:38Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The list of users that belong to the group.",
+        "context": "description"
+      },
+      {
+        "text": "| Attribute-Id | 2.5.4.31 |",
+        "context": "history table"
+      },
+      {
+        "text": "| Link-Id | 2 |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| Is-Single-Valued | False |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| Update Frequency | Each time a user is added to or removed from a group. |",
+        "context": "history table"
+      },
+      {
+        "text": "Object(DS-DN)",
+        "context": "Syntax cell anchor text (cell is a link)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax Object(DS-DN), Attribute-Id 2.5.4.31, Link-Id 2 (linked attribute: member/memberOf pair), multi-valued (Is-Single-Valued False). Classes used in Group, Group-Of-Names, MSMQ-Group. Forward link written on the group object.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-primarygroupid",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-primarygroupid",
+    "title": "Primary-Group-ID attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:primaryGroupID",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T16:59:38Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Contains the relative identifier (RID) for the primary group of the user. By default, this is the RID for the Domain Users group.",
+        "context": "description"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.98 |",
+        "context": "history table"
+      },
+      {
+        "text": "| Update Privilege | This value is set by the system. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Is-Single-Valued | True |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "Enumeration",
+        "context": "Syntax cell anchor text (cell is a link)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax Enumeration, 4 bytes, Attribute-Id 1.2.840.113556.1.4.98, single-valued, indexed, GC. Holds the RID of the primary group (default Domain Users); it is NOT a DN and the primary group does not appear in member/memberOf.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-grouptype",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-grouptype",
+    "title": "Group-Type attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:groupType",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T16:59:38Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Contains a set of flags that define the type and scope of a group object.",
+        "context": "description"
+      },
+      {
+        "text": "This attribute can be zero or a combination of one or more of the following values.",
+        "context": "Remarks: flag table preamble"
+      },
+      {
+        "text": "| 1 (0x00000001) | Specifies a group that is created by the system. |",
+        "context": "Remarks row"
+      },
+      {
+        "text": "| 2 (0x00000002) | Specifies a group with global scope. |",
+        "context": "Remarks row"
+      },
+      {
+        "text": "| 4 (0x00000004) | Specifies a group with domain local scope. |",
+        "context": "Remarks row"
+      },
+      {
+        "text": "| 8 (0x00000008) | Specifies a group with universal scope. |",
+        "context": "Remarks row"
+      },
+      {
+        "text": "| 2147483648 (0x80000000) | Specifies a security group. If this flag is not set, then the group is a distribution group. |",
+        "context": "Remarks row"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.750 |",
+        "context": "history table"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax Enumeration, Attribute-Id 1.2.840.113556.1.4.750, indexed, GC. Bit flags: 1 builtin/system, 2 global, 4 domain local, 8 universal, 16 APP_BASIC, 32 APP_QUERY, 0x80000000 security-enabled. Rows 16/32 contain escaped underscores (APP\\_BASIC, APP\\_QUERY) so they are transcribed in ad-attributes.md, not quoted.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-memberof",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-memberof",
+    "title": "Is-Member-Of-DL attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:memberOf",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T17:09:11Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The distinguished name of the groups to which this object belongs.",
+        "context": "description"
+      },
+      {
+        "text": "| Ldap-Display-Name | memberOf |",
+        "context": "history table"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.2.102 |",
+        "context": "history table"
+      },
+      {
+        "text": "| Link-Id | 3 |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| System-Only | True |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| Is-Single-Valued | False |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| Is Indexed | False |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| In Global Catalog | False |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "Object(DS-DN)",
+        "context": "Syntax cell anchor text (cell is a link)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Back-link of member (member Link-Id 2, memberOf Link-Id 3). System-Only True, multi-valued, NOT indexed, NOT in Global Catalog, Classes used in Top (applies to any object class). CN Is-Member-Of-DL. System-Id-Guid bf967991-0de6-11d0-a285-00aa003049e2.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ldap/searching-using-range-retrieval",
+    "final_url": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ldap/searching-using-range-retrieval",
+    "title": "Searching Using Range Retrieval | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com, previous-versions archive)",
+    "tier": 2,
+    "topic": "ldap:ranged-retrieval",
+    "last_updated": "2018-05-30",
+    "fetched_utc": "2026-12-27T17:09:11Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "If an attribute has more members than can be returned by the server in a single call, the only way to enumerate all of the attribute values is through the use of the range option.",
+        "context": "intro"
+      },
+      {
+        "text": "Range retrieval involves requesting a limited number of attribute values in a single query.",
+        "context": "intro"
+      },
+      {
+        "text": "| Server Version | Maximum Values Retrieved |",
+        "context": "server limit table"
+      },
+      {
+        "text": "| Windows Server 2003 | 1500 |",
+        "context": "server limit table"
+      },
+      {
+        "text": "range=<low range>-<high range>",
+        "context": "Range Retrieval Specifiers (syntax block)"
+      },
+      {
+        "text": "if a distribution list on a Windows Server 2003 contains 1500 or fewer member values, a search query will return all of the values in a single call.",
+        "context": "Range Retrieval Results"
+      },
+      {
+        "text": "the first call to the search query function will return the member attribute with no values, and an additional member;range=0-999 attribute that contains the first 1000 member values.",
+        "context": "Range Retrieval Results example (2497 members)"
+      },
+      {
+        "text": "To retrieve the next group of member values, the search query should be repeated using a range specifier that begins at the attribute number one past the number of the previous group returned.",
+        "context": "Range Retrieval Results"
+      },
+      {
+        "text": "The end range on the last group retrieved from the server would be indicated by an asterisk",
+        "context": "Range Retrieval Results (link follows)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Microsoft-authored page in previous-versions (archived) - classified tier 2. Windows Server 2003 server limit is 1500 values per single query. Range specifier goes on the ATTRIBUTE NAME returned (member;range=0-999), not in the filter; walk ranges until the returned attribute name ends with an asterisk. Low range is zero-based.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/3c5e87db-4728-4f29-b164-01dd7d7391ea",
+    "final_url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/3c5e87db-4728-4f29-b164-01dd7d7391ea",
+    "title": "[MS-ADTS]: LDAP Extended Controls | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ldap:ranged-retrieval",
+    "last_updated": "2023-01-20",
+    "fetched_utc": "2026-12-27T17:09:11Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "| LDAP\\_SERVER\\_RANGE\\_OPTION\\_OID | 1.2.840.113556.1.4.802 |",
+        "context": "extended control name/OID table"
+      },
+      {
+        "text": "This OID does not identify an LDAP extended control.",
+        "context": "footnote on LDAP_SERVER_RANGE_OPTION_OID"
+      },
+      {
+        "text": "Its presence in the supportedControl attribute indicates that the DC is capable of range retrieval",
+        "context": "footnote"
+      },
+      {
+        "text": "This OID is not present in the supportedControl attribute of Windows 2000 DCs, but those DCs do support range retrieval.",
+        "context": "footnote"
+      },
+      {
+        "text": "| LDAP\\_SERVER\\_SHOW\\_DELETED\\_OID | 1.2.840.113556.1.4.417 |",
+        "context": "extended control name/OID table"
+      },
+      {
+        "text": "| LDAP\\_SERVER\\_TREE\\_DELETE\\_OID | 1.2.840.113556.1.4.805 |",
+        "context": "extended control name/OID table"
+      },
+      {
+        "text": "| LDAP\\_SERVER\\_SHOW\\_RECYCLED\\_OID | 1.2.840.113556.1.4.2064 |",
+        "context": "extended control name/OID table"
+      },
+      {
+        "text": "| LDAP\\_PAGED\\_RESULT\\_OID\\_STRING | 1.2.840.113556.1.4.319 |",
+        "context": "extended control name/OID table"
+      },
+      {
+        "text": "Each OID corresponds to a human-readable name, as shown in the following table.",
+        "context": "intro"
+      }
+    ],
+    "relevance": "high",
+    "notes": "1.2.840.113556.1.4.802 = LDAP_SERVER_RANGE_OPTION_OID; footnote says it does not identify a control, it only advertises range-retrieval capability (absence does not mean unsupported). Also gives LDAP_SERVER_SHOW_DELETED_OID (1.2.840.113556.1.4.417) for viewing deleted objects, LDAP_SERVER_TREE_DELETE_OID (1.2.840.113556.1.4.805), LDAP_SERVER_SHOW_RECYCLED_OID (1.2.840.113556.1.4.2064) and paged results 1.2.840.113556.1.4.319. Control names are printed with escaped underscores on the page.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-objectguid",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-objectguid",
+    "title": "Object-Guid attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attribute:objectGUID",
+    "last_updated": "2020-12-14",
+    "fetched_utc": "2026-12-27T17:09:11Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The unique identifier for an object.",
+        "context": "description"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.2 |",
+        "context": "history table"
+      },
+      {
+        "text": "| Size | 16 bytes |",
+        "context": "history table"
+      },
+      {
+        "text": "| Update Privilege | This value is set by the system. |",
+        "context": "history table"
+      },
+      {
+        "text": "| Update Frequency | This value is set when the object is created and cannot be changed. |",
+        "context": "history table"
+      },
+      {
+        "text": "| System-Only | True |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| Is Indexed | True |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| In Global Catalog | True |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| Range-Lower | 16 |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "| Range-Upper | 16 |",
+        "context": "Windows Server 2012 table"
+      },
+      {
+        "text": "Object(Replica-Link)",
+        "context": "Syntax cell anchor text (cell is a link)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Syntax Object(Replica-Link), 16 bytes, Attribute-Id 1.2.840.113556.1.4.2, System-Only True, set at creation and cannot be changed, indexed, in GC, classes used in Top. CN Object-Guid. System-Id-Guid bf9679e7-0de6-11d0-a285-00aa003049e2.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing",
+    "final_url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing",
+    "title": "LDAP Signing Overview for Active Directory | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ldap:tls-signing",
+    "last_updated": "2026-10-02",
+    "fetched_utc": "2026-12-27T17:09:11Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "LDAP signing provides integrity and authenticity but not confidentiality. Attackers can still read signed LDAP messages sent over port 389 without TLS.",
+        "context": "What LDAP signing does and doesn't do"
+      },
+      {
+        "text": "LDAP signing applies only to non-TLS SASL sessions.",
+        "context": "What LDAP signing does and doesn't do"
+      },
+      {
+        "text": "LDAP signing doesn't protect simple binds. The LDAP protocol layer doesn't protect simple-bind credentials, so use TLS to protect them in transit. This limitation is why Microsoft recommends SASL with Kerberos for LDAP authentication.",
+        "context": "What LDAP signing does and doesn't do"
+      },
+      {
+        "text": "| LDAP signing | Message integrity and authenticity | Non-TLS SASL sessions on port 389 |",
+        "context": "protection layers table"
+      },
+      {
+        "text": "| SASL sealing | Confidentiality, integrity, and server identity | Non-TLS SASL sessions on port 389 |",
+        "context": "protection layers table"
+      },
+      {
+        "text": "All session types over TLS (port 636, or port 389 with STARTTLS)",
+        "context": "protection layers table, TLS (LDAPS / STARTTLS) row"
+      },
+      {
+        "text": "The signing process uses Simple Authentication and Security Layer (SASL) protocols, including Kerberos, NTLM, and Digest. NTLM and Digest are deprecated, so use Kerberos instead.",
+        "context": "How LDAP signing works"
+      },
+      {
+        "text": "When you enforce LDAP signing on a domain controller, it rejects SASL LDAP binds that don't request signing and rejects simple binds over unencrypted connections.",
+        "context": "How LDAP signing works"
+      },
+      {
+        "text": "Windows Server 2022 or earlier makes LDAP security features available but doesn't enforce them by default",
+        "context": "Default LDAP signing behavior"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Signing = integrity/authenticity only, not confidentiality; applies to non-TLS SASL on 389; does NOT protect simple binds; TLS = port 636 (LDAPS) or 389 with STARTTLS; Kerberos recommended, NTLM/Digest deprecated. Page carries a Microsoft 'created with assistance from AI' note - flagged for the human reviewer.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding",
+    "final_url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding",
+    "title": "LDAP Channel Binding in Active Directory | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ldap:tls-signing",
+    "last_updated": "2026-10-02",
+    "fetched_utc": "2026-12-27T17:09:45Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "| Port 389 + Simple Bind | None | None | None. Credentials travel in plain text. |",
+        "context": "Defense in depth table"
+      },
+      {
+        "text": "| LDAPS + Simple Bind | TLS | TLS | None. Simple binds don't use CBT. |",
+        "context": "Defense in depth table"
+      },
+      {
+        "text": "| LDAPS + SASL + CBT | TLS | TLS | CBT binds authentication to the TLS session |",
+        "context": "Defense in depth table"
+      },
+      {
+        "text": "LDAP signing and CBT don't protect simple binds. The LDAP protocol layer doesn't protect simple-bind credentials.",
+        "context": "When does LDAP channel binding apply"
+      },
+      {
+        "text": "TLS alone encrypts the transport and authenticates the server, but it doesn't bind the inner authentication to the specific TLS session.",
+        "context": "When does LDAP channel binding apply"
+      },
+      {
+        "text": "For the strongest security posture, use SASL authentication with Kerberos over TLS and enforce channel binding.",
+        "context": "Defense in depth conclusion"
+      },
+      {
+        "text": "LDAP channel binding applies through the Domain controller: LDAP server channel binding token requirements policy only to TLS-secured sessions that use Simple Authentication and Security Layer (SASL) authentication.",
+        "context": "When does LDAP channel binding apply"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Explicit table of what each connection type exposes: 389 + simple bind = credentials in plain text; LDAPS + simple bind = TLS only, no CBT; LDAPS + SASL + CBT = relay protection. Registry value LdapEnforceChannelBinding. Page carries an AI-assistance note.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-over-ssl-3rd-certification-authority",
+    "final_url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-over-ssl-3rd-certification-authority",
+    "title": "Enable Lightweight Directory Access Protocol (LDAP) over Secure Sockets Layer (SSL) - Windows Server | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ldap:tls-signing",
+    "last_updated": "2026-02-12",
+    "fetched_utc": "2026-12-27T17:09:45Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "By default, LDAP traffic is transmitted unsecured. You can make LDAP traffic confidential and secure by using SSL/Transport Layer Security (TLS) technology.",
+        "context": "Summary"
+      },
+      {
+        "text": "There's no user interface for configuring LDAPS.",
+        "context": "Summary"
+      },
+      {
+        "text": "LDAPS communication occurs over port TCP 636. LDAPS communication to a global catalog server occurs over TCP 3269. When connecting to ports 636 or 3269, SSL/TLS is negotiated before any LDAP traffic is exchanged.",
+        "context": "Possible issues"
+      },
+      {
+        "text": "Installing a valid certificate on a domain controller permits the LDAP service to listen for, and automatically accept, SSL connections for both LDAP and global catalog traffic.",
+        "context": "Summary"
+      }
+    ],
+    "relevance": "high",
+    "notes": "KB321051. LDAPS = TCP 636 (GC 3269); SSL/TLS is negotiated before any LDAP traffic. Certificate in Local Computer Personal store or NTDS store, Server Authentication EKU 1.3.6.1.5.5.7.3.1, DC FQDN in CN/SAN, trusted CA, Schannel CSP.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ldap-session-security-settings-requirements-adv190023",
+    "final_url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ldap-session-security-settings-requirements-adv190023",
+    "title": "LDAP session security settings and requirements after ADV190023 - Windows Server | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ldap:tls-signing",
+    "last_updated": "2026-02-12",
+    "fetched_utc": "2026-12-27T17:09:45Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Sessions on ports 389 or 3268 or on custom LDS ports that don't use TLS/SSL for a simple bind: There's no security for these sessions. This is because credentials are transmitted in clear text.",
+        "context": "More information: session options"
+      },
+      {
+        "text": "Sessions that use TLS/SSL by using a predetermined port (636, 3269, or a custom LDS port), or standard ports (389, 3268, or a custom LDS port) that use the STARTTLS extended operation.",
+        "context": "More information: session options"
+      },
+      {
+        "text": "If LDAP sessions are signed or encrypted by using an SASL logon, the sessions are secure from Man-In-The-Middle (MITM) attacks.",
+        "context": "LDAP sessions not using TLS/SSL, binding by using SASL"
+      }
+    ],
+    "relevance": "high",
+    "notes": "KB4563239. Names the session classes: 389/3268 clear-text simple bind (no security, credentials in clear text), non-TLS SASL, and TLS sessions on 636/3269 or 389/3268 with STARTTLS. LDAPServerIntegrity and LdapEnforceChannelBinding are the two knobs.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory",
+    "final_url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory",
+    "title": "Appendix C - Protected Accounts and Groups in Active Directory | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ad:adminSDHolder-SDProp",
+    "last_updated": "2025-05-12",
+    "fetched_utc": "2026-12-27T17:09:45Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Protected accounts and groups are special objects where permissions are set and enforced via an automatic process that ensures the permissions on the objects remain consistent.",
+        "context": "Appendix C intro"
+      },
+      {
+        "text": "The purpose of the AdminSDHolder object is to provide \"template\" permissions for the protected accounts and groups in the domain.",
+        "context": "AdminSDHolder"
+      },
+      {
+        "text": "AdminSDHolder is automatically created as an object in the System container of every Active Directory domain.",
+        "context": "AdminSDHolder"
+      },
+      {
+        "text": "SDProp is a process that runs every 60 minutes (by default) on the domain controller that holds the domain's PDC Emulator (PDCE).",
+        "context": "SDProp"
+      },
+      {
+        "text": "SDProp compares the permissions on the domain's AdminSDHolder object with the permissions on the protected accounts and groups in the domain.",
+        "context": "SDProp"
+      },
+      {
+        "text": "Permissions inheritance is disabled on protected groups and accounts.",
+        "context": "SDProp"
+      },
+      {
+        "text": "The range of values is in seconds from 60 to 7200 (one minute to two hours).",
+        "context": "Changing SDProp Interval (AdminSDProtectFrequency)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "AdminSDHolder lives at CN=AdminSDHolder,CN=System,DC=<dc>,DC=<dc> (path printed on page with escaped underscores); SDProp runs every 60 min on the PDCE and resets permissions of protected accounts/groups to the AdminSDHolder template; inheritance disabled; AdminSDProtectFrequency 60-7200 s; manual run via rootDSE modify RunProtectAdminGroupsTask=1. Protected-group list is enumerated on the page.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/active-directory-recycle-bin",
+    "final_url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/active-directory-recycle-bin?tabs=adac",
+    "title": "Enable Active Directory Recycle Bin in Windows Server | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ad:recycle-bin",
+    "last_updated": "2025-06-06",
+    "fetched_utc": "2026-12-27T17:09:45Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Active Directory Recycle Bin allows you to preserve and recover accidentally deleted Active Directory objects.",
+        "context": "intro"
+      },
+      {
+        "text": "When you enable Active Directory Recycle Bin, all link-valued and non-link-valued attributes of the deleted Active Directory objects are preserved.",
+        "context": "intro"
+      },
+      {
+        "text": "Active Directory Recycle Bin isn't enabled by default. The process of enabling Active Directory Recycle Bin is irreversible.",
+        "context": "Important note"
+      },
+      {
+        "text": "The forest and domain functional level must be Windows Server 2008 R2 or higher.",
+        "context": "Prerequisites"
+      },
+      {
+        "text": "You can only restore AD DS items that were deleted after Active Directory Recycle Bin is enabled.",
+        "context": "Restore deleted objects tip"
+      },
+      {
+        "text": "Navigate to the Deleted Objects container.",
+        "context": "Restore deleted objects via ADAC"
+      },
+      {
+        "text": "Enable-ADOptionalFeature -Identity 'CN=Recycle Bin Feature,CN=Optional Features,CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=contoso,DC=com' -Scope ForestOrConfigurationSet -Target 'contoso.com'",
+        "context": "PowerShell tab: enable Recycle Bin"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Requested URL redirected to its ?tabs=adac variant (final_url records that). Recycle Bin off by default and irreversible once enabled; functional level 2008 R2+; only objects deleted after enabling are recoverable; feature object CN=Recycle Bin Feature,...; restore via Deleted Objects container or Get-ADObject -IncludeDeletedObjects | Restore-ADObject.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/ad/creating-and-deleting-objects-in-active-directory-domain-services",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/ad/creating-and-deleting-objects-in-active-directory-domain-services",
+    "title": "Creating and Deleting Objects in Active Directory Domain Services - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ad:recycle-bin",
+    "last_updated": "2020-08-17",
+    "fetched_utc": "2026-12-27T17:10:29Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The isDeleted attribute of the deleted object is set to TRUE.",
+        "context": "Deleting an Object"
+      },
+      {
+        "text": "The deleted object is moved to the Deleted Objects container for its naming context.",
+        "context": "Deleting an Object"
+      },
+      {
+        "text": "If the object systemFlags property contains the 0x02000000 flag, the object is not moved to the Deleted Objects container.",
+        "context": "Deleting an Object"
+      },
+      {
+        "text": "The Deleted Objects container is flat, so all objects reside at the same level within the Deleted Objects container.",
+        "context": "Deleting an Object"
+      },
+      {
+        "text": "The deleted object remains in the Deleted Objects container for a period of time known as the tombstone lifetime. By default, the tombstone lifetime is 60 days, but this value can be changed by the system administrator.",
+        "context": "Deleting an Object"
+      },
+      {
+        "text": "After the tombstone lifetime expires, the object is permanently removed from the Directory Service.",
+        "context": "Deleting an Object"
+      },
+      {
+        "text": "Most attribute values for the deleted object are removed.",
+        "context": "Deleting an Object"
+      },
+      {
+        "text": "When an item is deleted, none of the attributes of the object can be modified.",
+        "context": "Deleting an Object"
+      },
+      {
+        "text": "To update the security descriptor on a deleted object, the caller must have the \"Reanimate Tombstone\" control access right on the naming context",
+        "context": "Deleting an Object"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Delete mechanics: isDeleted TRUE = tombstone; object moves to the flat Deleted Objects container with a mangled RDN (0x0A DEL: <guid>, name truncated to 75 chars); most attributes removed (objectGUID, objectSid, sAMAccountName, userAccountControl, groupType survive); tombstone lifetime default 60 days; systemFlags 0x02000000 objects are not moved. Wording conflict: this page says default tombstone lifetime 60 days, the training module says 180 days by default - see next row and ad-attributes.md section 15.",
+    "conflict": true
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/ad/restoring-deleted-objects",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/ad/restoring-deleted-objects",
+    "title": "Restoring Deleted Objects - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ad:recycle-bin",
+    "last_updated": "2020-08-17",
+    "fetched_utc": "2026-12-27T17:10:29Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "An object cannot be restored when the tombstone lifetime for the object has expired because when the tombstone lifetime has expired, the object is permanently deleted.",
+        "context": "limitations"
+      },
+      {
+        "text": "It is possible to restore deleted containers, but the restoration of the deleted objects that were in the container before the deletion is difficult because the tree structure under the container must be manually reconstructed.",
+        "context": "limitations"
+      },
+      {
+        "text": "The \"Reanimate Tombstone\" control access right is granted at the Naming Context root.",
+        "context": "Permissions Required to Restore a Deleted Object"
+      },
+      {
+        "text": "When the object has been located, the following operations must be completed in a single LDAP operation.",
+        "context": "Restoring a Deleted Object"
+      },
+      {
+        "text": "Remove the isDeleted attribute value. The isDeleted attribute value must be removed, not set to FALSE.",
+        "context": "Restoring a Deleted Object"
+      },
+      {
+        "text": "Replace the distinguished name of the object so that it is moved to a container other than the Deleted Objects container.",
+        "context": "Restoring a Deleted Object"
+      },
+      {
+        "text": "As a security measure, user objects are disabled when they are restored.",
+        "context": "Restoring a Deleted Object"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Tombstone reanimation (pre-Recycle-Bin): single LDAP operation under the LDAP_SERVER_SHOW_DELETED_OID control; delete isDeleted (not FALSE) + replace distinguishedName + restore mandatory attributes; requires Reanimate Tombstone control access right at naming-context root; restored user objects are disabled. Containers cannot be restored with their children.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-active-directory/2-recover-objects-from-active-directory-recycle-bin",
+    "final_url": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-active-directory/2-recover-objects-from-active-directory-recycle-bin",
+    "title": "Recover objects from the AD recycle bin - Training | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ad:recycle-bin",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T17:10:29Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "When you delete an object in AD DS, the object moves to the Deleted Objects container and loses many important attributes.",
+        "context": "intro"
+      },
+      {
+        "text": "It must not have reached the end of its tombstone lifetime (180 days by default).",
+        "context": "tombstone reanimation condition"
+      },
+      {
+        "text": "Every 12 hours, by default, each domain controller runs garbage collection.",
+        "context": "Note on garbage collection"
+      },
+      {
+        "text": "The value of the msDS-deletedObjectLifetime attribute determines the deleted object lifetime.",
+        "context": "How does Active Directory Recycle Bin work"
+      },
+      {
+        "text": "For an item deleted after you enable Active Directory Recycle Bin, the value of the legacy tombstoneLifetime attribute determines the recycled object lifetime.",
+        "context": "How does Active Directory Recycle Bin work"
+      },
+      {
+        "text": "This means that the recycled object lifetime defaults to 180 days.",
+        "context": "Important note"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Training unit; the fetched page displays no last-updated date (recorded unknown). States 180 days default tombstone lifetime and 180 days recycled object lifetime, msDS-deletedObjectLifetime / tombstoneLifetime, garbage collection every 12 h. CONFLICT with win32/ad 'Creating and Deleting Objects' page which says default tombstone lifetime is 60 days (older forests) - both quoted; do not resolve silently.",
+    "conflict": true
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview",
+    "final_url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview",
+    "title": "Kerberos authentication overview in Windows Server | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ldap:tls-signing",
+    "last_updated": "2026-09-15",
+    "fetched_utc": "2026-12-27T17:10:29Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Kerberos is an authentication protocol that is used to verify the identity of a user or host.",
+        "context": "intro"
+      },
+      {
+        "text": "The KDC uses the domain's Active Directory Domain Services database as its security account database.",
+        "context": "intro"
+      },
+      {
+        "text": "Windows Server implements the industry-standard Kerberos version 5 protocol",
+        "context": "How Kerberos authentication works"
+      },
+      {
+        "text": "By using the Kerberos protocol, a party at either end of a network connection can verify that the party on the other end is the entity it claims to be. NTLM does not enable clients to verify a server's identity or enable one server to verify the identity of another.",
+        "context": "Mutual authentication"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Context for why SASL/Kerberos is the recommended LDAP bind rather than simple bind: Kerberos v5, KDC on every DC using the AD DS database, mutual authentication (NTLM does not authenticate the server). Page carries an AI-assistance note.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server",
+    "final_url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server",
+    "title": "How to enable LDAP signing - Windows Server | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "ldap:tls-signing",
+    "last_updated": "2026-02-12",
+    "fetched_utc": "2026-12-27T17:10:29Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "You can significantly improve the security of a directory server by configuring the server to reject Simple Authentication and Security Layer (SASL) LDAP binds that do not request signing (integrity verification), or to reject LDAP simple binds that are performed on a clear text (non-SSL/TLS-encrypted) connection.",
+        "context": "Summary"
+      },
+      {
+        "text": "Unsigned network traffic is susceptible to replay attacks.",
+        "context": "Summary"
+      },
+      {
+        "text": "SASL binds may include protocols such as Negotiate, Kerberos, NTLM, and Digest.",
+        "context": "Summary"
+      },
+      {
+        "text": "The following client performed a SASL (Negotiate/Kerberos/NTLM/Digest) LDAP bind without requesting signing (integrity verification), or performed a simple bind over a clear text (non-SSL/TLS-encrypted) LDAP connection.",
+        "context": "Event ID 2889 sample output"
+      },
+      {
+        "text": "clients that rely on unsigned SASL (Negotiate, Kerberos, NTLM, or Digest) LDAP binds or on LDAP simple binds over a non-SSL/TLS connection stop working.",
+        "context": "discovery of noncompliant clients"
+      }
+    ],
+    "relevance": "high",
+    "notes": "KB935834. Rejecting unsigned SASL binds / clear-text simple binds breaks clients; discover them via Event 2887 (24h summary) and 2889 (per-client, needs '16 LDAP Interface Events' = 2); LDAPServerIntegrity registry values 0 disabled / 2 enabled; client-side 'Network security: LDAP client signing requirements'.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/?view=windowsserver2025-ps",
+    "title": "ActiveDirectory Module | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "rsat:toc",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Active Directory module for Windows PowerShell is a PowerShell module that consolidates a group of cmdlets.",
+        "context": "module description"
+      },
+      {
+        "text": "You can use these cmdlets to manage your Active Directory domains, Active Directory Lightweight Directory Services (AD LDS) configuration sets, and Active Directory Database Mounting Tool instances in a single, self-contained package.",
+        "context": "module description"
+      },
+      {
+        "text": "Starting with Windows 10 October 2018 Update, RSAT is included as a set of Features on Demand right from Windows 10.",
+        "context": "how to install RSAT"
+      },
+      {
+        "text": "Adds one or more members to an Active Directory group.",
+        "context": "ActiveDirectory Cmdlets table: Add-ADGroupMember"
+      },
+      {
+        "text": "Gets one or more Active Directory domain controllers based on discoverable services criteria, search parameters or by providing a domain controller identifier, such as the NetBIOS name.",
+        "context": "ActiveDirectory Cmdlets table: Get-ADDomainController"
+      },
+      {
+        "text": "Unlocks an Active Directory account.",
+        "context": "ActiveDirectory Cmdlets table: Unlock-ADAccount"
+      },
+      {
+        "text": "Gets the default password policy for an Active Directory domain.",
+        "context": "ActiveDirectory Cmdlets table: Get-ADDefaultDomainPasswordPolicy"
+      },
+      {
+        "text": "Adds central access rules to a central access policy in Active Directory.",
+        "context": "ActiveDirectory Cmdlets table: Add-ADCentralAccessPolicyMember"
+      },
+      {
+        "text": "Gets the members of an Active Directory group.",
+        "context": "ActiveDirectory Cmdlets table: Get-ADGroupMember"
+      },
+      {
+        "text": "Restores an Active Directory object.",
+        "context": "ActiveDirectory Cmdlets table: Restore-ADObject"
+      },
+      {
+        "text": "Removes an Active Directory user.",
+        "context": "ActiveDirectory Cmdlets table: Remove-ADUser"
+      }
+    ],
+    "relevance": "high",
+    "notes": "RSAT ActiveDirectory module TOC (view=windowsserver2025-ps). 151 cmdlets enumerated from this page's two-column 'Cmdlet | Description' table (regex on '| [Verb-ADNoun](url) | description |' rows); every row in rsat-parity.md comes from that table. Page shows no last-updated date in the fetched text.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:17:30Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/scripting/developer/cmdlet/approved-verbs-for-windows-powershell-commands",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/scripting/developer/cmdlet/approved-verbs-for-windows-powershell-commands?view=powershell-7.6",
+    "title": "Approved Verbs for PowerShell Commands - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "naming:verbs",
+    "last_updated": "2026-03-31",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "PowerShell uses a verb-noun pair for the names of cmdlets and for their derived .NET classes.",
+        "context": "intro"
+      },
+      {
+        "text": "Use one of the predefined verb names provided by PowerShell",
+        "context": "Verb Naming Recommendations"
+      },
+      {
+        "text": "Use the verb to describe the general scope of the action, and use parameters to further refine the action of the cmdlet.",
+        "context": "Verb Naming Recommendations"
+      },
+      {
+        "text": "Don't use a synonym of an approved verb. For example, always use Remove, never use Delete or Eliminate.",
+        "context": "Verb Naming Recommendations"
+      },
+      {
+        "text": "Use the New verb to create a new resource. Use the Add to add something to an existing container or resource.",
+        "context": "New vs. Add"
+      },
+      {
+        "text": "Use the New verb to create a new resource. Use the Set verb to modify an existing resource, optionally creating it if it doesn't exist, such as the Set-Variable cmdlet.",
+        "context": "New vs. Set"
+      },
+      {
+        "text": "Use the Get verb to obtain information about a resource (such as a file) or to obtain an object with which you can access the resource in future.",
+        "context": "Get vs. Read"
+      },
+      {
+        "text": "Adds a resource to a container, or attaches an item to another item. For example, the Add-Content cmdlet adds content to a file. This verb is paired with Remove.",
+        "context": "Common Verbs table: Add"
+      },
+      {
+        "text": "Specifies an action that retrieves a resource. This verb is paired with Set.",
+        "context": "Common Verbs table: Get"
+      },
+      {
+        "text": "Deletes a resource from a container. For example, the Remove-Variable cmdlet deletes a variable and its value. This verb is paired with Add.",
+        "context": "Common Verbs table: Remove"
+      },
+      {
+        "text": "Creates a resource. (The Set verb can also be used when creating a resource that includes data, such as the Set-Variable cmdlet.)",
+        "context": "Common Verbs table: New"
+      },
+      {
+        "text": "Moves a resource from one location to another.",
+        "context": "Common Verbs table: Move"
+      },
+      {
+        "text": "Replaces data on an existing resource or creates a resource that contains some data.",
+        "context": "Common Verbs table: Set"
+      },
+      {
+        "text": "Changes the name of a resource.",
+        "context": "Common Verbs table: Rename"
+      },
+      {
+        "text": "Releases a resource that was locked. This verb is paired with Lock.",
+        "context": "Common Verbs table: Unlock"
+      },
+      {
+        "text": "Creates a link between a source and a destination. This verb is paired with Disconnect.",
+        "context": "Common Verbs table: Connect"
+      },
+      {
+        "text": "Breaks the link between a source and a destination. This verb is paired with Connect.",
+        "context": "Common Verbs table: Disconnect"
+      },
+      {
+        "text": "Configures a resource to an available or active state.",
+        "context": "Common Verbs table: Enable"
+      },
+      {
+        "text": "Configures a resource to an unavailable or inactive state.",
+        "context": "Common Verbs table: Disable"
+      },
+      {
+        "text": "Verifies the operation or consistency of a resource.",
+        "context": "Common Verbs table: Test"
+      },
+      {
+        "text": "Creates a reference to a resource in a container.",
+        "context": "Common Verbs table: Search"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Approved-verbs list (powershell-7.6 view). Confirms every verb IdEntity uses in its 46 cmdlet names (Get/New/Set/Remove/Add/Enable/Disable/Unlock/Connect/Disconnect/Test/Search/Move/Rename) is an approved verb. Note tension: the approved definition of Search is 'Creates a reference to a resource in a container' and the find/search section says Find looks for an object while Search creates a reference - RSAT nevertheless names Search-ADAccount 'Gets Active Directory user, computer, or service accounts.' Both quoted.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:17:30Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser?view=windowsserver2025-ps",
+    "title": "Get-ADUser (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Get-ADUser",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Get-ADUser cmdlet gets a specified user object or performs a search to get multiple user objects.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify a user by its distinguished name (DN), GUID, security identifier (SID), or Security Account Manager (SAM) account name.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "The Filter parameter uses the PowerShell Expression Language to write query strings for Active Directory.",
+        "context": "Description"
+      },
+      {
+        "text": "If you have existing Lightweight Directory Access Protocol (LDAP) query strings, you can use the LDAPFilter parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "This cmdlet retrieves a default set of user object properties. To retrieve additional properties use the Properties parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "For more information about the Filter parameter syntax, type Get-Help about_ActiveDirectory_Filter.",
+        "context": "Description"
+      },
+      {
+        "text": "A Secure Sockets Layer (SSL) connection is required for the Basic authentication method.",
+        "context": "-AuthType"
+      },
+      {
+        "text": "Get-ADUser -Filter * -SearchBase \"OU=Finance,OU=UserAccounts,DC=FABRIKAM,DC=COM\"",
+        "context": "Example 1"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Three parameter sets: Filter (default), Identity, LdapFilter. -Identity <ADUser> position 0 mandatory pipelined; -Filter/-LDAPFilter <String> mandatory per set; -Properties <String[]>, -SearchBase <String>, -SearchScope <ADSearchScope>, -ResultPageSize/-ResultSetSize <Int32>, -Partition <String> optional; -AuthType (Negotiate|Basic), -Credential, -Server (all sets). Page shows no last-updated date in fetched text.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:17:30Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adgroup",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adgroup?view=windowsserver2025-ps",
+    "title": "Get-ADGroup (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Get-ADGroup",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Get-ADGroup cmdlet gets a group or performs a search to retrieve multiple groups from an Active Directory.",
+        "context": "Description"
+      },
+      {
+        "text": "This cmdlet gets a default set of group object properties. To get additional properties use the Properties parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "Gets one or more Active Directory groups.",
+        "context": "synopsis"
+      },
+      {
+        "text": "Indicates that this cmdlet displays Time to Live (TTL) values for group members.",
+        "context": "-ShowMemberTimeToLive"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Same three parameter sets and the same -Identity/-Properties/-Filter/-LDAPFilter/-SearchBase/-SearchScope/-Partition contract as Get-ADUser; adds -ShowMemberTimeToLive (SwitchParameter, Filter + Identity sets).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:17:30Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adcomputer",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adcomputer?view=windowsserver2025-ps",
+    "title": "Get-ADComputer (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Get-ADComputer",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Get-ADComputer cmdlet gets a computer or performs a search to retrieve multiple computers.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify a computer by its distinguished name, GUID, security identifier (SID) or Security Accounts Manager (SAM) account name.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "This cmdlet doesn't work with AD LDS with its default schema.",
+        "context": "Notes"
+      },
+      {
+        "text": "Gets one or more Active Directory computers.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Same Filter/Identity/LdapFilter sets and -Properties/-SearchBase/-SearchScope contract as Get-ADUser. Notes: does not work with AD LDS default schema.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:17:30Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adorganizationalunit",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adorganizationalunit?view=windowsserver2025-ps",
+    "title": "Get-ADOrganizationalUnit (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Get-ADOrganizationalUnit",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Get-ADOrganizationalUnit cmdlet gets an organizational unit (OU) object or performs a search to get multiple OUs.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify an OU by its distinguished name or GUID.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "Gets one or more Active Directory organizational units.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Filter/Identity/LdapFilter sets; -Identity <ADOrganizationalUnit> accepts DN or GUID only (no SAM name, unlike user/group/computer). Same -Properties/-SearchBase/-SearchScope contract.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:18:17Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adobject",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adobject?view=windowsserver2025-ps",
+    "title": "Get-ADObject (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Get-ADObject",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Get-ADObject cmdlet gets an Active Directory object or performs a search to get multiple objects.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify the object to get by its distinguished name or GUID.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "Gets one or more Active Directory objects.",
+        "context": "synopsis"
+      },
+      {
+        "text": "An Active Directory object is received by the Identity parameter.",
+        "context": "Inputs"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Same three sets plus -IncludeDeletedObjects (SwitchParameter, all sets) - the only RSAT search cmdlet with it. -Identity <ADObject> accepts DN or GUID.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:18:17Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser?view=windowsserver2025-ps",
+    "title": "New-ADUser (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:New-ADUser",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The New-ADUser cmdlet creates an Active Directory user. You can set commonly used user property values by using the cmdlet parameters.",
+        "context": "Description"
+      },
+      {
+        "text": "You must specify the SamAccountName parameter to create a user.",
+        "context": "Description"
+      },
+      {
+        "text": "You can set property values that are not associated with cmdlet parameters by using the OtherAttributes parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "The Path parameter specifies the container or organizational unit (OU) for the new user.",
+        "context": "Description"
+      },
+      {
+        "text": "By default, this cmdlet does not generate any output.",
+        "context": "Outputs"
+      },
+      {
+        "text": "This cmdlet does not work with a read-only domain controller.",
+        "context": "Notes"
+      }
+    ],
+    "relevance": "high",
+    "notes": "No -Identity (creating). -Name <String> position 1 mandatory; -Path <String>; -OtherAttributes <Hashtable>; -Instance <ADUser> (template); -AccountPassword <SecureString>; -Enabled <Boolean>; -PassThru; ~70 named property parameters. Page states SamAccountName must be specified; Outputs: none unless -PassThru.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:18:17Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-aduser",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-aduser?view=windowsserver2025-ps",
+    "title": "Set-ADUser (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Set-ADUser",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Set-ADUser cmdlet modifies the properties of an Active Directory user.",
+        "context": "Description"
+      },
+      {
+        "text": "You can set property values that are not associated with cmdlet parameters by using the Add, Remove, Replace, and Clear parameters.",
+        "context": "Description"
+      },
+      {
+        "text": "The Instance parameter provides a way to update a user object by applying the changes made to a copy of the object.",
+        "context": "Description"
+      },
+      {
+        "text": "The Identity parameter is not allowed when you use the Instance parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "Accounts created with the New-ADUser cmdlet are disabled if no password is provided.",
+        "context": "Description"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Two sets: Identity (-Identity <ADUser> position 0 mandatory pipelined) and Instance (-Instance <ADUser> mandatory; -Identity not allowed with it). Generic attribute edits: -Add/-Remove/-Replace <Hashtable>, -Clear <String[]>; plus property parameters and -PassThru.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:18:17Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-aduser",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-aduser?view=windowsserver2025-ps",
+    "title": "Remove-ADUser (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Remove-ADUser",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Remove-ADUser cmdlet removes an Active Directory user.",
+        "context": "Description"
+      },
+      {
+        "text": "By default, this cmdlet prompts for confirmation as it is defined with High impact and the default value of the $ConfirmPreference variable is High.",
+        "context": "Notes"
+      },
+      {
+        "text": "Removes an Active Directory user.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADUser> position 0 mandatory pipelined, -Partition, -AuthType, -Credential, -Server, -WhatIf, -Confirm. High-impact confirmation by default; -Confirm:$False bypasses.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:18:17Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adgroup",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adgroup?view=windowsserver2025-ps",
+    "title": "New-ADGroup (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:New-ADGroup",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The New-ADGroup cmdlet creates an Active Directory group object.",
+        "context": "Description"
+      },
+      {
+        "text": "The Name and GroupScope parameters specify the name and scope of the group and are required to create a new group.",
+        "context": "Description"
+      },
+      {
+        "text": "You can define the new group as a security or distribution group by setting the GroupType parameter.",
+        "context": "Description (page names a parameter that does not exist in the syntax block)"
+      },
+      {
+        "text": "Properties that cannot be set by cmdlet parameters can be set using the OtherAttributes parameter.",
+        "context": "Description"
+      }
+    ],
+    "relevance": "high",
+    "notes": "No -Identity. -Name <String> position 1 mandatory and -GroupScope <ADGroupScope> position 2 mandatory are the two required parameters; -GroupCategory <ADGroupCategory> optional; -Path, -OtherAttributes, -Instance, -SamAccountName, -ManagedBy, -PassThru. Doc defect: description says 'setting the GroupType parameter' but the syntax block has -GroupCategory and no -GroupType.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:19:06Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adgroup",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adgroup?view=windowsserver2025-ps",
+    "title": "Set-ADGroup (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Set-ADGroup",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Set-ADGroup cmdlet modifies the properties of an Active Directory group.",
+        "context": "Description"
+      },
+      {
+        "text": "Property values that are not associated with cmdlet parameters can be modified by using the Add, Replace, Clear, and Remove parameters.",
+        "context": "Description"
+      },
+      {
+        "text": "When you use the Add, Replace, Clear, and Remove parameters together, the operations are performed in the following order:",
+        "context": "-Add"
+      },
+      {
+        "text": "Modifies an Active Directory group.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Identity + Instance sets, same shape as Set-ADUser. Documented application order when combined: Remove, Add, Replace, Clear (the -Add and -Clear sections both list it).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:19:06Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adgroup",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adgroup?view=windowsserver2025-ps",
+    "title": "Remove-ADGroup (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Remove-ADGroup",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Remove-ADGroup cmdlet removes an Active Directory group object.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify a group by its distinguished name, GUID, security identifier, Security Account Manager (SAM) account name, or canonical name.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "By default, this cmdlet has the Confirm parameter set, which prompts you to confirm before a removal of the specified object type can occur.",
+        "context": "Notes"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADGroup> position 0 mandatory pipelined, -Partition, -AuthType, -Credential, -Server, -WhatIf, -Confirm. Identity also accepts a canonical name (unlike Set/Get wording). Confirmation by default.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:19:06Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/add-adgroupmember",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/add-adgroupmember?view=windowsserver2025-ps",
+    "title": "Add-ADGroupMember (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Add-ADGroupMember",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Add-ADGroupMember cmdlet adds one or more users, groups, service accounts, or computers as new members of an Active Directory group.",
+        "context": "Description"
+      },
+      {
+        "text": "The Members parameter specifies the new members to add to a group.",
+        "context": "Description"
+      },
+      {
+        "text": "You cannot pass user, computer, or group objects through the pipeline to this cmdlet.",
+        "context": "Description"
+      },
+      {
+        "text": "This cmdlet will allow you to add a group as a member of itself which could lead to unstable behavior.",
+        "context": "Notes"
+      }
+    ],
+    "relevance": "high",
+    "notes": "-Identity <ADGroup> position 0 mandatory (the group, pipelined), -Members <ADPrincipal[]> position 1 mandatory (not pipelined), -MemberTimeToLive <TimeSpan>, -DisablePermissiveModify, -Partition, -PassThru, -Server. Notes: allows adding a group to itself.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:19:06Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountpassword",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountpassword?view=windowsserver2025-ps",
+    "title": "Set-ADAccountPassword (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Set-ADAccountPassword",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Set-ADAccountPassword cmdlet sets the password for a user, computer, or service account.",
+        "context": "Description"
+      },
+      {
+        "text": "Using -NewPassword with a value, without providing an -OldPassword parameter value, will also reset the password.",
+        "context": "Example 2"
+      },
+      {
+        "text": "Note: Group MSAs cannot set password since they are changed at predetermined intervals.",
+        "context": "Description"
+      },
+      {
+        "text": "This cmdlet does not work when connected to global catalog port.",
+        "context": "Notes"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADAccount> position 0 mandatory pipelined, -OldPassword <SecureString>, -NewPassword <SecureString>, -Reset (SwitchParameter), -Partition, -PassThru, -Server. Reset switch = administrative reset; supplying -NewPassword without -OldPassword also resets. Group MSAs cannot set password; does not work over the global catalog port.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:19:06Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/disable-adaccount",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/disable-adaccount?view=windowsserver2025-ps",
+    "title": "Disable-ADAccount (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Disable-ADAccount",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Disable-ADAccount cmdlet disables an Active Directory user, computer, or service account.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify an account by its distinguished name, GUID, security identifier (SID), or Security Accounts Manager (SAM) account name.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "This cmdlet does not work with a read-only domain controller.",
+        "context": "Notes"
+      },
+      {
+        "text": "Disables an Active Directory account.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADAccount> pos 0 mandatory pipelined (accepts DN, GUID, SID, SAM), -Partition, -PassThru, -AuthType, -Credential, -Server. No -Properties/-Filter/-SearchBase.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:24:43Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/enable-adaccount",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/enable-adaccount?view=windowsserver2025-ps",
+    "title": "Enable-ADAccount (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Enable-ADAccount",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Enable-ADAccount cmdlet enables an Active Directory user, computer, or service account.",
+        "context": "Description"
+      },
+      {
+        "text": "Enables an Active Directory account.",
+        "context": "synopsis"
+      },
+      {
+        "text": "An account object is received by the Identity parameter.",
+        "context": "Inputs"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Same single-set contract as Disable-ADAccount: -Identity <ADAccount> pos 0 mandatory pipelined, -Partition, -PassThru, -AuthType/-Credential/-Server.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:24:43Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adgroupmember",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adgroupmember?view=windowsserver2025-ps",
+    "title": "Get-ADGroupMember (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Get-ADGroupMember",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Get-ADGroupMember cmdlet gets the members of an Active Directory group. Members can be users, groups, and computers.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify a group by its distinguished name, GUID, security identifier, or Security Account Manager (SAM) account name.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "If the Recursive parameter is specified, the cmdlet gets all members in the hierarchy of the group that do not contain child objects.",
+        "context": "Description (-Recursive)"
+      },
+      {
+        "text": "Returns one or more principal objects that represent users, computers or groups that are members of the specified group.",
+        "context": "Outputs"
+      },
+      {
+        "text": "This cmdlet does not work when a group has members located in a different forest, and the forest does not have Active Directory Web Service running.",
+        "context": "Notes"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADGroup> pos 0 mandatory pipelined, -Recursive (Switch), -Partition, -AuthType/-Credential/-Server. No -Properties/-Filter/-SearchBase. -Recursive flattens nested groups to leaf members; cross-forest members fail without AD Web Service.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:24:43Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adrootdse",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adrootdse?view=windowsserver2025-ps",
+    "title": "Get-ADRootDSE (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Get-ADRootDSE",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Get-ADRootDSE cmdlet gets the object that represents the root of the directory information tree of a directory server.",
+        "context": "Description"
+      },
+      {
+        "text": "This tree provides information about the configuration and capabilities of the directory server, such as the distinguished name for the configuration container, the current time on the directory server, and the functional levels of the directory server and the domain.",
+        "context": "Description"
+      },
+      {
+        "text": "Gets the root of a directory server information tree.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Properties <String[]> (named, optional), -Server, -AuthType, -Credential. No -Identity, no -Filter/-SearchBase. Example output lists namingContexts, supportedControl, supportedSASLMechanisms, highestCommittedUSN.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:24:43Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-adobject",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-adobject?view=windowsserver2025-ps",
+    "title": "Move-ADObject (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Move-ADObject",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Move-ADObject cmdlet moves an object or a container of objects from one container to another or from one domain to another within the same forest.",
+        "context": "Description"
+      },
+      {
+        "text": "The TargetPath parameter must be specified.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify an object or container by its distinguished name or GUID.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "The cmdlet also moves the password when a user or computer object is moved across domains within a forest.",
+        "context": "Description"
+      },
+      {
+        "text": "When an object is moved between domains, both the source DC and the target DC need to be the RID Master of their domains.",
+        "context": "Description"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADObject> pos 0 mandatory pipelined (DN or GUID only), -TargetPath <String> pos 1 mandatory, -TargetServer <String>, -Partition, -PassThru. Cross-domain move needs RID Master DCs on both sides; OU must not be ProtectedFromAccidentalDeletion to be moved (Example 1).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:24:43Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adcomputer",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adcomputer?view=windowsserver2025-ps",
+    "title": "New-ADComputer (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:New-ADComputer",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The New-ADComputer cmdlet creates a new Active Directory computer object. This cmdlet does not join a computer to a domain.",
+        "context": "Description"
+      },
+      {
+        "text": "Property values that are not associated with cmdlet parameters can be modified by using the OtherAttributes parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "This cmdlet does not work with AD LDS.",
+        "context": "Notes"
+      },
+      {
+        "text": "By default, this cmdlet does not generate any output.",
+        "context": "Outputs"
+      },
+      {
+        "text": "Creates a new Active Directory computer object.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "No -Identity. -Name <String> pos 1 mandatory; -Path, -OtherAttributes, -Instance, -SAMAccountName, -DNSHostName, -Enabled, -AccountPassword, -ManagedBy, -PassThru. Creates the account only (no domain join); does not work with AD LDS.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:22Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adorganizationalunit",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adorganizationalunit?view=windowsserver2025-ps",
+    "title": "New-ADOrganizationalUnit (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:New-ADOrganizationalUnit",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The New-ADOrganizationalUnit cmdlet creates an Active Directory organizational unit (OU).",
+        "context": "Description"
+      },
+      {
+        "text": "You must set the Name parameter to create a new OU.",
+        "context": "Description"
+      },
+      {
+        "text": "If you do not specify the Path parameter, the cmdlet creates an OU under the default naming context (NC) head for the domain.",
+        "context": "Description"
+      },
+      {
+        "text": "This command creates an OU named UserAccounts that is protected from accidental deletion. Note that accidental protection is implicit.",
+        "context": "Example 1"
+      },
+      {
+        "text": "Creates an Active Directory organizational unit.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "No -Identity. -Name <String> pos 1 mandatory; -Path, -OtherAttributes, -Instance, -ProtectedFromAccidentalDeletion <Boolean>, -ManagedBy, -PassThru. Protection from accidental deletion is implicit by default (Example 1).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:22Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adcomputer",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adcomputer?view=windowsserver2025-ps",
+    "title": "Remove-ADComputer (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Remove-ADComputer",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Remove-ADComputer cmdlet removes an Active Directory computer.",
+        "context": "Description"
+      },
+      {
+        "text": "By default, this cmdlet has the Confirm parameter set, which prompts you to confirm before a removal of the specified object type can occur.",
+        "context": "Notes"
+      },
+      {
+        "text": "This cmdlet does not work with AD LDS.",
+        "context": "Notes"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADComputer> pos 0 mandatory pipelined, -Partition, -AuthType/-Credential/-Server, -WhatIf/-Confirm (Confirm default True). To delete children use Get-ADComputer | Remove-ADObject -Recursive (Example 4).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:22Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adgroupmember",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adgroupmember?view=windowsserver2025-ps",
+    "title": "Remove-ADGroupMember (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Remove-ADGroupMember",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Remove-ADGroupMember cmdlet removes one or more users, groups, service accounts, or computers from an Active Directory group.",
+        "context": "Description"
+      },
+      {
+        "text": "You cannot pass user, computer, or group objects through the pipeline to this cmdlet.",
+        "context": "Description"
+      },
+      {
+        "text": "Returns the modified group object when the PassThru parameter is specified.",
+        "context": "Outputs"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADGroup> pos 0 mandatory pipelined (the group), -Members <ADPrincipal[]> pos 1 mandatory (not pipelined), -DisablePermissiveModify, -Partition, -PassThru. Confirms by default (Confirm default True).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:22Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adobject",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adobject?view=windowsserver2025-ps",
+    "title": "Remove-ADObject (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Remove-ADObject",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Remove-ADObject cmdlet removes an Active Directory object. You can use this cmdlet to remove any type of Active Directory object.",
+        "context": "Description"
+      },
+      {
+        "text": "If the object you specify to remove has child objects, you must specify the Recursive parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "All the children of the container, including the ones that are protected from accidental deletion, are also deleted.",
+        "context": "Example 2"
+      },
+      {
+        "text": "This cmdlet does not work when connected to a global catalog port.",
+        "context": "Notes"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADObject> pos 0 mandatory pipelined (DN or GUID), -Recursive, -IncludeDeletedObjects, -Partition, -AuthType/-Credential/-Server, -Confirm (default True). -Recursive deletes protected children too; delete over GC port fails; -IncludeDeletedObjects lets Remove-ADObject recycle deleted objects (Example 5).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:22Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adorganizationalunit",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/remove-adorganizationalunit?view=windowsserver2025-ps",
+    "title": "Remove-ADOrganizationalUnit (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Remove-ADOrganizationalUnit",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Remove-ADOrganizationalUnit cmdlet removes an Active Directory organizational unit (OU).",
+        "context": "Description"
+      },
+      {
+        "text": "If the object you want to remove has child objects, you must specify the Recursive parameter.",
+        "context": "Description (-Recursive)"
+      },
+      {
+        "text": "If the ProtectedFromAccidentalDeletion property of the organizational unit object is set to true, the cmdlet returns a terminating error.",
+        "context": "Description"
+      },
+      {
+        "text": "If the OU is protected from deletion, then the OU and its children are not deleted. If the OU is not protected but any of the children are, then the OU and its children are deleted.",
+        "context": "Example 1"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADOrganizationalUnit> pos 0 mandatory pipelined (DN or GUID), -Recursive, -Partition, -Confirm (default True). Protected OU returns a terminating error; -Recursive with unprotected OU deletes protected children as well (Example 1).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:58Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/rename-adobject",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/rename-adobject?view=windowsserver2025-ps",
+    "title": "Rename-ADObject (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Rename-ADObject",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Rename-ADObject cmdlet renames an Active Directory object.",
+        "context": "Description"
+      },
+      {
+        "text": "To modify the given name, surname, and other name of a user, use the Set-ADUser cmdlet.",
+        "context": "Description"
+      },
+      {
+        "text": "To modify the Security Account Manager (SAM) account name of a user, computer, or group, use the Set-ADUser, Set-ADComputer, or Set-ADGroup cmdlet.",
+        "context": "Description"
+      },
+      {
+        "text": "The NewName parameter defines the new name for the object and must be specified.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify an object or container by its distinguished name or GUID.",
+        "context": "Description (Identity)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADObject> pos 0 mandatory pipelined (DN or GUID), -NewName <String> pos 1 mandatory, -Partition, -PassThru. Renames the RDN (Name); display name/CN pieces belong to Set-ADUser; SAM name belongs to Set-AD* too. Partition required when identifying by GUID in a non-default NC.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:58Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/search-adaccount",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/search-adaccount?view=windowsserver2025-ps",
+    "title": "Search-ADAccount (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Search-ADAccount",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Search-ADAccount cmdlet retrieves one or more user, computer, or service accounts that meet the criteria specified by the parameters.",
+        "context": "Description"
+      },
+      {
+        "text": "Search criteria include account and password status.",
+        "context": "Description"
+      },
+      {
+        "text": "You can limit the search to user accounts by specifying the UsersOnly parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "Some search parameters, such as AccountExpiring and AccountInactive use a default time that you can change by specifying the DateTime or TimeSpan parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "Gets Active Directory user, computer, or service accounts.",
+        "context": "synopsis"
+      },
+      {
+        "text": "This cmdlet returns one or more account objects that meet the conditions set by the parameters.",
+        "context": "Outputs"
+      }
+    ],
+    "relevance": "high",
+    "notes": "SEVEN parameter sets, selected by a mandatory status switch: -AccountDisabled, -AccountExpired, -AccountExpiring, -AccountInactive, -LockedOut, -PasswordExpired, -PasswordNeverExpires. No -Identity, no -Properties, no -Filter/-LDAPFilter. Shared: -SearchBase, -SearchScope, -ResultPageSize, -ResultSetSize, -UsersOnly, -ComputersOnly, -Server, -AuthType, -Credential; -DateTime/-TimeSpan only with AccountExpiring/AccountInactive.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:58Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adobject",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adobject?view=windowsserver2025-ps",
+    "title": "Set-ADObject (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Set-ADObject",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Set-ADObject cmdlet modifies the properties of an Active Directory object.",
+        "context": "Description"
+      },
+      {
+        "text": "Property values that are not associated with cmdlet parameters can be modified by using the Add, Replace, Clear, and Remove parameters.",
+        "context": "Description"
+      },
+      {
+        "text": "The Identity parameter is not allowed when you use the Instance parameter.",
+        "context": "Description"
+      },
+      {
+        "text": "Returns the modified object when the PassThru parameter is specified. By default, this cmdlet does not generate any output.",
+        "context": "Outputs"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Identity set: -Identity <ADObject> pos 0 mandatory pipelined, -Add/-Remove/-Replace <Hashtable>, -Clear <String[]>, -Description, -DisplayName, -ProtectedFromAccidentalDeletion <Boolean>, -Partition, -PassThru. Instance set: -Instance <ADObject> mandatory (-Identity forbidden). DN or GUID only for Identity.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:58Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/unlock-adaccount",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/unlock-adaccount?view=windowsserver2025-ps",
+    "title": "Unlock-ADAccount (ActiveDirectory) | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "cmdlet:Unlock-ADAccount",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Unlock-ADAccount cmdlet restores Active Directory Domain Services (AD DS) access for an account that is locked.",
+        "context": "Description"
+      },
+      {
+        "text": "AD DS access is suspended or locked for an account when the number of incorrect password entries exceeds the maximum number allowed by the account password policy.",
+        "context": "Description"
+      },
+      {
+        "text": "You can identify an account by its distinguished name, GUID, security identifier (SID) or Security Accounts Manager (SAM) account name.",
+        "context": "Description (Identity)"
+      },
+      {
+        "text": "Unlocks an Active Directory account.",
+        "context": "synopsis"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Single set: -Identity <ADAccount> pos 0 mandatory pipelined, -Partition, -PassThru, -AuthType/-Credential/-Server. Page has a lowercase typo starting the Identity paragraph ('the Identity parameter specifies').",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:25:58Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adsi/active-directory-service-interfaces-adsi",
+    "final_url": "https://learn.microsoft.com/en-us/windows/win32/adsi/active-directory-service-interfaces-adsi",
+    "title": "Active Directory Service Interfaces - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "adsi:status",
+    "last_updated": "2020-08-21",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Active Directory Service Interfaces (ADSI) is a set of COM interfaces used to access the features of directory services from different network providers.",
+        "context": "Purpose"
+      },
+      {
+        "text": "A good foundation in COM programming is useful to the ADSI programmer.",
+        "context": "Developer audience"
+      },
+      {
+        "text": "Active Directory runs on Windows Server domain controllers. However, client applications using ADSI may be written and run on Windows.",
+        "context": "Run-time requirements"
+      },
+      {
+        "text": "You can write ADSI client applications in many languages.",
+        "context": "Developer audience"
+      }
+    ],
+    "relevance": "high",
+    "notes": "ADSI landing page (last updated 2020-08-21). States ADSI is a set of COM interfaces and that ADSI client applications are written and run on Windows - the doc line behind 'ADSI is Windows-only'. NO deprecation or retirement statement appears on this page: the status posture that can be quoted is 'COM interfaces', 'written and run on Windows', and a COM programming foundation being assumed. The page still links to 'The Component Object Model' section.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices",
+    "final_url": "https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices?view=windowsdesktop-11.0",
+    "title": "System.DirectoryServices Namespace | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "adsi:status",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Provides easy access to Active Directory Domain Services from managed code.",
+        "context": "namespace summary"
+      },
+      {
+        "text": "which use the Active Directory Services Interfaces (ADSI) technology.",
+        "context": "namespace summary - the tail of the sentence whose subject (DirectoryEntry, DirectorySearcher) is a link on the page"
+      },
+      {
+        "text": "ADSI is the set of interfaces that Microsoft provides as a flexible tool for working with a variety of network providers.",
+        "context": "namespace summary"
+      },
+      {
+        "text": "LDAP is the only system-supplied Active Directory Service Interfaces (ADSI) provider that supports searching.",
+        "context": "Remarks"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Ties the two classes the Scripting Blog used - DirectoryEntry and DirectorySearcher - to ADSI: the namespace summary says the classes 'use the Active Directory Services Interfaces (ADSI) technology' (quoted as the sentence tail because the class names are links in the extracted text). The page is served for the windowsdesktop-11.0 view.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices.protocols",
+    "final_url": "https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices.protocols?view=net-11.0-pp",
+    "title": "System.DirectoryServices.Protocols Namespace | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "adsi:status",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Provides the methods defined in the Lightweight Directory Access Protocol (LDAP) version 3 (V3) and Directory Services Markup Language (DSML) version 2.0 (V2) standards.",
+        "context": "namespace summary"
+      },
+      {
+        "text": "creates a TCP/IP or UDP LDAP connection to Microsoft Active Directory Domain Services or an LDAP server.",
+        "context": "LdapConnection class description (tail after the linked class name)"
+      },
+      {
+        "text": "adds an entry to the directory.",
+        "context": "AddRequest class description"
+      }
+    ],
+    "relevance": "high",
+    "notes": "The replacement stack: System.DirectoryServices.Protocols is the LDAP v3 / DSML v2 namespace; LdapConnection is its connection class. This is the namespace IdEntity (and PSOpenAD's alternative) targets instead of ADSI.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://github.com/lazywinadmin/AdsiPS",
+    "final_url": "https://github.com/lazywinadmin/AdsiPS",
+    "title": "GitHub - lazywinadmin/AdsiPS: PowerShell module to interact with Active Directory using ADSI and the System.DirectoryServices namespace (.NET Framework)",
+    "publisher": "GitHub (lazywinadmin/AdsiPS)",
+    "tier": 3,
+    "topic": "prior-art:AdsiPS",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "AdsiPS is a PowerShell module to interact with Active Directory using the .NET Framework (ADSI, System.DirectoryServices namespace,...)",
+        "context": "README intro"
+      },
+      {
+        "text": "Note: This module currently only works on Windows Operating Systems.",
+        "context": "README"
+      },
+      {
+        "text": "Only from PowerShell v5.1 (on Windows OS only)",
+        "context": "README Usage"
+      },
+      {
+        "text": "Install-Module -name ADSIPS",
+        "context": "README Usage"
+      }
+    ],
+    "relevance": "high",
+    "notes": "TIER 3 (community). Repo exists. Licence MIT, default branch master, latest commit 481de55e87a185a6ee6c1d01d0f811f2da28f680 (2020-10-14, 'Update Readme and !deploy'), pushed_at 2020-10-28, 207 stars (api.github.com rows in corpus.json). README self-declares Windows-only; ADSI + System.DirectoryServices (.NET Framework) stack. No code copied.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://github.com/jborean93/PSOpenAD",
+    "final_url": "https://github.com/jborean93/PSOpenAD",
+    "title": "GitHub - jborean93/PSOpenAD: Cross-platform PowerShell module alternative to Microsoft's Active Directory module",
+    "publisher": "GitHub (jborean93/PSOpenAD)",
+    "tier": 3,
+    "topic": "prior-art:PSOpenAD",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "PSOpenAD aims to be a cross-platform PowerShell module alternative to Microsoft's Active Directory module, enhancing AD management with modern capabilities.",
+        "context": "README intro"
+      },
+      {
+        "text": "PowerShell v7.4 or newer",
+        "context": "README Requirements"
+      },
+      {
+        "text": "Install-PSResource -Name PSOpenAD -Scope CurrentUser",
+        "context": "README Installing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "TIER 3 (community). Repo exists; MIT licence, default branch main, language C#, latest commit 68d308645f6971f4f5aa0edbfcb204114ef191f9 (2026-12-15, 'Update integration environment setup (#123)'), pushed_at 2026-12-15, 145 stars. Cross-platform alternative with the same PowerShell 7.4 floor IdEntity uses. No code copied.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://api.github.com/repos/lazywinadmin/AdsiPS",
+    "final_url": "https://api.github.com/repos/lazywinadmin/AdsiPS",
+    "title": "api.github.com/repos/lazywinadmin/AdsiPS (JSON)",
+    "publisher": "GitHub REST API",
+    "tier": 3,
+    "topic": "prior-art:AdsiPS",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"spdx_id\": \"MIT\",",
+        "context": "license block"
+      },
+      {
+        "text": "\"default_branch\": \"master\",",
+        "context": "repo metadata"
+      },
+      {
+        "text": "\"pushed_at\": \"2020-10-28T17:27:21Z\",",
+        "context": "repo metadata"
+      },
+      {
+        "text": "\"archived\": false,",
+        "context": "repo metadata"
+      },
+      {
+        "text": "\"description\": \"PowerShell module to interact with Active Directory using ADSI and the System.DirectoryServices namespace (.NET Framework)\",",
+        "context": "repo metadata"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Machine-readable licence + branch + activity evidence for AdsiPS (V7). Last push 2020-10-28; repo not archived. Repo licence: MIT. Repo commit: 481de55e87a185a6ee6c1d01d0f811f2da28f680 (master, 2020-10-14).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://api.github.com/repos/lazywinadmin/AdsiPS/commits?per_page=1",
+    "final_url": "https://api.github.com/repos/lazywinadmin/AdsiPS/commits?per_page=1",
+    "title": "api.github.com/repos/lazywinadmin/AdsiPS/commits (JSON)",
+    "publisher": "GitHub REST API",
+    "tier": 3,
+    "topic": "prior-art:AdsiPS",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"sha\": \"481de55e87a185a6ee6c1d01d0f811f2da28f680\",",
+        "context": "latest commit on master"
+      },
+      {
+        "text": "\"message\": \"Update Readme and !deploy\",",
+        "context": "latest commit message"
+      },
+      {
+        "text": "\"date\": \"2020-10-14T05:51:51Z\"",
+        "context": "latest commit date"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Commit SHA for the AdsiPS README quoted at tier 3 (V7): 481de55e87a185a6ee6c1d01d0f811f2da28f680, 2020-10-14, author Francois-Xavier Cat. Repo licence: MIT. Repo commit: 481de55e87a185a6ee6c1d01d0f811f2da28f680 (master, 2020-10-14).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://api.github.com/repos/jborean93/PSOpenAD",
+    "final_url": "https://api.github.com/repos/jborean93/PSOpenAD",
+    "title": "api.github.com/repos/jborean93/PSOpenAD (JSON)",
+    "publisher": "GitHub REST API",
+    "tier": 3,
+    "topic": "prior-art:PSOpenAD",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"spdx_id\": \"MIT\",",
+        "context": "license block"
+      },
+      {
+        "text": "\"default_branch\": \"main\",",
+        "context": "repo metadata"
+      },
+      {
+        "text": "\"language\": \"C#\",",
+        "context": "repo metadata"
+      },
+      {
+        "text": "\"pushed_at\": \"2026-12-15T03:47:33Z\",",
+        "context": "repo metadata"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Licence + branch + language evidence for PSOpenAD (V7). Language is C#, i.e. compiled cmdlets, not a pure script module. Repo licence: MIT. Repo commit: 68d308645f6971f4f5aa0edbfcb204114ef191f9 (main, 2026-12-15).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://api.github.com/repos/jborean93/PSOpenAD/commits?per_page=1",
+    "final_url": "https://api.github.com/repos/jborean93/PSOpenAD/commits?per_page=1",
+    "title": "api.github.com/repos/jborean93/PSOpenAD/commits (JSON)",
+    "publisher": "GitHub REST API",
+    "tier": 3,
+    "topic": "prior-art:PSOpenAD",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"sha\": \"68d308645f6971f4f5aa0edbfcb204114ef191f9\",",
+        "context": "latest commit on main"
+      },
+      {
+        "text": "\"message\": \"Update integration environment setup (#123)\",",
+        "context": "latest commit message"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Commit SHA for the PSOpenAD README quoted at tier 3 (V7): 68d308645f6971f4f5aa0edbfcb204114ef191f9 (2026-12-15). Repo licence: MIT. Repo commit: 68d308645f6971f4f5aa0edbfcb204114ef191f9 (main, 2026-12-15).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:02Z"
+  },
+  {
+    "url": "https://api.github.com/users/lazywinadmin/repos?per_page=100",
+    "final_url": "https://api.github.com/users/lazywinadmin/repos?per_page=100",
+    "title": "api.github.com/users/lazywinadmin/repos (JSON)",
+    "publisher": "GitHub REST API",
+    "tier": 3,
+    "topic": "prior-art:lazywinadmin",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "lazywinadmin/LazyWinAdmin_GUI",
+        "context": "repo list - full_name"
+      },
+      {
+        "text": "lazywinadmin/Monitor-ADGroupMembership",
+        "context": "repo list - full_name"
+      },
+      {
+        "text": "lazywinadmin/AdsiPS",
+        "context": "repo list - full_name"
+      },
+      {
+        "text": "PowerShell script to monitor Active Directory groups and send an email when someone is changing the membership",
+        "context": "Monitor-ADGroupMembership description"
+      },
+      {
+        "text": "PowerShell Script that generates a GUI/WinForms loaded with tons of functions",
+        "context": "LazyWinAdmin_GUI description"
+      }
+    ],
+    "relevance": "med",
+    "notes": "68 public repos listed for the user. The plan's leads exist: AdsiPS (MIT), LazyWinAdmin_GUI (MIT, 516 stars, WinForms GUI, last push 2019-01-15), Monitor-ADGroupMembership (MIT, 275 stars, last push 2019-11-28), PowerShell (MIT, 2914 stars, last push 2026-10-14). Monitor-ADGroupMembership is a monitoring script, not a directory-client library. All repos listed: licence MIT (see quotes); AdsiPS commit 481de55e87a185a6ee6c1d01d0f811f2da28f680.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:03Z"
+  },
+  {
+    "url": "https://devblogs.microsoft.com/scripting/use-powershell-to-query-active-directory-from-the-console/",
+    "final_url": "https://devblogs.microsoft.com/scripting/use-powershell-to-query-active-directory-from-the-console/",
+    "title": "Use PowerShell to Query Active Directory from the Console - Scripting Blog [archived]",
+    "publisher": "Microsoft DevBlogs - Scripting Blog [archived]",
+    "tier": 2,
+    "topic": "blog:adsisearcher",
+    "last_updated": "2010-12-01",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This is an archived blog.",
+        "context": "archive banner"
+      },
+      {
+        "text": "The “Hey, Scripting Guys!” blog has been retired.",
+        "context": "archive banner"
+      },
+      {
+        "text": "December 1st, 2010",
+        "context": "post date"
+      },
+      {
+        "text": "There are a couple of options available to you for querying Active Directory from the Windows PowerShell prompt.",
+        "context": "body"
+      },
+      {
+        "text": "LDAP Search Filter Syntax is defined in RFC 2254 and is represented by Unicode strings.",
+        "context": "body"
+      },
+      {
+        "text": "It is also best to submit the credentials in a user principal name (UPN) manner as well.",
+        "context": "body (Invoke-Command -Credential example)"
+      }
+    ],
+    "relevance": "high",
+    "notes": "ARCHIVED banner present ('This is an archived blog.' / blog retired). Post date 2010-12-01, author ScriptingGuy1 (Ed Wilson). Pattern: [ADSISearcher] type accelerator wraps System.DirectoryServices.DirectorySearcher, constructed with an LDAP filter string (RFC 2254), then .FindAll() | Select Path; alternate credentials shown through Invoke-Command -Credential.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:03Z"
+  },
+  {
+    "url": "https://devblogs.microsoft.com/scripting/hey-scripting-guy-how-can-i-create-users-from-a-csv-file/",
+    "final_url": "https://devblogs.microsoft.com/scripting/hey-scripting-guy-how-can-i-create-users-from-a-csv-file/",
+    "title": "Hey, Scripting Guy! How Can I Create Users from a CSV File? - Scripting Blog [archived]",
+    "publisher": "Microsoft DevBlogs - Scripting Blog [archived]",
+    "tier": 2,
+    "topic": "blog:bulk-create",
+    "last_updated": "2008-10-20",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This is an archived blog.",
+        "context": "archive banner"
+      },
+      {
+        "text": "October 20th, 2008",
+        "context": "post date"
+      },
+      {
+        "text": "We used the Import-Csv cmdlet and read the CSV file and created the users in Active Directory.",
+        "context": "closing summary"
+      },
+      {
+        "text": "$User = $ADSI.create($Class,$cnuser)",
+        "context": "CreateUsers function code block"
+      },
+      {
+        "text": "$User.put(\"userPassword\", $($strUser.Password))",
+        "context": "CreateUsers function code block"
+      },
+      {
+        "text": "$User.put(\"SamaccountName\", $($strUser.user))",
+        "context": "CreateUsers function code block"
+      }
+    ],
+    "relevance": "high",
+    "notes": "ARCHIVED banner present. Post date 2008-10-20, Ed Wilson and Craig Liebendorfer. Pattern: bind the OU with [ADSI]'LDAP://ou,dc', .create('User','cn=...') then .put('userPassword', ...) / .put('SamaccountName', ...) and .setInfo() per user - an LDAP-simple-bind era example that is exactly what a modern module must not reproduce (userPassword over non-TLS).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:03Z"
+  },
+  {
+    "url": "https://devblogs.microsoft.com/scripting/how-can-i-use-alternate-credentials-when-searching-active-directory/",
+    "final_url": "https://devblogs.microsoft.com/scripting/how-can-i-use-alternate-credentials-when-searching-active-directory/",
+    "title": "How Can I Use Alternate Credentials When Searching Active Directory? - Scripting Blog [archived]",
+    "publisher": "Microsoft DevBlogs - Scripting Blog [archived]",
+    "tier": 2,
+    "topic": "blog:alt-credentials",
+    "last_updated": "2005-12-09",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This is an archived blog.",
+        "context": "archive banner"
+      },
+      {
+        "text": "December 9th, 2005",
+        "context": "post date"
+      },
+      {
+        "text": "objConnection.Properties(\"Encrypt Password\") = TRUE",
+        "context": "VBScript code block"
+      },
+      {
+        "text": "objConnection.Properties(\"ADSI Flag\") = 3",
+        "context": "VBScript code block"
+      },
+      {
+        "text": "As for the password, we've hard-coded the password into the script for educational purposes.",
+        "context": "body"
+      },
+      {
+        "text": "Setting Encrypt Password to True simply tells the script to encrypt the password when sending it across the network; by default, this value is set to False.",
+        "context": "body"
+      }
+    ],
+    "relevance": "high",
+    "notes": "ARCHIVED banner present. Post date 2005-12-09. Pattern: VBScript ADO ADsDSOObject connection with User ID / Password / Encrypt Password / ADSI Flag = 3 (ADS_SECURE_AUTHENTICATION | ADS_USE_ENCRYPTION) properties for alternate-credential searches; the post itself notes hard-coded passwords are not recommended.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:03Z"
+  },
+  {
+    "url": "https://devblogs.microsoft.com/scripting/hey-scripting-guy-how-can-i-generate-a-list-of-all-groups-of-which-a-user-is-a-member/",
+    "final_url": "https://devblogs.microsoft.com/scripting/hey-scripting-guy-how-can-i-generate-a-list-of-all-groups-of-which-a-user-is-a-member/",
+    "title": "Hey, Scripting Guy! How Can I Generate a List of All Groups of Which a User Is a Member? - Scripting Blog [archived]",
+    "publisher": "Microsoft DevBlogs - Scripting Blog [archived]",
+    "tier": 2,
+    "topic": "blog:group-membership",
+    "last_updated": "2009-10-08",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This is an archived blog.",
+        "context": "archive banner"
+      },
+      {
+        "text": "October 8th, 2009",
+        "context": "post date"
+      },
+      {
+        "text": "There is no way using the GUI to identify all of the indirect group memberships.",
+        "context": "reader question"
+      },
+      {
+        "text": "All of that has changed with .NET Framework 3.5 because of the introduction of a new class.",
+        "context": "answer"
+      },
+      {
+        "text": "The group membership report is created by calling the getGroups method from the userPr i ncipal object and the getAuthorizationGroups method from the same object.",
+        "context": "answer"
+      }
+    ],
+    "relevance": "high",
+    "notes": "ARCHIVED banner present. Post date 2009-10-08, Ed Wilson and Craig Liebendorfer. Pattern: System.DirectoryServices.AccountManagement UserPrincipal.FindByIdentity(...) then getGroups() for direct and GetAuthorizationGroups() for transitive membership - a third .NET stack (AccountManagement) that the Scripting Blog used for the recursive-membership problem.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:03Z"
+  },
+  {
+    "url": "https://devblogs.microsoft.com/scripting/weekend-scripter-use-powershell-to-create-users-in-active-directory/",
+    "final_url": "https://devblogs.microsoft.com/scripting/weekend-scripter-use-powershell-to-create-users-in-active-directory/",
+    "title": "Weekend Scripter: Use PowerShell to Create Users in Active Directory - Scripting Blog [archived]",
+    "publisher": "Microsoft DevBlogs - Scripting Blog [archived]",
+    "tier": 2,
+    "topic": "blog:error-handling",
+    "last_updated": "2015-04-19",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This is an archived blog.",
+        "context": "archive banner"
+      },
+      {
+        "text": "April 19th, 2015",
+        "context": "post date"
+      },
+      {
+        "text": "Because I expect the script to run into a few issues (for example, I do not check for duplicate account names), I use Try/ Catch/ Finally.",
+        "context": "body"
+      },
+      {
+        "text": "The first thing I do is set the Error Action Preference to Stop.",
+        "context": "body"
+      },
+      {
+        "text": "$ErrorActionPreference = \"Stop\"",
+        "context": "code block"
+      },
+      {
+        "text": "The reason for setting the error action to SilentlyContinue, is that I do not check for the length of first names when I use SubString to select only the first two letters.",
+        "context": "body"
+      }
+    ],
+    "relevance": "high",
+    "notes": "ARCHIVED banner present. Post date 2015-04-19, Doctor Scripto (Ed Wilson). Pattern: CSV -> splat -> New-ADUser inside Try/Catch/Finally with $ErrorActionPreference = 'Stop' to force non-terminating errors to be caught, then reset to SilentlyContinue; the post admits the SilentlyContinue was used to hide known data-quality errors.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:32:03Z"
+  },
+  {
+    "url": "https://github.com/jborean93/PSOpenAD/tree/main/docs/en-US",
+    "final_url": "https://github.com/jborean93/PSOpenAD/tree/main/docs/en-US",
+    "title": "PSOpenAD/docs/en-US at main - GitHub",
+    "publisher": "GitHub (jborean93/PSOpenAD)",
+    "tier": 3,
+    "topic": "prior-art:PSOpenAD",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Add-OpenADGroupMember.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "Get-OpenADWhoami.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "Move-OpenADObject.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "Rename-OpenADObject.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "Set-OpenADObject.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "Remove-OpenADGroupMember.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "New-OpenADSessionOption.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "Get-OpenADPrincipalGroupMembership.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "Get-OpenADAuthSupport.md",
+        "context": "docs/en-US listing"
+      },
+      {
+        "text": "Remove-OpenADObject.md",
+        "context": "docs/en-US listing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "TIER 3. Enumerated PSOpenAD's cmdlet docs folder at commit c102909 (Sep 30 2026): 21 cmdlets, all with the OpenAD noun prefix: Add-OpenADGroupMember, Get-OpenADAuthSupport, Get-OpenADComputer, Get-OpenADGroup, Get-OpenADGroupMember, Get-OpenADObject, Get-OpenADPrincipalGroupMembership, Get-OpenADRootDSE, Get-OpenADServiceAccount, Get-OpenADSession, Get-OpenADUser, Get-OpenADWhoami, Move-OpenADObject, New-OpenADObject, New-OpenADSession, New-OpenADSessionOption, Remove-OpenADGroupMember, Remove-OpenADObject, Remove-OpenADSession, Rename-OpenADObject, Set-OpenADObject. No password, credential-test, or tree-delete cmdlet. Has a session model (New-/Get-/Remove-OpenADSession). Repo licence: MIT. Repo commit: 68d308645f6971f4f5aa0edbfcb204114ef191f9 (main, 2026-12-15).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:38:15Z"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/jborean93/PSOpenAD/main/CHANGELOG.md",
+    "final_url": "https://raw.githubusercontent.com/jborean93/PSOpenAD/main/CHANGELOG.md",
+    "title": "PSOpenAD CHANGELOG.md (raw file, main)",
+    "publisher": "GitHub (jborean93/PSOpenAD)",
+    "tier": 3,
+    "topic": "prior-art:PSOpenAD",
+    "last_updated": "unknown",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "## v0.5.0 - 2024-03-21",
+        "context": "changelog heading"
+      },
+      {
+        "text": "Moves an AD object to another container",
+        "context": "v0.5.0 Move-OpenADObject"
+      },
+      {
+        "text": "Changes the name of an AD object",
+        "context": "v0.5.0 Rename-OpenADObject"
+      },
+      {
+        "text": "Sets existing AD objects",
+        "context": "v0.5.0 Set-OpenADObject"
+      },
+      {
+        "text": "## v0.7.0 - 2026-08-27",
+        "context": "changelog heading"
+      },
+      {
+        "text": "Added `Add-OpenADGroupMember` and `Remove-OpenADGroupMember` to manage AD group members",
+        "context": "v0.7.0"
+      },
+      {
+        "text": "## v0.4.0 - 2023-09-05",
+        "context": "changelog heading"
+      },
+      {
+        "text": "Creates new AD objects",
+        "context": "v0.4.0 New-OpenADObject"
+      },
+      {
+        "text": "Removes AD objects",
+        "context": "v0.4.0 Remove-OpenADObject"
+      },
+      {
+        "text": "Raised minimum PowerShell version to 7.4",
+        "context": "v0.6.0"
+      },
+      {
+        "text": "Add pagination search control to search requests to retrieve large datasets back from the domain controller",
+        "context": "v0.1.0-preview3"
+      },
+      {
+        "text": "Improve GSSAPI and Kebreros library loading",
+        "context": "v0.1.0-preview2"
+      }
+    ],
+    "relevance": "high",
+    "notes": "TIER 3. PSOpenAD changelog: v0.4.0 (2023-09-05) added New-OpenADObject / Remove-OpenADObject; v0.5.0 (2024-03-21) added Move-OpenADObject / Rename-OpenADObject / Set-OpenADObject; v0.7.0 (2026-08-27) added Add-/Remove-OpenADGroupMember; v0.1.0-preview3 added paged search. Contradicts docs/COMPARISON.md's 'Move / rename: PSOpenAD no' and 'Set / modify attributes: limited'. Repo licence: MIT. Repo commit: 68d308645f6971f4f5aa0edbfcb204114ef191f9 (main, 2026-12-15).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:38:15Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/azure/active-directory/migration-faq",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/azure/active-directory/migration-faq?view=azureadps-2.0",
+    "title": "Azure AD PowerShell to Microsoft Graph and Microsoft Entra PowerShell migration FAQ | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "retirement:azuread-msonline",
+    "last_updated": "2025-06-24",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "As of March 30, 2024, Azure AD, Azure AD Preview, and MS Online PowerShell modules are deprecated and support will only be offered for critical security fixes until March 30, 2025. As of May 30, 2025, MSOnline is retired.",
+        "context": "What happens to Azure AD PowerShell after March 30, 2024?"
+      },
+      {
+        "text": "module is also available, offering over 90% parity with Azure AD PowerShell.",
+        "context": "gap question (sentence tail after the linked module name)"
+      },
+      {
+        "text": "Last updated on 06/24/2025",
+        "context": "page footer"
+      }
+    ],
+    "relevance": "high",
+    "notes": "MSOnline retired 2025-05-30; Azure AD PowerShell deprecated 2024-03-30, support to 2025-03-30. Page last updated 2025-06-24.",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:38:15Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whats-new-archive",
+    "final_url": "https://learn.microsoft.com/en-us/entra/fundamentals/whats-new-archive",
+    "title": "Archive for Microsoft Entra releases and announcements - Microsoft Entra | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "retirement:azuread-msonline",
+    "last_updated": "2026-06-15",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The retirement for MSOnline PowerShell module starts in early April 2025, and ends in late May 2025.",
+        "context": "January 2025 deprecation entry"
+      },
+      {
+        "text": "MSOnline PowerShell will retire, and stop working, between early April 2025 and late May 2025",
+        "context": "Key points"
+      },
+      {
+        "text": "AzureAD PowerShell will no longer be supported after March 30, 2025, but its retirement will happen in early July 2025. This postponement is to allow you time to finish the MSOnline PowerShell migration",
+        "context": "Key points"
+      },
+      {
+        "text": "Last updated on 06/15/2026",
+        "context": "page footer"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Retirement windows: MSOnline early April - late May 2025 (migration FAQ: retired 30 May 2025); AzureAD support ends 30 March 2025, retirement (stop working) early July 2025. Page last updated 2026-06-15 (the retirement entry is in the January 2025 section).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:38:15Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/7fcdce70-5205-44d6-9c3a-260e616a2f04",
+    "final_url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/7fcdce70-5205-44d6-9c3a-260e616a2f04",
+    "title": "[MS-ADTS]: DNS-Based Discovery | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "discovery:dns-srv",
+    "last_updated": "2025-04-08",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "hosting NC N, the client machine issues a DNS query for the SRV record \\_ldap.\\_tcp.dc.\\_msdcs.N, constructed from the NC name (N).",
+        "context": "6.3.6.1 DNS-Based Discovery - DC locator SRV record"
+      },
+      {
+        "text": "The DNS query returns a list of SRV records that match this query.",
+        "context": "6.3.6.1"
+      },
+      {
+        "text": "Last updated on 04/08/2025",
+        "context": "page footer"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Tier-1 confirmation of the DC-locator SRV name _ldap._tcp.dc._msdcs.<NC name> used by MIGRATION.md's Connect-AdDirectory -Domain discovery claim (the protocol page names the record; it does not say 'UDP' or 'pure .NET').",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:38:15Z"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/adschema/a-lockouttime",
+    "final_url": "https://learn.microsoft.com/windows/win32/adschema/a-lockouttime",
+    "title": "Lockout-Time attribute - Win32 apps | Microsoft Learn",
+    "publisher": "Microsoft Learn (learn.microsoft.com)",
+    "tier": 1,
+    "topic": "attr:lockoutTime",
+    "last_updated": "2020-12-14",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "A value of zero means that the account is not currently locked out.",
+        "context": "schema description"
+      },
+      {
+        "text": "| Attribute-Id | 1.2.840.113556.1.4.662 |",
+        "context": "schema table"
+      },
+      {
+        "text": "This attribute value is only reset when the account is logged onto successfully.",
+        "context": "Remarks"
+      },
+      {
+        "text": "Last updated on 12/14/2020",
+        "context": "page footer"
+      }
+    ],
+    "relevance": "high",
+    "notes": "lockoutTime: Interval syntax (FILETIME-style large integer), Attribute-Id 1.2.840.113556.1.4.662, value 0 means not locked out, reset only on successful logon. Supports Unlock-AdAccount 'lockoutTime = 0' claim (setting it to 0 is the documented unlock semantics; the page describes 0 as 'not locked out' rather than prescribing the write).",
+    "conflict": false,
+    "fetched_utc": "2026-12-27T17:38:34Z"
+  }
+]
