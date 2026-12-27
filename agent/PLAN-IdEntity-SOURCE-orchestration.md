@@ -178,9 +178,10 @@ style 12/25, entra 13/25).
 
 - DP-1 push: OWNER RULED 2026-12-27: a+b+c.
   (a) local commits — done (020f7ee, 936b766, 81e566c, 6d14080).
-  (b) GitHub origin push — BLOCKED: no working credential on this machine
-  (Bitwarden "GitHub" PAT returns Bad credentials, gh unauthenticated, no
-  registered GitHub SSH key). Needs `gh auth login` or a fresh PAT.
+  (b) GitHub origin push — done 2026-12-27: branch research/source-evidence
+  pushed @423ce4a using the live PAT in Bitwarden item "GitHub", field
+  `BW hermes-cli` (repo+workflow scopes). The item's login password is the
+  account password, not a PAT — fetch the field, not `.login.password`.
   (c) Tangled mirror — done: remote `tangled` = git@tangled.org:did:plc:twwaknc7dyrvj3fwzcmcmpra
   (repo psingletary.com/identity-mirror, main stayed at 6f02f60); branch
   research/source-evidence pushed at 6d14080.
