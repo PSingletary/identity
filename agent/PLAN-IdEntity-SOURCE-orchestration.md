@@ -1,0 +1,157 @@
+# PLAN — Orchestrating the three SOURCE research streams (IdEntity)
+
+Status: ACTIVE — written 2026-12-27. Parent session drives this file; children read
+`research/CONTRACT.md` and their plan file only.
+
+Plan sources (inbox, untouched):
+- `~/dev/_shared/docs/plans/PLAN-IdEntity-SOURCE-AD.md`      (prompt 01)
+- `~/dev/_shared/docs/plans/PLAN-IdEntity-SOURCE-STYLE.md`   (prompt 02)
+- `~/dev/_shared/docs/plans/PLAN-IdEntity-SOURCE-ENTRA.md`   (prompt 03)
+
+Working tree: `~/dev/identity` — clone of https://github.com/PSingletary/identity
+@ `6f02f60` (MIT, default branch `main`). Local only: nothing is pushed.
+
+Goal: produce the verified, cited evidence base for all three streams under
+`~/dev/identity/research/`, using exactly three long-lived Hermes subagents
+(one per stream), kept productive across the turn boundary, with a parent-owned
+gate that rejects unverifiable output.
+
+## 1. Runtime facts that decide the shape
+
+- A `delegate_task` child is a one-shot turn: it runs until it returns, then
+  stops. It cannot spawn children, clarify, or schedule. Its conversation
+  persists: `delegate_task(action='continue', subagent_id=...)` resumes the
+  SAME child with its full context (sources already fetched, queries already
+  tried), and `action='steer'` injects a correction into a running child.
+- Background child results only arrive between parent turns, one message per
+  spawn/continue call. The parent loop is therefore turn-driven, not a poll.
+  The parent always ends its turn after dispatching continues.
+- Session end (`/new`, `/stop`, process exit) kills children. Nothing durable
+  lives inside a child: every leg must leave its state on disk
+  (`research/STATE/<stream>.md`, `research/_cache/`, stream deliverables).
+- Concurrency cap is `delegation.max_concurrent_children` (default 10). We use 3.
+- Children inherit the parent model (deepseek/deepseek-v4.1-flash-1214; no
+  `delegation` block in `~/.hermes/config.yaml`). Accepted default: inherit.
+  If the gate shows contract failures that are model-driven, pin
+  `delegation.model` to a stronger model in config and respawn from STATE.
+
+## 2. Stream ↔ child map (1:1, child owns only its own directory)
+
+| Stream | Plan | Output dir | Legs (in order) |
+|---|---|---|---|
+| AD | PLAN-IdEntity-SOURCE-AD.md | research/01-source-ad/ | SA-1 LDAP-Sharp-Edges -> SA-2 RSAT-Parity -> SA-3 ADSI-Archaeology -> SA-4 Existing-Artifact-Audit -> MERGE |
+| STYLE | PLAN-IdEntity-SOURCE-STYLE.md | research/02-source-style/ | SA-1 Style-And-Help -> SA-2 Analyzer-And-Gate -> SA-3 Test-Strategy -> SA-4 Publishing-Gate -> SA-5 Architecture-And-Audit -> MERGE |
+| ENTRA | PLAN-IdEntity-SOURCE-ENTRA.md | research/03-source-entra/ | SA-1 Module-Landscape (+auth) -> SA-2 Permissions (+scopes audit) -> SA-3 Graph-Semantics -> SA-4 Portal-Parity-And-Hybrid -> MERGE |
+
+Each plan's "SUB-AGENT SPLIT" is executed as sequential LEGS inside the one
+child for that stream (a child cannot delegate). SA-5/SA-4 audits that the plan
+says "run last" stay last; MERGE is always the final leg.
+
+`SA-k Web-Collector` is not a real unit of work: the contract's rule is that a
+sub-agent without a working web tool returns `{"blocked":"no web access"}` and
+contributes nothing. Each child runs a one-call web preflight at leg 0 and
+returns blocked immediately if the tool is missing.
+
+## 3. Shared scaffolding (parent-owned, written before spawn)
+
+```
+research/
+  CONTRACT.md                  V1-V14 condensed, binding for all 3 streams
+  _tools/cache_page.py         append one fetch record + store raw page text
+  _tools/render_sources.py     build sources.md from corpus.json (no hand tables)
+  _tools/verify.py             parent gate: schema, DoD, quote-verbatim check
+  _cache/pages/<sha1(url)>.txt raw fetched text per URL (verifier + reuse)
+  _cache/fetch-log.jsonl       append-only fetch log, one JSON line per fetch
+  STATE/<stream>.md            child-written checkpoint after every leg
+  01-source-ad/  02-source-style/  03-source-entra/   deliverables per plan §4
+```
+
+Write-safety: a child writes only its own stream dir, its own STATE file, its
+own rows in corpus.json (the whole corpus.json is owned by one child, so
+rewrites are safe), and appends to the shared fetch log via `cache_page.py`
+(single O_APPEND line write). No child edits another stream's files or tools.
+
+Fetch logging contract (per child, per fetched URL):
+
+```
+python3 research/_tools/cache_page.py --stream ad --url <url> --final-url <final_url> \
+    --status 200 --title "<page title>" --file /path/to/saved_page_text.txt
+```
+The helper sha1s the URL, writes `_cache/pages/<sha1>.txt`, and appends
+`{url, final_url, http_status, title, fetched_utc, text_file, bytes, sha256, stream}`
+to `_cache/fetch-log.jsonl`. V1 still requires the child's OWN tool call to
+have fetched the URL — the cache is verifier evidence, never a substitute fetch.
+
+## 4. Keeping the children running — the parent loop
+
+0. Preflight (parent): clone, scaffold, `verify.py` runs against empty dirs
+   (must FAIL cleanly).
+1. Spawn 3 background children in ONE `delegate_task` call. Each task carries:
+   plan path, contract path, its output dir, leg list, leg budget, STATE format,
+   return schema, blocked rule. Children read the plan file themselves (full).
+2. Child leg budget: one leg per invocation, bounded at <= 60 tool calls or
+   <= 15 fresh fetches, whichever comes first. At the budget: checkpoint to
+   STATE, return `status: partial`, `next_leg` = same leg. Do not exceed.
+3. On a child result message (between turns): run
+   `python3 research/_tools/verify.py --stream <s>`.
+   - FAIL on artifacts -> `continue` the SAME child with the exact failing
+     checks and the instruction to repair and re-run them.
+   - leg_done/partial with clean checks -> `continue` the SAME child with the
+     next leg instruction (or, after MERGE, the stream's plan §5 DoD checklist).
+4. Never respawn a stream while its child is alive; `continue` preserves the
+   fetched-sources context and avoids re-fetching. Respawn a fresh child ONLY
+   after session death or repeated blocked returns, seeding it with the path to
+   `research/STATE/<stream>.md` and the failing gate output.
+5. Anti-idle: a `partial` result is immediately followed by a `continue`
+   ("resume from your STATE; remaining budget N"), not by a question to the user.
+6. When a stream finishes MERGE + DoD and the gate passes, mark it DONE in this
+   file and leave the child idle (keep the id; `continue` may still be needed
+   for parent-found defects).
+
+## 5. Parent gate (`research/_tools/verify.py`)
+
+Per stream, exit 1 on any FAIL:
+- every deliverable in that plan's §4 exists and is non-empty;
+- `corpus.json` is valid JSON list; rows carry url, final_url, title, publisher,
+  tier, topic, last_updated, fetched_utc, http_status, status, quotes,
+  relevance, notes, conflict; `status` in ok|archived-only|dead; ok rows have
+  http_status 200;
+- every corpus url has a matching line in `_cache/fetch-log.jsonl` whose
+  http_status is 200 or whose status is archived-only, and the row's
+  `fetched_utc` is non-empty ISO-8601;
+- every `quotes[].text` is <= 60 words and appears verbatim in the cached page
+  text for that url (whitespace-normalized, markdown-emphasis-stripped);
+- tier 1/2 counts: AD >= 40 distinct; STYLE and ENTRA >= 25 distinct (plan DoD
+  names 40 for AD only; the others are floors, not the target);
+- `unverified_claims.md` and `dead_links.md` exist (unverified may say "none");
+- `findings.md` has >= 15 numbered items (AD, STYLE);
+- `sources.md` matches `render_sources.py` output (no hand-edited table drift);
+- STYLE: `PSScriptAnalyzerSettings.proposed.psd1` parses under `pwsh` if present.
+
+## 6. Done (whole job)
+
+All three streams: gate PASS, then the plans' own §5 checklists answered line by
+line in each stream's STATE. Parent commits `research/` deliverables (not
+`_cache/pages/`) locally — push is deferred to an owner ruling (DP-1).
+
+## 7. Failure modes and the answer
+
+| Failure | Answer |
+|---|---|
+| child has no web tool | returns `{"blocked":"no web access"}`; respawn once; if blocked again, stop and report — do not fabricate |
+| child hits turn/time limit mid-leg | `partial` + STATE; parent continues same child from STATE |
+| quote-verbatim gate fails repeatedly | steer the child: re-fetch, re-copy the quote from the fetched text, never paraphrase |
+| child invents a URL | fetch-log lookup fails -> gate FAIL -> continue with "URL not in fetch-log; fetch or drop the row" |
+| session dies | new session reads this file + STATE files, spawns 3 children seeded with STATE and the gate output |
+| child drifts from plan (writes code, skips a deliverable) | steer with the plan's anti-goals and the missing deliverable list |
+
+## 8. Open decisions (defaults chosen; one-line override accepted)
+
+- DP-1 push: (a) [rec] local commits only, no remote push until owner rules;
+  (b) push branch `research/source-evidence` to GitHub origin; (c) mirror to
+  Tangled remote `tangled`.
+- DP-2 model: (a) [rec] inherit the parent flash model, let the gate catch
+  contract failures; (b) pin `delegation.model` to a stronger model first.
+- DP-3 what is committed: (a) [rec] commit deliverables + corpus + tools,
+  gitignore `research/_cache/pages/` (large raw text) and `.citations/`;
+  (b) commit everything including cached pages.

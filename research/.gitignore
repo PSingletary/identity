@@ -1,0 +1,3 @@
+# Raw fetched page text is verifier evidence, not a committed artifact.
+_cache/pages/
+.citations/
