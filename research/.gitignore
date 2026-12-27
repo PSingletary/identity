@@ -1,3 +1,5 @@
-# Raw fetched page text is verifier evidence, not a committed artifact.
+# Raw fetched page text and worker scratch are not committed artifacts.
 _cache/pages/
+_cache/scratch/
+_cache/scratch_*/
 .citations/
