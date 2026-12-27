@@ -145,6 +145,33 @@ line in each stream's STATE. Parent commits `research/` deliverables (not
 | session dies | new session reads this file + STATE files, spawns 3 children seeded with STATE and the gate output |
 | child drifts from plan (writes code, skips a deliverable) | steer with the plan's anti-goals and the missing deliverable list |
 
+## 7a. Progress log (parent-maintained; verified by `verify.py --stream all`)
+
+| Time (UTC) | AD (sa-0-775fdafc) | STYLE (sa-1-85ad62e7) | ENTRA (sa-2-fe76a4c9) |
+|---|---|---|---|
+| 2026-12-27 ~17:40 | leg 1 partial: 15 rows / 96 quotes verified, SA-1 resumed for remaining attributes | leg 1 partial: 13 rows / 39 quotes verified, SA-1 resumed for PoshCode sections + help mechanics | leg 1 done: 13 rows / 62 quotes verified; now SA-2-Permissions |
+| 2026-12-27 ~20:00 | SA-1 done: 30 rows / 202 quotes, tier12 30/40; SA-2-RSAT-Parity running | SA-1 done: 35 rows / 134 quotes, tier12 17/25; SA-2-Analyzer-And-Gate running | SA-2-Permissions running |
+| 2026-12-27 ~20:30 | SA-2 leg 1: 151-cmdlet TOC enumerated, 13 contracts verified, 45 rows / 290 quotes, tier12 45/40; SA-2 resumed for the 15 IdEntity-covered cmdlet pages | SA-2 running | SA-2 leg 1: 27 rows / 117 quotes, 4 PENDING operations; SA-2 resumed |
+| 2026-12-27 ~20:50 | SA-2 resumed | SA-2 done: 50 rows / 180 quotes, 79 rules, psd1 parses; SA-3 running | SA-2 done: 37 rows / 159 quotes, 0 PENDING, tier12 37/25; SA-3 running |
+| 2026-12-27 ~21:15 | SA-3 done: 75 rows / 419 quotes, tier12 68/40; SA-4 running | SA-3 done: 65 rows / 231 quotes; SA-4 done: 79 rows / 300 quotes, tier12 36/25; SA-5 running | SA-3 done: 52 rows / 242 quotes, tier12 52/25; SA-4 running |
+| 2026-12-27 ~21:30 | DONE: MERGE clean, gate PASS (81 rows, 72 tier12, 455 quotes, 22 findings), commit 020f7ee | DONE: MERGE clean, gate PASS (95 rows, 38 tier12, 344 quotes, 21 findings), commit 936b766 | SA-4 done: 67 rows / 312 quotes, tier12 67/25; MERGE running |
+
+Streams done: AD (commit 020f7ee), STYLE (commit 936b766). ENTRA MERGE pending.
+Commits are local on branch research/source-evidence (DP-1 default: no push).
+
+Scope ruling recorded (parent, 2026-12-27): rsat-parity.md keeps one row for all 151
+enumerated ActiveDirectory cmdlets; the 15 IdEntity-covered cmdlets get
+page-verified -Identity/-Properties/-Filter/-SearchBase cells, and the ~123
+cmdlets IdEntity does not attempt keep the module-index synopsis plus an explicit
+"parameter contract not individually verified" status (also in
+unverified_claims.md). Rationale: each contract needs its own page fetch; the
+parity baseline that matters is the covered set, and the limitation is disclosed.
+
+Gate state at last run: all three streams PASS every per-row check (schema, fetch-log
+membership, verbatim quote match, fetched_utc, tier validity); FAIL only on
+deliverables belonging to later legs and the tier-1/2 floor (ad 15/40,
+style 12/25, entra 13/25).
+
 ## 8. Open decisions (defaults chosen; one-line override accepted)
 
 - DP-1 push: (a) [rec] local commits only, no remote push until owner rules;
