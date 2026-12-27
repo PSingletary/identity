@@ -155,9 +155,11 @@ line in each stream's STATE. Parent commits `research/` deliverables (not
 | 2026-12-27 ~20:50 | SA-2 resumed | SA-2 done: 50 rows / 180 quotes, 79 rules, psd1 parses; SA-3 running | SA-2 done: 37 rows / 159 quotes, 0 PENDING, tier12 37/25; SA-3 running |
 | 2026-12-27 ~21:15 | SA-3 done: 75 rows / 419 quotes, tier12 68/40; SA-4 running | SA-3 done: 65 rows / 231 quotes; SA-4 done: 79 rows / 300 quotes, tier12 36/25; SA-5 running | SA-3 done: 52 rows / 242 quotes, tier12 52/25; SA-4 running |
 | 2026-12-27 ~21:30 | DONE: MERGE clean, gate PASS (81 rows, 72 tier12, 455 quotes, 22 findings), commit 020f7ee | DONE: MERGE clean, gate PASS (95 rows, 38 tier12, 344 quotes, 21 findings), commit 936b766 | SA-4 done: 67 rows / 312 quotes, tier12 67/25; MERGE running |
+| 2026-12-27 ~21:45 | DONE | DONE | DONE: MERGE clean, gate PASS (67 rows, 67 tier12, 312 quotes, 19 findings), commit 81e566c |
 
-Streams done: AD (commit 020f7ee), STYLE (commit 936b766). ENTRA MERGE pending.
-Commits are local on branch research/source-evidence (DP-1 default: no push).
+Final gate: `python3 research/_tools/verify.py --stream all` exits 0 (ad PASS, style PASS, entra PASS).
+All streams committed locally on branch research/source-evidence (DP-1 default: no push).
+Committed: AD 020f7ee, STYLE 936b766, ENTRA 81e566c, scaffolding 7532992.
 
 Scope ruling recorded (parent, 2026-12-27): rsat-parity.md keeps one row for all 151
 enumerated ActiveDirectory cmdlets; the 15 IdEntity-covered cmdlets get
