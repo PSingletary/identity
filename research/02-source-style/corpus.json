@@ -1,0 +1,2993 @@
+[
+  {
+    "url": "https://github.com/PoshCode/PowerShellPracticeAndStyle",
+    "final_url": "https://github.com/PoshCode/PowerShellPracticeAndStyle",
+    "title": "GitHub - PoshCode/PowerShellPracticeAndStyle: The Unofficial PowerShell Best Practices and Style Guide - GitHub",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "the points in the Best Practices documents and the Style Guide are referred to as practices and guidelines, not rules.",
+        "context": "style-guide"
+      },
+      {
+        "text": "The PowerShell Style Guide in particular is in PREVIEW, and we are still actively working out our disagreements about the rules in the guide through the GitHub issues system.",
+        "context": "style-guide"
+      },
+      {
+        "text": "Best Practices are what you should usually do as a starting point.",
+        "context": "style-guide"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Repo landing page with live table of contents (6 Style Guide sections, 9 Best Practices sections), licence CC BY-SA 4.0 (not MIT). Commit SHA not yet captured in fetched text (open item). Section pages not yet fetched. V7: repo commit d1c6ae146b1060ec4844afc393161c6237bd85a7, licence CC BY-SA 4.0 (README).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comment_based_help",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comment_based_help?view=powershell-7.6",
+    "title": "about_Comment_Based_Help - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "help",
+    "last_updated": "2025-05-21",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Users can use all of the parameters of Get-Help, such as Detailed, Full, Examples, and Online, to display the contents of comment-based help.",
+        "context": "help"
+      },
+      {
+        "text": "The keywords can appear in any order. The keyword names aren't case-sensitive.",
+        "context": "help"
+      },
+      {
+        "text": "The .EXTERNALHELP keyword takes precedence over other comment-based help keywords.",
+        "context": "help"
+      },
+      {
+        "text": "The comment block must contain at least one keyword.",
+        "context": "help"
+      },
+      {
+        "text": "Although comment-based help is easier to implement, XML-based help is required for Updatable Help and to provide help content in multiple languages.",
+        "context": "help"
+      },
+      {
+        "text": "Beginning in PowerShell 5.0, functions that are exported by a module can be documented in a help file that's named for the module.",
+        "context": "help"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Enumerated 15 comment-based help keywords: .SYNOPSIS .DESCRIPTION .PARAMETER .EXAMPLE .INPUTS .OUTPUTS .NOTES .LINK .COMPONENT .ROLE .FUNCTIONALITY .FORWARDHELPTARGETNAME .FORWARDHELPCATEGORY .REMOTEHELPRUNSPACE .EXTERNALHELP",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-7.6",
+    "title": "about_Functions_Advanced_Parameters - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "parameters",
+    "last_updated": "2026-08-11",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Parameter attribute is optional, and you can omit it if none of the parameters of your functions need attributes.",
+        "context": "parameters"
+      },
+      {
+        "text": "to be recognized as an advanced function, rather than a simple function, a function must have either the CmdletBinding attribute or the Parameter attribute, or both.",
+        "context": "parameters"
+      },
+      {
+        "text": "The Parameter attribute has arguments that define the characteristics of the parameter, such as whether the parameter is mandatory or optional.",
+        "context": "parameters"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Parameter attribute arguments and validation attributes for advanced functions.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6",
+    "title": "about_CommonParameters - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "common-parameters",
+    "last_updated": "2026-09-09",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The common parameters are also available on advanced functions that use the CmdletBinding attribute or the Parameter attribute.",
+        "context": "common-parameters"
+      },
+      {
+        "text": "The common parameters are a set of cmdlet parameters that you can use with any cmdlet.",
+        "context": "common-parameters"
+      },
+      {
+        "text": "Cmdlets that involve risk to the system or to user data usually offer these parameters.",
+        "context": "common-parameters"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Enumerated common parameters: Debug ErrorAction ErrorVariable InformationAction InformationVariable OutVariable OutBuffer PipelineVariable ProgressAction Verbose WarningAction WarningVariable; risk mitigation parameters WhatIf Confirm.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_cmdletbindingattribute",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_cmdletbindingattribute?view=powershell-7.6",
+    "title": "about_Functions_CmdletBindingAttribute - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "cmdletbinding",
+    "last_updated": "2025-03-24",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "When you use the CmdletBinding attribute, PowerShell automatically adds the Common Parameters.",
+        "context": "cmdletbinding"
+      },
+      {
+        "text": "The SupportsShouldProcess argument adds Confirm and WhatIf parameters to the function.",
+        "context": "cmdletbinding"
+      },
+      {
+        "text": "The HelpUri argument specifies the internet address of the online version of the help topic that describes the function.",
+        "context": "cmdletbinding"
+      },
+      {
+        "text": "When PositionalBinding is $true, function parameters are positional by default.",
+        "context": "cmdletbinding"
+      }
+    ],
+    "relevance": "high",
+    "notes": "CmdletBinding arguments: ConfirmImpact DefaultParameterSetName HelpUri SupportsPaging SupportsShouldProcess PositionalBinding.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_output_streams",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_output_streams?view=powershell-7.6",
+    "title": "about_Output_Streams - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "output-streams",
+    "last_updated": "2026-05-27",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Write-Host also writes to the Information stream.",
+        "context": "output-streams"
+      },
+      {
+        "text": "The Success stream is the default stream for normal, successful results.",
+        "context": "output-streams"
+      },
+      {
+        "text": "The Verbose stream is intended for messages that help users troubleshoot commands as they're run interactively or from a script.",
+        "context": "output-streams"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Streams 1 Success, 2 Error, 3 Warning, 4 Verbose, 5 Debug, 6 Information, Progress (no redirection).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.6",
+    "title": "about_Return - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "return",
+    "last_updated": "2026-01-18",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "In PowerShell, the results of each statement are returned as output, even without a statement that contains the return keyword.",
+        "context": "return"
+      },
+      {
+        "text": "The return keyword exits a function, script, or scriptblock.",
+        "context": "return"
+      }
+    ],
+    "relevance": "high",
+    "notes": "return semantics and pipeline unrolling.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods?view=powershell-7.6",
+    "title": "about_Functions_Advanced_Methods - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "advanced-methods",
+    "last_updated": "2026-01-18",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This method is called to request confirmation from the user before the function performs an action that would change the system.",
+        "context": "advanced-methods"
+      },
+      {
+        "text": "The clean block was added in PowerShell 7.3.",
+        "context": "advanced-methods"
+      },
+      {
+        "text": "You aren't required to use any of these blocks in your functions.",
+        "context": "advanced-methods"
+      }
+    ],
+    "relevance": "high",
+    "notes": "begin/process/end/clean blocks; PSCmdlet ShouldProcess, ShouldContinue, Write*, ThrowTerminatingError.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules?view=powershell-7.6",
+    "title": "about_Modules - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "modules",
+    "last_updated": "2025-09-29",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "A module is a self-contained, reusable unit that can include cmdlets, providers, functions, variables, and other resources.",
+        "context": "modules"
+      },
+      {
+        "text": "By default, PowerShell automatically loads an installed module the first time you use a command from the module.",
+        "context": "modules"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Module loading and command/help discovery basics; does not itself document module-level help rules.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally?view=powershell-7.6",
+    "title": "about_Try_Catch_Finally - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "error-handling",
+    "last_updated": "2026-04-02",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Use try, catch, and finally blocks to respond to or handle terminating errors in scripts.",
+        "context": "error-handling"
+      },
+      {
+        "text": "Use the try block to define a section of a script in which you want PowerShell to monitor for errors.",
+        "context": "error-handling"
+      },
+      {
+        "text": "A finally block can be used to free any resources that are no longer needed by your script.",
+        "context": "error-handling"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Terminating error handling; interaction with $ErrorActionPreference.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.6",
+    "title": "about_Automatic_Variables - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "automatic-variables",
+    "last_updated": "2026-04-02",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Contains an object that represents the cmdlet or advanced function that's being run.",
+        "context": "automatic-variables"
+      },
+      {
+        "text": "Contains the full path of the executing script's parent directory.",
+        "context": "automatic-variables"
+      },
+      {
+        "text": "Contains information about the current command, such as the name, parameters, parameter values",
+        "context": "automatic-variables"
+      }
+    ],
+    "relevance": "high",
+    "notes": "55 automatic variable entries; relevant: $PSCmdlet, $MyInvocation, $PSScriptRoot, $args, $Error, $PSItem.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting?view=powershell-7.6",
+    "title": "about_Splatting - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "splatting",
+    "last_updated": "2026-08-11",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Splatting is a method of passing a collection of parameter values to a command as a unit.",
+        "context": "splatting"
+      },
+      {
+        "text": "Splatting makes your commands shorter and easier to read.",
+        "context": "splatting"
+      },
+      {
+        "text": "As of PowerShell 7.1, you can override a splatted parameter by explicitly defining a parameter in a command.",
+        "context": "splatting"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Hashtable/array splatting between functions and cmdlets.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/scripting/developer/cmdlet/requesting-confirmation",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/scripting/developer/cmdlet/requesting-confirmation?view=powershell-7.6",
+    "title": "Requesting Confirmation - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "shouldprocess",
+    "last_updated": "2026-02-24",
+    "fetched_utc": "2026-12-27T17:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This section discusses confirmation messages that can be displayed before a cmdlet, function, or provider performs an action.",
+        "context": "shouldprocess"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Live landing page for confirmation semantics; about_ShouldProcess URL returns HTTP 404 (see dead_links.md). Links to Requesting Confirmation Process for Commands.",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PoshCode/PowerShellPracticeAndStyle/commits?per_page=1",
+    "final_url": "https://api.github.com/repos/PoshCode/PowerShellPracticeAndStyle/commits?per_page=1",
+    "title": "GitHub API - commits for PoshCode/PowerShellPracticeAndStyle",
+    "publisher": "GitHub API (PoshCode repo)",
+    "tier": "3",
+    "topic": "style-guide",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"sha\": \"d1c6ae146b1060ec4844afc393161c6237bd85a7\"",
+        "context": "style-guide"
+      },
+      {
+        "text": "\"date\": \"2023-05-19T02:50:39Z\"",
+        "context": "style-guide"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Pins the PoshCode guide content: HEAD commit d1c6ae146b1060ec4844afc393161c6237bd85a7 (2023-05-19), msg 'Merge pull request #164 ... Link updates/fixes'. All 8 guide section files fetched this leg are pinned to this SHA. V7 note: repo README licence is CC BY-SA 4.0 (not MIT).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables?view=powershell-7.6",
+    "title": "about_Preference_Variables - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "preference-variables",
+    "last_updated": "2026-06-29",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The preference variables affect the PowerShell operating environment and all commands run in the environment.",
+        "context": "preference-variables"
+      },
+      {
+        "text": "Cmdlets and functions are assigned a risk of High, Medium, or Low.",
+        "context": "preference-variables"
+      },
+      {
+        "text": "Most cmdlets and functions keep the default value of Medium for ConfirmImpact.",
+        "context": "preference-variables"
+      },
+      {
+        "text": "$ConfirmPreference is set to High by default.",
+        "context": "preference-variables"
+      }
+    ],
+    "relevance": "high",
+    "notes": "$ConfirmPreference default High; ConfirmImpact default Medium; scope note: 'Changes to preference variables apply only in the scope they are made'.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_module_manifests",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_module_manifests?view=powershell-7.6",
+    "title": "about_Module_Manifests - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "module-manifest",
+    "last_updated": "2026-05-04",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Manifests aren't required to load a module but they're required to publish a module to the PowerShell Gallery.",
+        "context": "module-manifest"
+      },
+      {
+        "text": "The keys-value pairs in the hash table describe the contents and attributes of the module, define the prerequisites, and control how the components are processed.",
+        "context": "module-manifest"
+      },
+      {
+        "text": "You can use Test-ModuleManifest to validate a module manifest before you publish your module.",
+        "context": "module-manifest"
+      },
+      {
+        "text": "This setting specifies the internet address of the HelpInfo XML file for the module.",
+        "context": "module-manifest"
+      },
+      {
+        "text": "The HelpInfo XML file supports the Updatable Help feature that was introduced in PowerShell 3.0.",
+        "context": "module-manifest"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Manifest settings reference with Required matrix (Yes / No / PowerShell Gallery); HelpInfoURI, RootModule, ModuleVersion, CompatiblePSEditions, PrivateData.PSData.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_requires",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_requires?view=powershell-7.6",
+    "title": "about_Requires - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "requires",
+    "last_updated": "2025-09-29",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The #Requires statement prevents a script from running unless the PowerShell version, modules (and version), and edition prerequisites are met.",
+        "context": "requires"
+      },
+      {
+        "text": "All #Requires statements are always applied globally, and must be met, before the script can execute.",
+        "context": "requires"
+      },
+      {
+        "text": "Each #Requires statement must be the first item on a line:",
+        "context": "requires"
+      }
+    ],
+    "relevance": "med",
+    "notes": "#Requires parameters: -Version, -Modules (ModuleName/GUID/ModuleVersion/MaximumVersion/RequiredVersion), -PSEdition, -RunAsAdministrator; -Assembly deprecated.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help?view=powershell-7.6",
+    "title": "Get-Help (Microsoft.PowerShell.Core) - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "help",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Full parameter displays the help article's full view that includes parameter descriptions, examples, input and output object types, and additional notes.",
+        "context": "help"
+      },
+      {
+        "text": "You can also type help or man, which displays one screen of text at a time. Or, <cmdlet-name> -?, that's identical to Get-Help, but only works for cmdlets.",
+        "context": "help"
+      },
+      {
+        "text": "The Examples parameter displays the help file's NAME and SYNOPSIS sections, and all the Examples.",
+        "context": "help"
+      },
+      {
+        "text": "The Parameter parameter displays only the descriptions of the specified parameters.",
+        "context": "help"
+      },
+      {
+        "text": "The Detailed and Full parameters are effective only for the commands that have help files installed on the computer.",
+        "context": "help"
+      }
+    ],
+    "relevance": "high",
+    "notes": "CONFLICT: this page says '<cmdlet-name> -?' works only for cmdlets, while the PoshCode guide DOC-01 says comment-based help is displayed when a user types 'help Get-Example' or 'Get-Example -?' — recorded both verbatim per V9. Also enumerates parameter sets AllUsersView/DetailedView/EXAMPLES/PARAMETERS/Online/ShowWindow.",
+    "conflict": true
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/scripting/developer/help/writing-help-for-windows-powershell-modules",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/scripting/developer/help/writing-help-for-windows-powershell-modules?view=powershell-7.6",
+    "title": "Writing Help for PowerShell Modules - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "module-help",
+    "last_updated": "2025-10-01",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "PowerShell modules can include Help topics about the module and about the module members, such as cmdlets, providers, functions and scripts.",
+        "context": "module-help"
+      },
+      {
+        "text": "The filename must use the about_<name>.help.txt format, such as about_MyModule.help.txt.",
+        "context": "module-help"
+      },
+      {
+        "text": "The Get-Help cmdlet looks for module Help topic files in language-specific subdirectories of the module directory.",
+        "context": "module-help"
+      },
+      {
+        "text": "If the module doesn't contain help topics and there are no help topics for the commands in the module on the user's computer, Get-Help displays auto-generated help.",
+        "context": "module-help"
+      },
+      {
+        "text": "The Online parameter of the Get-Help cmdlet opens the online version of a cmdlet or advanced function help topic for the user in their default internet browser.",
+        "context": "module-help"
+      },
+      {
+        "text": "Use UTF-8 with BOM encoding to ensure any special (multi-byte) characters display correctly.",
+        "context": "module-help"
+      },
+      {
+        "text": "Limit the length of each line to 80 characters.",
+        "context": "module-help"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Module-level help authority: module help topic types, about_<name>.help.txt format/placement, auto-generated fallback, HelpUri / -Online, and content guidelines (UTF-8 BOM, 80-char lines).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Documentation-and-Comments.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Documentation-and-Comments.md",
+    "title": "Style-Guide/Documentation-and-Comments.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/documentation",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Comments that contradict the code are worse than no comments.",
+        "context": "style-guide/documentation"
+      },
+      {
+        "text": "Comment-based help should be written in simple language.",
+        "context": "style-guide/documentation"
+      },
+      {
+        "text": "documentation comments should be placed INSIDE the function, rather than above.",
+        "context": "style-guide/documentation"
+      },
+      {
+        "text": "Every script function command should have at least a short statement describing its function.",
+        "context": "style-guide/documentation"
+      },
+      {
+        "text": "Each parameter should be documented.",
+        "context": "style-guide/documentation"
+      },
+      {
+        "text": "Your help should always provide an example for each major use case.",
+        "context": "style-guide/documentation"
+      },
+      {
+        "text": "You should always write comment-based help in your scripts and functions.",
+        "context": "style-guide/documentation"
+      },
+      {
+        "text": "Comments should be in English, and should be complete sentences.",
+        "context": "style-guide/documentation"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Style-Guide/Documentation-and-Comments.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. DOC-01 write comment-based help; location/preference notes marked as easier-not-wrong by the guide.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Code-Layout-and-Formatting.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Code-Layout-and-Formatting.md",
+    "title": "Style-Guide/Code-Layout-and-Formatting.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/code-layout",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Limit lines to 115 characters when possible.",
+        "context": "style-guide/code-layout"
+      },
+      {
+        "text": "Use four spaces per indentation level",
+        "context": "style-guide/code-layout"
+      },
+      {
+        "text": "Surround function and class definitions with two blank lines.",
+        "context": "style-guide/code-layout"
+      },
+      {
+        "text": "All of your scripts or functions should start life as something like this snippet:",
+        "context": "style-guide/code-layout"
+      },
+      {
+        "text": "PowerShell will not complain about extra semicolons, but they are unnecessary",
+        "context": "style-guide/code-layout"
+      },
+      {
+        "text": "Lines should not have trailing whitespace.",
+        "context": "style-guide/code-layout"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Style-Guide/Code-Layout-and-Formatting.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. Guide itself says some rules are arbitrary; OTBS 'somewhat contentious in the community (about 1/3 of voters opposed)'; 115-char rule 'particularly flexible'.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Function-Structure.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Function-Structure.md",
+    "title": "Style-Guide/Function-Structure.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/function-structure",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Avoid using the return keyword in your functions. Just place the object variable on its own.",
+        "context": "style-guide/function-structure"
+      },
+      {
+        "text": "In Advanced Functions you return objects inside the Process {} block",
+        "context": "style-guide/function-structure"
+      },
+      {
+        "text": "Always use CmdletBinding attribute.",
+        "context": "style-guide/function-structure"
+      },
+      {
+        "text": "Specify an OutputType attribute if the advanced function returns an object or collection of objects.",
+        "context": "style-guide/function-structure"
+      },
+      {
+        "text": "When a ParameterSetName is used in any of the parameters, always provide a DefaultParameterSetName in the CmdletBinding attribute.",
+        "context": "style-guide/function-structure"
+      },
+      {
+        "text": "Always have at least a process {} code block if any parameters takes values from the pipeline.",
+        "context": "style-guide/function-structure"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Style-Guide/Function-Structure.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. Advanced function rules and validation-attribute lists.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Naming-Conventions.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Naming-Conventions.md",
+    "title": "Style-Guide/Naming-Conventions.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/naming-conventions",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "use the more universally known full command name.",
+        "context": "style-guide/naming-conventions"
+      },
+      {
+        "text": "prefer the use of full explicit names for commands and parameters rather than aliases or short forms.",
+        "context": "style-guide/naming-conventions"
+      },
+      {
+        "text": "it's best to avoid using relative paths altogether",
+        "context": "style-guide/naming-conventions"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Style-Guide/Naming-Conventions.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. Full names for commands/parameters; avoid relative paths; avoid ~ (guide says 'not really a style issue').",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Naming-Conventions.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Naming-Conventions.md",
+    "title": "Best-Practices/Naming-Conventions.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/naming-conventions-bp",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Capitalization guidelines",
+        "context": "style-guide/naming-conventions-bp"
+      },
+      {
+        "text": "Command Prefixes",
+        "context": "style-guide/naming-conventions-bp"
+      }
+    ],
+    "relevance": "low",
+    "notes": "PoshCode guide section Best-Practices/Naming-Conventions.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. STUB: section contains only two TODO lines pointing to GitHub issues #36 and #23 — no rules published yet.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Error-Handling.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Error-Handling.md",
+    "title": "Best-Practices/Error-Handling.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/error-handling",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "When trapping an error, try to use -ErrorAction Stop on cmdlets to generate terminating, trappable exceptions.",
+        "context": "style-guide/error-handling"
+      },
+      {
+        "text": "Avoid using flags to handle errors",
+        "context": "style-guide/error-handling"
+      },
+      {
+        "text": "Within a catch block, $_ will contain the last error that occurred, as will $Error[0].",
+        "context": "style-guide/error-handling"
+      },
+      {
+        "text": "Use -ErrorAction Stop when calling cmdlets",
+        "context": "style-guide/error-handling"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Best-Practices/Error-Handling.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. ERR-01..ERR-06.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Building-Reusable-Tools.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Building-Reusable-Tools.md",
+    "title": "Best-Practices/Building-Reusable-Tools.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/building-reusable-tools",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Tools should accept input from parameters and should (in most cases) produce any output to the pipeline",
+        "context": "style-guide/building-reusable-tools"
+      },
+      {
+        "text": "Use the verb-noun convention, and use the PowerShell standard verbs.",
+        "context": "style-guide/building-reusable-tools"
+      },
+      {
+        "text": "The community generally agrees that tools should output raw data.",
+        "context": "style-guide/building-reusable-tools"
+      },
+      {
+        "text": "Use PowerShell standard parameter naming",
+        "context": "style-guide/building-reusable-tools"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Best-Practices/Building-Reusable-Tools.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. TOOL-01..07, WAST-01..02, PURE-01..04. Guide marks PURE section dubious: 'TODO: The \"PURE\" section is dubious at best. We need to discuss it.'",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Output-and-Formatting.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Output-and-Formatting.md",
+    "title": "Best-Practices/Output-and-Formatting.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/output-formatting",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T18:15:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "TODO: This whole document is STILL ROUGH DRAFT",
+        "context": "style-guide/output-formatting"
+      },
+      {
+        "text": "You should not use format commands inside functions.",
+        "context": "style-guide/output-formatting"
+      },
+      {
+        "text": "You should avoid mixing different types of objects in the output of a single command",
+        "context": "style-guide/output-formatting"
+      },
+      {
+        "text": "Use Write-Verbose to give details to someone running your script",
+        "context": "style-guide/output-formatting"
+      },
+      {
+        "text": "Use Write-Debug to give information to someone maintaining your script",
+        "context": "style-guide/output-formatting"
+      },
+      {
+        "text": "Generally, you should consider the other Write-* commands first when trying to give information to the user.",
+        "context": "style-guide/output-formatting"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Best-Practices/Output-and-Formatting.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. DATED: document header says 'TODO: This whole document is STILL ROUGH DRAFT'. Covers Write-Host policy, Write-Progress/Verbose/Debug, Format files, single output kind rule.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Introduction.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Introduction.md",
+    "title": "Style-Guide/Introduction.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/introduction",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T19:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "although the recommendations of this guide are just recommendations, if you follow them, you will write PowerShell code that is more easily read, understood, and maintained.",
+        "context": "style-guide/introduction"
+      },
+      {
+        "text": "This document is an attempt to come to an agreement on a style-guide because we know that the more people follow the same set of code-style habits, the more readable the community's code will be.",
+        "context": "style-guide/introduction"
+      }
+    ],
+    "relevance": "med",
+    "notes": "PoshCode guide section Style-Guide/Introduction.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. Guide calls its recommendations 'just recommendations'.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Readability.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Style-Guide/Readability.md",
+    "title": "Style-Guide/Readability.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/readability",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T19:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The convention is to indent within constructs, to make it clearer what \"belongs to\" the construct.",
+        "context": "style-guide/readability"
+      },
+      {
+        "text": "the community feels you should avoid using those backticks as \"line continuation characters\" when possible.",
+        "context": "style-guide/readability"
+      },
+      {
+        "text": "TODO: This section should probably be merged to",
+        "context": "style-guide/readability"
+      },
+      {
+        "text": "It lets you get the same nice, broken-out formatting without using the backtick.",
+        "context": "style-guide/readability"
+      }
+    ],
+    "relevance": "med",
+    "notes": "PoshCode guide section Style-Guide/Readability.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. READ-01 (indent code) and READ-02 (avoid backticks). DATED: file opens with a TODO saying the section should be merged into Code Layout and Formatting and the backticks rule rewritten (issue #15).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Introduction.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Introduction.md",
+    "title": "Best-Practices/Introduction.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/bp-introduction",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T19:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Remember that best practices are not hard-and-fast rules.",
+        "context": "style-guide/bp-introduction"
+      },
+      {
+        "text": "They are the things you should usually do as a starting point, and should deviate from when it's appropriate.",
+        "context": "style-guide/bp-introduction"
+      },
+      {
+        "text": "the perspective of these guidelines has so-far been strongly influenced by system administrator practitioners, less-so by language geeks and developers.",
+        "context": "style-guide/bp-introduction"
+      },
+      {
+        "text": "Writing Parameter Blocks",
+        "context": "style-guide/bp-introduction"
+      }
+    ],
+    "relevance": "med",
+    "notes": "PoshCode guide section Best-Practices/Introduction.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. CONFLICT: this section's TOC lists 'Writing Parameter Blocks' (Writing-Parameter-Blocks.md), which the repo landing-page TOC (fetched LEG 1) omits. Both TOCs recorded verbatim; the extra file exists and was fetched (HTTP 200).",
+    "conflict": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Performance.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Performance.md",
+    "title": "Best-Practices/Performance.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/performance",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T19:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "test the performance using Measure-Command or the Profiler module, or some other tool.",
+        "context": "style-guide/performance"
+      },
+      {
+        "text": "It's okay to use a slower-performing technique that is easier to read, understand, and maintain",
+        "context": "style-guide/performance"
+      },
+      {
+        "text": "Language features are faster than features of the .NET Framework",
+        "context": "style-guide/performance"
+      }
+    ],
+    "relevance": "med",
+    "notes": "PoshCode guide section Best-Practices/Performance.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. PERF-01 (measure if performance matters), PERF-02 (performance vs readability trade-off), PERF-03 (language > framework > script > pipeline guideline).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Security.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Security.md",
+    "title": "Best-Practices/Security.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/security",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T19:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Always use PSCredential for credentials/passwords",
+        "context": "style-guide/security"
+      },
+      {
+        "text": "You must avoid storing the password in a plain string object",
+        "context": "style-guide/security"
+      },
+      {
+        "text": "you should always take PSCredentials as a parameter (and never call Get-Credential within your function)",
+        "context": "style-guide/security"
+      },
+      {
+        "text": "Furthermore, you should use the Credential attribute as the built-in commands do",
+        "context": "style-guide/security"
+      },
+      {
+        "text": "For credentials that need to be saved to disk, serialize the credential object using Export-CliXml to protect the password value.",
+        "context": "style-guide/security"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Best-Practices/Security.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. PSCredential / SecureString rules; Credential attribute; Export-CliXml and ConvertFrom-SecureString for at-rest secrets.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Language-Interop-and-.NET.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Language-Interop-and-.NET.md",
+    "title": "Best-Practices/Language-Interop-and-.NET.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/language-interop",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T19:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "As a rule, write for the lowest PowerShell version that you can, especially with scripts that you plan to share with others.",
+        "context": "style-guide/language-interop"
+      },
+      {
+        "text": "make sure you specify the version of PowerShell you wrote for by using an appropriate #requires statement:",
+        "context": "style-guide/language-interop"
+      },
+      {
+        "text": "When a module uses specific cmdlets or syntax that is only present on a specific minimum version of PowerShell in the module manifest ps1d file.",
+        "context": "style-guide/language-interop"
+      }
+    ],
+    "relevance": "med",
+    "notes": "PoshCode guide section Best-Practices/Language-Interop-and-.NET.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. VER-01/VER-02: version targeting with #Requires and manifest PowerShellVersion.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Metadata-Versioning-and-Packaging.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Metadata-Versioning-and-Packaging.md",
+    "title": "Best-Practices/Metadata-Versioning-and-Packaging.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/metadata",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T19:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "TODO: Write how-to for PowerShellGet ;-)",
+        "context": "style-guide/metadata"
+      }
+    ],
+    "relevance": "low",
+    "notes": "PoshCode guide section Best-Practices/Metadata-Versioning-and-Packaging.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. STUB: the whole file is a single TODO line; no packaging/metadata rules are published by the guide.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Writing-Parameter-Blocks.md",
+    "final_url": "https://raw.githubusercontent.com/PoshCode/PowerShellPracticeAndStyle/d1c6ae146b1060ec4844afc393161c6237bd85a7/Best-Practices/Writing-Parameter-Blocks.md",
+    "title": "Best-Practices/Writing-Parameter-Blocks.md (PowerShellPracticeAndStyle @ d1c6ae1)",
+    "publisher": "PoshCode (community)",
+    "tier": "3",
+    "topic": "style-guide/parameter-blocks",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T19:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "For every script and function you should have a comment-based help block (we recommend using a block comment).",
+        "context": "style-guide/parameter-blocks"
+      },
+      {
+        "text": "In order for it to register as help, you must provide a .SYNOPSIS and/or .DESCRIPTION",
+        "context": "style-guide/parameter-blocks"
+      },
+      {
+        "text": "You should also always provide at least one example (even if your function doesn't take parameters)",
+        "context": "style-guide/parameter-blocks"
+      },
+      {
+        "text": "You should always provide at least a brief explanation of each parameter, what its expected or allowed values are, etc.",
+        "context": "style-guide/parameter-blocks"
+      },
+      {
+        "text": "CmdletBinding makes functions and scripts behave like the built-in commands, adding support for the \"common\" output parameters like -Verbose and -ErrorAction and supporting -? for help.",
+        "context": "style-guide/parameter-blocks"
+      },
+      {
+        "text": "If you have more than one ParameterSetName on your parameters, you should specify one of them as the DefaultParameterSetName in the CmdletBinding.",
+        "context": "style-guide/parameter-blocks"
+      },
+      {
+        "text": "If you write a command that changes state, you should probably add SupportsShouldProcess to your CmdletBinding.",
+        "context": "style-guide/parameter-blocks"
+      },
+      {
+        "text": "Switch parameters should not be given default values. They should always default to false.",
+        "context": "style-guide/parameter-blocks"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PoshCode guide section Best-Practices/Writing-Parameter-Blocks.md at commit d1c6ae146b1060ec4844afc393161c6237bd85a7; CC BY-SA 4.0. Section listed only in the Best-Practices TOC. Gives the guide's registration requirement for comment-based help and its -? / SupportsShouldProcess / parameter-typing guidance.",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PowerShell/PSScriptAnalyzer/commits?per_page=1",
+    "final_url": "https://api.github.com/repos/PowerShell/PSScriptAnalyzer/commits?per_page=1",
+    "title": "GitHub API - commits for PowerShell/PSScriptAnalyzer",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"sha\": \"0151b9dafd1a7ba4279e0deeb03f04661223e629\"",
+        "context": "analyzers"
+      },
+      {
+        "text": "\"date\": \"2026-10-22T21:53:37Z\"",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "HEAD commit 0151b9dafd1a7ba4279e0deeb03f04661223e629 (2026-10-22) of PowerShell/PSScriptAnalyzer; pins all docs/Rules fetches. Licence MIT (see repo.json).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PowerShell/PSScriptAnalyzer",
+    "final_url": "https://api.github.com/repos/PowerShell/PSScriptAnalyzer",
+    "title": "GitHub API - repo metadata for PowerShell/PSScriptAnalyzer",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"spdx_id\": \"MIT\"",
+        "context": "analyzers"
+      },
+      {
+        "text": "\"default_branch\": \"main\"",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Licence MIT (V7); default branch main. V7: repo commit 0151b9dafd1a7ba4279e0deeb03f04661223e629, licence MIT (repo.json).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PowerShell/PSScriptAnalyzer/contents/docs/Rules",
+    "final_url": "https://api.github.com/repos/PowerShell/PSScriptAnalyzer/contents/docs/Rules",
+    "title": "GitHub API - contents of docs/Rules (PSScriptAnalyzer)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"name\": \"ShouldProcess.md\"",
+        "context": "analyzers"
+      },
+      {
+        "text": "\"name\": \"UseApprovedVerbs.md\"",
+        "context": "analyzers"
+      },
+      {
+        "text": "\"name\": \"AvoidUsingWriteHost.md\"",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "V11 enumeration: 80 entries = 79 rule .md files + README.md. V7: repo commit 0151b9dafd1a7ba4279e0deeb03f04661223e629, licence MIT (repo.json).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PowerShell/PSScriptAnalyzer/contents/docs",
+    "final_url": "https://api.github.com/repos/PowerShell/PSScriptAnalyzer/contents/docs",
+    "title": "GitHub API - contents of docs (PSScriptAnalyzer)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"name\": \"Rules\"",
+        "context": "analyzers"
+      },
+      {
+        "text": "\"name\": \"Cmdlets\"",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "med",
+    "notes": "docs/ has only Cmdlets, Rules, rule-template.md, rule-template-docs.md. V7: repo commit 0151b9dafd1a7ba4279e0deeb03f04661223e629, licence MIT (repo.json).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/master/README.md",
+    "final_url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/master/README.md",
+    "title": "PSScriptAnalyzer README.md (master)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "PSScriptAnalyzer is a static code checker for PowerShell modules and scripts.",
+        "context": "analyzers"
+      },
+      {
+        "text": "PSScriptAnalyzer ships with a collection of built-in rules that check various aspects of",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Repo README fetched at master (rule docs pinned to SHA 0151b9d).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/master/docs/Rules/README.md",
+    "final_url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/master/docs/Rules/README.md",
+    "title": "PSScriptAnalyzer docs/Rules/README.md - List of PSScriptAnalyzer rules",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "2026-07-24",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The PSScriptAnalyzer module includes the following built-in rule definitions.",
+        "context": "analyzers"
+      },
+      {
+        "text": "For rules that support settings, you can enable or disable them by setting the `Enable` configuration property in a custom settings file.",
+        "context": "analyzers"
+      },
+      {
+        "text": "Rules listed as _Always enabled_ don't expose a per-rule `Enable` property.",
+        "context": "analyzers"
+      },
+      {
+        "text": "There are two ways to avoid using these rules:",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Full rule table: 79 rules with Severity / Default state / Configurable. Note ms.date 2026-07-24 vs HEAD commit 2026-10-22 (file fetched at master). V7: repo commit 0151b9dafd1a7ba4279e0deeb03f04661223e629, licence MIT (repo.json).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules-recommendations",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules-recommendations",
+    "title": "PSScriptAnalyzer rules and recommendations - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "analyzers",
+    "last_updated": "2026-01-28",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The following guidelines come from a combined effort from both the PowerShell team and the community.",
+        "context": "analyzers"
+      },
+      {
+        "text": "Items labeled as TBD are recommendations that don't currently have rules defined.",
+        "context": "analyzers"
+      },
+      {
+        "text": "Avoid using plain text passwords",
+        "context": "analyzers"
+      },
+      {
+        "text": "Avoid `-Username` and `-Password` parameters (use **PSCredential** instead):",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "CONFLICT: rules-recommendations lists AvoidUsingPlainTextForPassword and UsePSCredentialType under Script Security Severity: Error, while the docs/Rules table gives both as Warning; AvoidUsingUsernameAndPasswordParams is listed under Warning here but Error in the table; it also names UseShouldProcess (table/doc: ShouldProcess) and AvoidReservedCharInCmdlet (table: ReservedCmdletChar). Both sources recorded verbatim (V9).",
+    "conflict": true
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/using-scriptanalyzer",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/using-scriptanalyzer",
+    "title": "Using PSScriptAnalyzer - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "analyzers",
+    "last_updated": "2026-08-24",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "You can create settings that describe the ScriptAnalyzer rules to include or exclude based on Severity.",
+        "context": "analyzers"
+      },
+      {
+        "text": "The **Settings** parameter allows you to create a custom configuration for a specific environment.",
+        "context": "analyzers"
+      },
+      {
+        "text": "If you place a settings file named `PSScriptAnalyzerSettings.psd1` in your project root, **PSScriptAnalyzer** discovers it when you pass the project root as the **Path** parameter.",
+        "context": "analyzers"
+      },
+      {
+        "text": "Providing settings explicitly takes higher precedence over this implicit mode.",
+        "context": "analyzers"
+      },
+      {
+        "text": "You can suppress a rule by decorating a script, function, or parameter with .NET's",
+        "context": "analyzers"
+      },
+      {
+        "text": "It's possible to provide one or more paths to custom rules in the settings file.",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Settings support (path to .psd1 / hashtable / built-in preset), implicit search for PSScriptAnalyzerSettings.psd1, presets, suppression, custom rules, Fix.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/psscriptanalyzer/invoke-scriptanalyzer",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/psscriptanalyzer/invoke-scriptanalyzer",
+    "title": "Invoke-ScriptAnalyzer (PSScriptAnalyzer) - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "analyzers",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "A Script Analyzer profile file is a `.psd1` file that contains a hashtable with one or more of the following keys:",
+        "context": "analyzers"
+      },
+      {
+        "text": "The **Severity** parameter takes precedence over **IncludeRule**.",
+        "context": "analyzers"
+      },
+      {
+        "text": "If a rule is specified in both the **ExcludeRule** and **IncludeRule** collections, the rule is excluded.",
+        "context": "analyzers"
+      },
+      {
+        "text": "The parameters and values in the profile take precedence over the same parameter and values specified at the command line.",
+        "context": "analyzers"
+      },
+      {
+        "text": "The parameter filters the rule violation output only after running all rules. It doesn't filter which rules are run.",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Parameters enumerated: -Path -ScriptDefinition -CustomRulePath -RecurseCustomRulePath -IncludeDefaultRules -ExcludeRule -IncludeRule -Severity -Recurse -SuppressedOnly -Fix -EnableExit -Settings -SaveDscDependency -ReportSummary -IncludeSuppressed; profile keys: CustomRulePath, ExcludeRules, IncludeDefaultRules, IncludeRules, RecurseCustomRulePath, Rules, Severity.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/ShouldProcess.md",
+    "final_url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/ShouldProcess.md",
+    "title": "docs/Rules/ShouldProcess.md (PSScriptAnalyzer @ 0151b9d)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "2026-07-21",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "**Severity Level: Warning**",
+        "context": "analyzers"
+      },
+      {
+        "text": "This rule detects mismatches between `SupportsShouldProcess` declarations and `ShouldProcess` calls.",
+        "context": "analyzers"
+      },
+      {
+        "text": "A function declares `SupportsShouldProcess` but doesn't call `ShouldProcess`",
+        "context": "analyzers"
+      },
+      {
+        "text": "This rule is always enabled and isn't configurable.",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Rule doc for ShouldProcess: severity, default state, description, examples. Licence MIT; commit 0151b9dafd1a7ba4279e0deeb03f04661223e629.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/UseShouldProcessForStateChangingFunctions.md",
+    "final_url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/UseShouldProcessForStateChangingFunctions.md",
+    "title": "docs/Rules/UseShouldProcessForStateChangingFunctions.md (PSScriptAnalyzer @ 0151b9d)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "2026-07-21",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "**Severity Level: Warning**",
+        "context": "analyzers"
+      },
+      {
+        "text": "This rule detects functions with state-changing verbs that don't support `ShouldProcess`.",
+        "context": "analyzers"
+      },
+      {
+        "text": "Verbs that should support `ShouldProcess`:",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Rule doc for UseShouldProcessForStateChangingFunctions: severity, default state, description, examples. Licence MIT; commit 0151b9dafd1a7ba4279e0deeb03f04661223e629.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/UseSupportsShouldProcess.md",
+    "final_url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/UseSupportsShouldProcess.md",
+    "title": "docs/Rules/UseSupportsShouldProcess.md (PSScriptAnalyzer @ 0151b9d)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "2026-07-21",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "**Severity Level: Warning**",
+        "context": "analyzers"
+      },
+      {
+        "text": "This rule detects manual declarations of `WhatIf` and `Confirm` parameters in functions and cmdlets.",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Rule doc for UseSupportsShouldProcess: severity, default state, description, examples. Licence MIT; commit 0151b9dafd1a7ba4279e0deeb03f04661223e629.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/AvoidUsingPlainTextForPassword.md",
+    "final_url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/AvoidUsingPlainTextForPassword.md",
+    "title": "docs/Rules/AvoidUsingPlainTextForPassword.md (PSScriptAnalyzer @ 0151b9d)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "2026-07-21",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "**Severity Level: Warning**",
+        "context": "analyzers"
+      },
+      {
+        "text": "This rule detects function or script parameters with password-related names that are declared with a `string` type instead of the `SecureString` type.",
+        "context": "analyzers"
+      },
+      {
+        "text": "You shouldn't accept passwords as plain text.",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Rule doc for AvoidUsingPlainTextForPassword: severity, default state, description, examples. Licence MIT; commit 0151b9dafd1a7ba4279e0deeb03f04661223e629.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/AvoidUsingConvertToSecureStringWithPlainText.md",
+    "final_url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/AvoidUsingConvertToSecureStringWithPlainText.md",
+    "title": "docs/Rules/AvoidUsingConvertToSecureStringWithPlainText.md (PSScriptAnalyzer @ 0151b9d)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "2026-07-21",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "**Severity Level: Error**",
+        "context": "analyzers"
+      },
+      {
+        "text": "This rule detects the use of the `AsPlainText` parameter with the `ConvertTo-SecureString` command,",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Rule doc for AvoidUsingConvertToSecureStringWithPlainText: severity, default state, description, examples. Licence MIT; commit 0151b9dafd1a7ba4279e0deeb03f04661223e629.",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/UsePSCredentialType.md",
+    "final_url": "https://raw.githubusercontent.com/PowerShell/PSScriptAnalyzer/0151b9dafd1a7ba4279e0deeb03f04661223e629/docs/Rules/UsePSCredentialType.md",
+    "title": "docs/Rules/UsePSCredentialType.md (PSScriptAnalyzer @ 0151b9d)",
+    "publisher": "GitHub (PowerShell/PSScriptAnalyzer)",
+    "tier": "3",
+    "topic": "analyzers",
+    "last_updated": "2026-07-21",
+    "fetched_utc": "2026-12-27T20:30:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "**Severity Level: Warning**",
+        "context": "analyzers"
+      },
+      {
+        "text": "This rule detects when a cmdlet or function defines a **Credential** parameter with a type other than **PSCredential**.",
+        "context": "analyzers"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Rule doc for UsePSCredentialType: severity, default state, description, examples. Licence MIT; commit 0151b9dafd1a7ba4279e0deeb03f04661223e629.",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/pester/Pester/commits?per_page=1",
+    "final_url": "https://api.github.com/repos/pester/Pester/commits?per_page=1",
+    "title": "GitHub API - commits for pester/Pester",
+    "publisher": "GitHub (pester/Pester)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"sha\": \"3c2bdb56b5f2af72b65d6d6b694aa0a9c1a5e7f6\"",
+        "context": "testing"
+      },
+      {
+        "text": "\"date\": \"2026-12-14T19:58:26Z\"",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "HEAD commit of pester/Pester (2026-12-14); pins repo fetches. V7: repo commit 3c2bdb56b5f2af72b65d6d6b694aa0a9c1a5e7f6, licence Apache-2.0 (LICENSE blob; API spdx NOASSERTION).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/pester/Pester",
+    "final_url": "https://api.github.com/repos/pester/Pester",
+    "title": "GitHub API - repo metadata for pester/Pester",
+    "publisher": "GitHub (pester/Pester)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"default_branch\": \"main\"",
+        "context": "testing"
+      },
+      {
+        "text": "\"open_issues_count\": 59",
+        "context": "testing"
+      }
+    ],
+    "relevance": "med",
+    "notes": "default_branch main; issues enabled; licence field NOASSERTION here (see /license row). V7: repo commit 3c2bdb56b5f2af72b65d6d6b694aa0a9c1a5e7f6, licence Apache-2.0 (LICENSE blob; API spdx NOASSERTION).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/pester/Pester/releases/latest",
+    "final_url": "https://api.github.com/repos/pester/Pester/releases/latest",
+    "title": "GitHub API - latest release of pester/Pester",
+    "publisher": "GitHub (pester/Pester)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"tag_name\": \"6.3.0\"",
+        "context": "testing"
+      },
+      {
+        "text": "\"published_at\": \"2026-12-05T09:43:21Z\"",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Latest Pester release is 6.3.0 published 2026-12-05: Pester 6 is the current major line (not 5.6.x). V7: repo commit 3c2bdb56b5f2af72b65d6d6b694aa0a9c1a5e7f6, licence Apache-2.0 (LICENSE blob; API spdx NOASSERTION).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/pester/Pester/releases?per_page=10",
+    "final_url": "https://api.github.com/repos/pester/Pester/releases?per_page=10",
+    "title": "GitHub API - recent releases of pester/Pester",
+    "publisher": "GitHub (pester/Pester)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"tag_name\": \"5.9.2\"",
+        "context": "testing"
+      },
+      {
+        "text": "\"tag_name\": \"6.2.0\"",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "5.9.2 and 6.3.0 both published 2026-12-05: 5.x maintenance line continues beside 6.x (CI pins 5.9.2). V7: repo commit 3c2bdb56b5f2af72b65d6d6b694aa0a9c1a5e7f6, licence Apache-2.0 (LICENSE blob; API spdx NOASSERTION).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/pester/Pester/contents/docs",
+    "final_url": "https://api.github.com/repos/pester/Pester/contents/docs",
+    "title": "GitHub API - contents of docs (pester/Pester)",
+    "publisher": "GitHub (pester/Pester)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"name\": \"CHANGELOG.md\"",
+        "context": "testing"
+      },
+      {
+        "text": "\"name\": \"Examples\"",
+        "context": "testing"
+      }
+    ],
+    "relevance": "low",
+    "notes": "Repo docs/ has only CHANGELOG.md, Examples, NEXT-RELEASE.md, assertion-types.md; full docs live at pester.dev. V7: repo commit 3c2bdb56b5f2af72b65d6d6b694aa0a9c1a5e7f6, licence Apache-2.0 (LICENSE blob; API spdx NOASSERTION).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pester/Pester/main/README.md",
+    "final_url": "https://raw.githubusercontent.com/pester/Pester/main/README.md",
+    "title": "Pester README.md (main)",
+    "publisher": "GitHub (pester/Pester)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "It is compatible with Windows PowerShell 5.1 and PowerShell 7.4 and newer.",
+        "context": "testing"
+      },
+      {
+        "text": "Pester is the ubiquitous test and mock framework for PowerShell.",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Supported versions per current README: Windows PowerShell 5.1 and PowerShell 7.4+. V7: repo commit 3c2bdb56b5f2af72b65d6d6b694aa0a9c1a5e7f6, licence Apache-2.0 (LICENSE blob; API spdx NOASSERTION).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/pester/Pester/license",
+    "final_url": "https://api.github.com/repos/pester/Pester/license",
+    "title": "GitHub API - license of pester/Pester",
+    "publisher": "GitHub (pester/Pester)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"name\": \"LICENSE\"",
+        "context": "testing"
+      },
+      {
+        "text": "\"spdx_id\": \"NOASSERTION\"",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "API spdx_id is NOASSERTION; the base64 LICENSE content decodes to 'Licensed under the Apache License, Version 2.0' (Copyright 2020 Pester team). Licence = Apache-2.0. V7: repo commit 3c2bdb56b5f2af72b65d6d6b694aa0a9c1a5e7f6, licence Apache-2.0 (LICENSE blob; API spdx NOASSERTION).",
+    "conflict": false
+  },
+  {
+    "url": "https://pester.dev/docs/usage/discovery-and-run",
+    "final_url": "https://pester.dev/docs/usage/discovery-and-run",
+    "title": "Discovery and Run | Pester (v6 docs)",
+    "publisher": "pester.dev (Pester project)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Pester runs your test files in two phases: Discovery and Run.",
+        "context": "testing"
+      },
+      {
+        "text": "**Put all your test-code into `It`, `BeforeAll`, `BeforeEach`, `AfterAll` or `AfterEach`.**",
+        "context": "testing"
+      },
+      {
+        "text": "**Put no test-code directly into `Describe`, `Context` or on the top of your file, without wrapping it in one of these blocks.**",
+        "context": "testing"
+      },
+      {
+        "text": "`-TestCases` are evaluated during `Discovery`, but `BeforeAll` won't run until the `Run` phase.",
+        "context": "testing"
+      },
+      {
+        "text": "In Pester v6, each file is discovered and run before the next file starts.",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Two-phase Discovery/Run model; v4 vs v5 comparison; Pester v6 per-file discovery/run change.",
+    "conflict": false
+  },
+  {
+    "url": "https://pester.dev/docs/usage/mocking",
+    "final_url": "https://pester.dev/docs/usage/mocking",
+    "title": "Mocking with Pester | Pester (v6 docs)",
+    "publisher": "pester.dev (Pester project)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Mocks the behavior of an existing command with an alternate implementation.",
+        "context": "testing"
+      },
+      {
+        "text": "Mocks are no longer effective in the whole `Describe` / `Context` in which they were placed.",
+        "context": "testing"
+      },
+      {
+        "text": "If you need to mock calls to commands which are made from inside a Script Module, additional code is required.",
+        "context": "testing"
+      },
+      {
+        "text": "A new `$PesterBoundParameters` variable is included as a replacement.",
+        "context": "testing"
+      },
+      {
+        "text": "Pester v6 removes this behavior to make mocks predictable: if none of the parameter filters match and there is no default (unfiltered) mock, the call fails with a clear error instead of running the real command.",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Mock/Should-Invoke/Verifiable, ParameterFilter, mock scoping by placement, v6 no fall-through, $PesterBoundParameters.",
+    "conflict": false
+  },
+  {
+    "url": "https://pester.dev/docs/usage/modules",
+    "final_url": "https://pester.dev/docs/usage/modules",
+    "title": "Unit Testing within Modules | Pester (v6 docs)",
+    "publisher": "pester.dev (Pester project)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "you can cause entire sections of your test script to execute inside the targeted script module.",
+        "context": "testing"
+      },
+      {
+        "text": "Avoid putting in InModuleScope around your Describe and It blocks.",
+        "context": "testing"
+      },
+      {
+        "text": "Notice that when using `InModuleScope`, you no longer need to specify a `-ModuleName` parameter when calling `Mock` or `Should-Invoke` for commands within that module.",
+        "context": "testing"
+      },
+      {
+        "text": "Pester fully supports Script modules, so both `Mock` and `InModuleScope` can be used without any workarounds.",
+        "context": "testing"
+      },
+      {
+        "text": "Use of `InModuleScope` and injecting mocks inside module (using `-ModuleName MyBinaryModule`) are not possible and there are no workarounds.",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "InModuleScope, Mock -ModuleName, guidance to avoid InModuleScope around Describe/It, module-type support.",
+    "conflict": false
+  },
+  {
+    "url": "https://pester.dev/docs/usage/data-driven-tests",
+    "final_url": "https://pester.dev/docs/usage/data-driven-tests",
+    "title": "Data driven tests | Pester (v6 docs)",
+    "publisher": "pester.dev (Pester project)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "To define examples for a test, use `-ForEach` on an `It` block.",
+        "context": "testing"
+      },
+      {
+        "text": "On `It` block the parameter is also aliased `-TestCases` for backwards compatibility.",
+        "context": "testing"
+      },
+      {
+        "text": "Pester v6 will throw an exception when `-ForEach` is passed `$null` or an empty array to avoid silently ignoring the test.",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "-ForEach/-TestCases, BeforeDiscovery, v4-to-v5 migration note, v6 empty-ForEach throw.",
+    "conflict": false
+  },
+  {
+    "url": "https://pester.dev/docs/usage/code-coverage",
+    "final_url": "https://pester.dev/docs/usage/code-coverage",
+    "title": "Generating Code Coverage Metrics | Pester (v6 docs)",
+    "publisher": "pester.dev (Pester project)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "To generate Code Coverage metrics we no longer rely in the `-CodeCoverage` parameter of the `Invoke-Pester` command.",
+        "context": "testing"
+      },
+      {
+        "text": "The final line displays both the current code coverage and the desired target coverage.",
+        "context": "testing"
+      },
+      {
+        "text": "You can customize the target coverage by configuring the CodeCoverage.CoveragePercentTarget option.",
+        "context": "testing"
+      },
+      {
+        "text": "By default Pester v6 collects coverage using a **profiler-based tracer**",
+        "context": "testing"
+      },
+      {
+        "text": "Pester does not traverse directories.",
+        "context": "testing"
+      },
+      {
+        "text": "To exclude a function (or scriptblock) from code coverage,",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "CodeCoverage.Enabled/Path/CoveragePercentTarget/OutputFormat/OutputPath/UseBreakpoints/ReportRoot; JaCoCo default, Cobertura option.",
+    "conflict": false
+  },
+  {
+    "url": "https://pester.dev/docs/migrations/v5-to-v6",
+    "final_url": "https://pester.dev/docs/migrations/v5-to-v6",
+    "title": "Migrating from Pester v5 to v6 | Pester",
+    "publisher": "pester.dev (Pester project)",
+    "tier": "3",
+    "topic": "testing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Pester v6 builds on v5 and behaves mostly the same, which keeps it backwards-compatible.",
+        "context": "testing"
+      },
+      {
+        "text": "Your existing `Should -Be` assertions keep working, so you don't have to rewrite them to upgrade.",
+        "context": "testing"
+      },
+      {
+        "text": "Check any `-ForEach`/`-TestCases` that can be empty — it now throws unless you add `-AllowNullOrEmptyForEach`.",
+        "context": "testing"
+      },
+      {
+        "text": "Pester 6 targets **Windows PowerShell 5.1** and **PowerShell 7.4+**.",
+        "context": "testing"
+      },
+      {
+        "text": "Both were deprecated back in v5 and are now fully removed.",
+        "context": "testing"
+      },
+      {
+        "text": "The long-deprecated v4-style parameter set was removed from `Invoke-Pester`.",
+        "context": "testing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "v5-to-v6 breaking changes: -ForEach empty throws, Assert-MockCalled removed, mock fall-through removed, Invoke-Pester v4 params removed, new Should-* assertions optional.",
+    "conflict": false
+  },
+  {
+    "url": "https://wiki.samba.org/index.php/Setup_a_Samba_Active_Directory_Domain_Controller",
+    "final_url": "https://wiki.samba.org/index.php/Setup_a_Samba_Active_Directory_Domain_Controller",
+    "title": "Setting up Samba as an Active Directory Domain Controller - SambaWiki",
+    "publisher": "SambaWiki (Samba project)",
+    "tier": "1",
+    "topic": "samba-ad-dc",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Starting from version 4.0 (released in 2012,) Samba is able to serve as an Active Directory (AD) domain controller (DC).",
+        "context": "samba-ad-dc"
+      },
+      {
+        "text": "Samba operates at the forest functional level of **Windows Server 2008 R2**",
+        "context": "samba-ad-dc"
+      },
+      {
+        "text": "Samba as an AD DC only supports:",
+        "context": "samba-ad-dc"
+      },
+      {
+        "text": "Samba does not support renaming the AD DNS zone and Kerberos realm.",
+        "context": "samba-ad-dc"
+      },
+      {
+        "text": "The `samba-tool domain provision` command provides several parameters to use with the interactive and non-interactive setup.",
+        "context": "samba-ad-dc"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Samba AD DC provisioning with samba-tool domain provision; forest functional level 2008 R2; DNS backend options; RFC2307 note. Tier 1 for Samba.",
+    "conflict": false
+  },
+  {
+    "url": "https://wiki.samba.org/index.php/FAQ",
+    "final_url": "https://wiki.samba.org/index.php/FAQ",
+    "title": "FAQ - SambaWiki",
+    "publisher": "SambaWiki (Samba project)",
+    "tier": "1",
+    "topic": "samba-ad-dc",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T22:00:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Active Directory requires features, such as ACLs stored within the directory and a different schema, that are not supported by LDAP servers.",
+        "context": "samba-ad-dc"
+      },
+      {
+        "text": "Active Directory uses a different schema than other LDAP servers and thus replicating with non-AD DCs is not supported or planned to be supported.",
+        "context": "samba-ad-dc"
+      }
+    ],
+    "relevance": "med",
+    "notes": "FAQ: AD DC requires AD schema/ACLs; OpenLDAP backend not supported; AD schema versions link.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/gallery/how-to/publishing-packages/publishing-a-package",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/gallery/how-to/publishing-packages/publishing-a-package?view=powershellget-3.x",
+    "title": "Creating and publishing an item - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2023-04-17",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Have a PowerShell Gallery account, and the API Key associated with it",
+        "context": "publishing"
+      },
+      {
+        "text": "Ensure Required Metadata is in your item",
+        "context": "publishing"
+      },
+      {
+        "text": "The API Key must be treated as securely as your login and password.",
+        "context": "publishing"
+      },
+      {
+        "text": "Version - this is a required primary key, format should follow SemVer guidelines.",
+        "context": "publishing"
+      },
+      {
+        "text": "ProjectURI - this is a strongly recommended URI field in PSData that provides a link to a GitHub repo or similar location where you do development on the item",
+        "context": "publishing"
+      },
+      {
+        "text": "There are a few tools you need to run against your code before publishing your item to the PowerShell Gallery:",
+        "context": "publishing"
+      },
+      {
+        "text": "For modules, Test-ModuleManifest which is part of PowerShell",
+        "context": "publishing"
+      },
+      {
+        "text": "For scripts, Test-ScriptFileInfo which comes with PowerShell Get",
+        "context": "publishing"
+      },
+      {
+        "text": "All errors must be addressed before you publish to the PowerShell Gallery.",
+        "context": "publishing"
+      },
+      {
+        "text": "PowerShell Script Analyzer is run every time an item is published or updated in the PowerShell Gallery.",
+        "context": "publishing"
+      },
+      {
+        "text": "It must be run for every module prior to publishing it to the PowerShell Gallery.",
+        "context": "publishing"
+      },
+      {
+        "text": "To avoid errors, it is strongly recommended that you try the commands using -WhatIf -Verbose, before publishing.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Minimum requirements, required metadata, API key handling, pre-validation toolchain. Note this 2023 page still names Publish-Module/Publish-Script (PowerShellGet v2).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/gallery/concepts/publishing-guidelines",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/gallery/concepts/publishing-guidelines?view=powershellget-3.x",
+    "title": "PowerShell Gallery Publishing Guidelines and Best Practices - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2024-06-25",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "All packages published to the PowerShell Gallery will be scanned using **PSScriptAnalyzer**, and any errors will be reported back to the owner and must be addressed.",
+        "context": "publishing"
+      },
+      {
+        "text": "The best practice is to run `Invoke-ScriptAnalyzer` with `-Recurse` and `-Severity` Warning.",
+        "context": "publishing"
+      },
+      {
+        "text": "It's important to specify modules that your module is dependent on in the Module Manifest.",
+        "context": "publishing"
+      },
+      {
+        "text": "All packages published to the PowerShell Gallery must specify the license terms, or be bound by the",
+        "context": "publishing"
+      },
+      {
+        "text": "with 70% unit test code coverage recommended.",
+        "context": "publishing"
+      },
+      {
+        "text": "The PowerShell Gallery isn't designed to be a target for testing the publishing process.",
+        "context": "publishing"
+      },
+      {
+        "text": "any package you publish to the PowerShell Gallery can't be deleted without help from the operations team",
+        "context": "publishing"
+      },
+      {
+        "text": "When you feel the project is ready to use in a production environment, publish a `1.0.0` version to the PowerShell Gallery.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "CONFLICT: this page (last updated 2024-06-25) says 'It doesn't support prerelease strings in version numbers.' while the Module Prerelease Versions page says prerelease support exists since PowerShellGet 1.6.0. Both quoted verbatim (V9). Also covers PSSA scan, dependencies, tags, 70% coverage, signing, local repo testing.",
+    "conflict": true
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/gallery/faqs",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/gallery/faqs?view=powershellget-3.x",
+    "title": "PowerShell Gallery FAQs - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2026-06-12",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "You must register an account in the PowerShell Gallery before you can publish packages to the Gallery.",
+        "context": "publishing"
+      },
+      {
+        "text": "This is because publishing packages requires a NuGetApiKey, which is provided upon registration.",
+        "context": "publishing"
+      },
+      {
+        "text": "All modules published to the Gallery must have module manifests.",
+        "context": "publishing"
+      },
+      {
+        "text": "It is not possible to squat package names.",
+        "context": "publishing"
+      },
+      {
+        "text": "The package may have been unlisted by the owner, in which case it will not appear in any search results.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Account/NuGetApiKey wording; required module metadata (Version, Description, Author, LicenseUri); conflicts/unlisted names; 403 error text.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/publish-psresource",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/publish-psresource?view=powershellget-3.x",
+    "title": "Publish-PSResource (Microsoft.PowerShell.PSResourceGet) - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "This cmdlet combines the functions of the `Publish-Module` and `Publish-Script` cmdlets from **PowerShellGet** v2.",
+        "context": "publishing"
+      },
+      {
+        "text": "The cmdlet packages all files in the folder into a `.nupkg` file before publishing to the repository.",
+        "context": "publishing"
+      },
+      {
+        "text": "Bypasses the default check that all dependencies are present in the target repository.",
+        "context": "publishing"
+      },
+      {
+        "text": "Skips validating the module manifest before publishing.",
+        "context": "publishing"
+      },
+      {
+        "text": "This example publishes the module **TestModule** to the PowerShell Gallery. The API key is a secret that's generated by the PowerShell Gallery for a user account.",
+        "context": "publishing"
+      },
+      {
+        "text": "Publish-PSResource -Path c:\\TestModule -Repository PSGallery -APIKey '1234567'",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Real cmdlet and parameter names enumerated from the Syntax blocks: Path sets (PathParameterSet, NupkgPathParameterSet); parameters -Path, -NupkgPath, -ApiKey, -Repository, -DestinationPath, -Credential, -SkipDependenciesCheck, -SkipModuleManifestValidate, -Proxy, -ProxyCredential, -ModulePrefix, -WhatIf, -Confirm.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/install-psresource",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/install-psresource?view=powershellget-3.x",
+    "title": "Install-PSResource (Microsoft.PowerShell.PSResourceGet) - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Installs resources from a registered repository.",
+        "context": "publishing"
+      },
+      {
+        "text": "When specified, includes prerelease versions in search results returned.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Consumer side: Install-PSResource (not Install-PS-Resource); -Prerelease parameter (alias IsPrerelease), -Repository, -Scope, -TrustRepository, -AcceptLicense, -Version.",
+    "conflict": false
+  },
+  {
+    "url": "https://www.powershellgallery.com/",
+    "final_url": "https://www.powershellgallery.com/",
+    "title": "PowerShell Gallery | Home",
+    "publisher": "powershellgallery.com (Microsoft)",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The central repository for sharing and acquiring PowerShell code including PowerShell modules, scripts, and DSC resources.",
+        "context": "publishing"
+      },
+      {
+        "text": "The packages on this repository are community content and should be regarded as inherently untrusted.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Gallery landing page; community-content disclaimer. Account/API key wording lives on the Learn pages (creating-an-account, publishing-a-package).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/gallery/concepts/package-manifest-affecting-ui",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/gallery/concepts/package-manifest-affecting-ui?view=powershellget-3.x",
+    "title": "Package metadata values that impact the PowerShell Gallery UI - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2023-04-17",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The following list shows the elements of the PowerShell Gallery package page UI that are controlled by the module manifest.",
+        "context": "publishing"
+      },
+      {
+        "text": "A module can require that the user accept a license, by setting `RequireLicenseAcceptance = $true`, supplying a **LicenseURI**, and providing a `license.txt` file in the root of the module folder.",
+        "context": "publishing"
+      },
+      {
+        "text": "This is provided in the manifest using **RequiredModules**.",
+        "context": "publishing"
+      },
+      {
+        "text": "This is provided in the manifest using **PowerShellVersion**.",
+        "context": "publishing"
+      },
+      {
+        "text": "The URI should point to an 85x85 image with transparency background.",
+        "context": "publishing"
+      },
+      {
+        "text": "It's a best practice to explicitly list the cmdlet names rather than using the wildcard `*`.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Each manifest key -> Gallery UI element mapping (Tags, FunctionsToExport, RequiredModules, PowerShellVersion, ProjectURI, LicenseURI, IconURI, ReleaseNotes, RequireLicenseAcceptance, CompatiblePSEditions).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/?view=powershellget-3.x",
+    "title": "Microsoft.PowerShell.PSResourceGet Module - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "PSResourceGet is a module with commands for discovering, installing, updating and publishing PowerShell artifacts like Modules, DSC Resources, Role Capabilities, and Scripts.",
+        "context": "publishing"
+      },
+      {
+        "text": "This documentation covers the latest version **Microsoft.PowerShell.PSResourceGet** v1.2.0-preview5.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Cmdlet TOC enumerated: Compress-PSResource, Find-PSResource, Get-InstalledPSResource, Get-PSResourceRepository, Get-PSScriptFileInfo, Import-PSGetRepository, Install-PSResource, New-PSScriptFileInfo, Publish-PSResource, Register-PSResourceRepository, Reset-PSResourceRepository, Save-PSResource, Set-PSResourceRepository, Test-PSScriptFileInfo, Uninstall-PSResource, Unregister-PSResourceRepository, Update-PSModuleManifest, Update-PSResource, Update-PSScriptFileInfo.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/powershellget/test-scriptfileinfo",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/powershellget/test-scriptfileinfo?view=powershellget-2.x",
+    "title": "Test-ScriptFileInfo (PowerShellGet) - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Validates a comment block for a script.",
+        "context": "publishing"
+      },
+      {
+        "text": "Test-ScriptFileInfo",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "med",
+    "notes": "PowerShellGet v2 cmdlet: validates script comment-block metadata; PSResourceGet equivalent is Test-PSScriptFileInfo. Not needed for a module-only release.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/gallery/concepts/module-prerelease-support",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/gallery/concepts/module-prerelease-support?view=powershellget-3.x",
+    "title": "Prerelease Module Versions - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2023-04-17",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Starting with version 1.6.0, PowerShellGet and the PowerShell Gallery provide support for tagging versions greater than 1.0.0 as a prerelease.",
+        "context": "publishing"
+      },
+      {
+        "text": "Adding a Prerelease string to the PSData section of the module manifest identifies the module as a prerelease version.",
+        "context": "publishing"
+      },
+      {
+        "text": "Acquiring prerelease packages requires adding `-AllowPrerelease` flag to the PowerShellGet commands `Find-Module`, `Install-Module`, `Update-Module`, and `Save-Module`.",
+        "context": "publishing"
+      },
+      {
+        "text": "Only SemVer v1.0.0 prerelease strings are supported at this time.",
+        "context": "publishing"
+      },
+      {
+        "text": "Prerelease string **must not** contain either period or + \\[.+\\], which are allowed in SemVer 2.0.",
+        "context": "publishing"
+      },
+      {
+        "text": "by default the version of the module being published must have a greater version than any previously-published version that is in the PowerShell Gallery.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Prerelease: ModuleVersion must be 3-part A.B.C plus PSData.Prerelease string (ASCII alphanumerics); hyphen delimiter; sorting; consumer -AllowPrerelease (PowerShellGet) / -Prerelease (Install-PSResource).",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/gallery/how-to/publishing-packages/unlisting-packages",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/gallery/how-to/publishing-packages/unlisting-packages?view=powershellget-3.x",
+    "title": "Unlisting packages - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2023-04-17",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The PowerShell Gallery does not support users permanently deleting their packages.",
+        "context": "publishing"
+      },
+      {
+        "text": "Instead of removing a package you can unlist it.",
+        "context": "publishing"
+      },
+      {
+        "text": "The only way to download an unlisted package is to specify the exact name and version of the package.",
+        "context": "publishing"
+      },
+      {
+        "text": "Uncheck the 'Listed' checkbox, and select 'Save'.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Unlisting/removal semantics and UI steps.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/gallery/how-to/publishing-packages/creating-an-account",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/gallery/how-to/publishing-packages/creating-an-account?view=powershellget-3.x",
+    "title": "Creating a PowerShell Gallery account - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2023-08-16",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "You must create a PowerShell Gallery account before publishing anything to the PowerShell Gallery.",
+        "context": "publishing"
+      },
+      {
+        "text": "PowerShell Gallery accounts must be linked to an email-enabled login account.",
+        "context": "publishing"
+      },
+      {
+        "text": "The account name can't be changed once it's created.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Account creation: sign in with Entra/work-or-school or Microsoft ID; username is permanent.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/about/about_psresourceget",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/about/about_psresourceget?view=powershellget-3.x",
+    "title": "about_PSResourceGet - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2026-03-18",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "**Microsoft.PowerShell.PSResourceGet** is an updated version of the **PowerShellGet** module completely written in C# and provides the following benefits over previous versions of PowerShellGet:",
+        "context": "publishing"
+      },
+      {
+        "text": "By default, the PSGallery repository is registered with a priority of 50 and is marked as untrusted.",
+        "context": "publishing"
+      },
+      {
+        "text": "Set-PSResourceRepository -Name PSGallery -Trusted -PassThru",
+        "context": "publishing"
+      },
+      {
+        "text": "All packages in the PowerShell Gallery are defined as **PSResource** objects.",
+        "context": "publishing"
+      },
+      {
+        "text": "| `Publish-PSResource` | `Publish-Module` |",
+        "context": "publishing"
+      },
+      {
+        "text": "| `Install-PSResource` | `Install-Module` |",
+        "context": "publishing"
+      },
+      {
+        "text": "| `Test-PSScriptFileInfo` | `Test-ScriptFileInfo` |",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PSResourceGet vs PowerShellGet v2 cmdlet mapping table; PSGallery repo registered priority 50, untrusted by default.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/gallery/powershellget/overview",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/gallery/powershellget/overview?view=powershellget-3.x",
+    "title": "Package management for PowerShell - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "2026-05-20",
+    "fetched_utc": "2026-12-27T23:10:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "The Microsoft.PowerShell.PSResourceGet module replaces the PowerShellGet and PackageManagement modules.",
+        "context": "publishing"
+      },
+      {
+        "text": "Microsoft.PowerShell.PSResourceGet 1.2.0 - a standalone module that doesn't depend on the PowerShellGet or PackageManagement modules",
+        "context": "publishing"
+      },
+      {
+        "text": "The 1.0.0.1 version of PowerShellGet that ships in Windows PowerShell 5.1 is no longer supported.",
+        "context": "publishing"
+      },
+      {
+        "text": "For best results, use the latest version of the Microsoft.PowerShell.PSResourceGet module.",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PSResourceGet replaces PowerShellGet/PackageManagement; PowerShell 7.4 ships PSResourceGet.",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/commits?per_page=1",
+    "final_url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/commits?per_page=1",
+    "title": "GitHub API - commits for PSAppDeployToolkit/PSAppDeployToolkit",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"sha\": \"3061a04d01644b82f32d3192b3afccfe2b21d9f8\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"date\": \"2026-12-04T08:58:14Z\"",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PSADT HEAD commit 3061a04 (2026-12-04); pins file fetches; licence LGPL-3.0 (see repo.json and COPYING.Lesser).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit",
+    "final_url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit",
+    "title": "GitHub API - repo metadata for PSAppDeployToolkit/PSAppDeployToolkit",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"spdx_id\": \"LGPL-3.0\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"default_branch\": \"main\"",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "high",
+    "notes": "PSADT licence LGPL-3.0 (COPYING.Lesser at root). V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/contents/",
+    "final_url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/contents/",
+    "title": "GitHub API - root contents of PSAppDeployToolkit",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"name\": \"build.ps1\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"pester.ps1\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"src\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"tests\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"modules\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"examples\"",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Root layout: src/ (multi-project .NET + PowerShell), tests/, modules/ (build module), examples/, build.ps1, pester.ps1, COPYING.Lesser. V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/main/README.md",
+    "final_url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/main/README.md",
+    "title": "PSAppDeployToolkit README.md (main)",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "PSAppDeployToolkit is a PowerShell-based, open-source framework for Windows software deployment",
+        "context": "architecture"
+      },
+      {
+        "text": "Extensive new C# and Pester unit test coverage.",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "med",
+    "notes": "README overview; links docs to psappdeploytoolkit.com; licence LGPL (COPYING.Lesser); v4.2 RC2 notes. V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/contents/.github",
+    "final_url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/contents/.github",
+    "title": "GitHub API - contents of .github (PSAppDeployToolkit)",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"name\": \"CONTRIBUTING.md\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"workflows\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"release-drafter.yml\"",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "low",
+    "notes": ".github holds CONTRIBUTING.md, workflows/, release-drafter.yml, issue templates. V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/contents/src",
+    "final_url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/contents/src",
+    "title": "GitHub API - contents of src (PSAppDeployToolkit)",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"name\": \"PSADT\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"PSADT.CodeAnalysis\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"name\": \"PSADT.WindowsRuntime\"",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "low",
+    "notes": "src/ holds the PowerShell module project PSADT plus C# projects (CodeAnalysis, Interop, WindowsRuntime, UserInterface). V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/3061a04d01644b82f32d3192b3afccfe2b21d9f8/.github/CONTRIBUTING.md",
+    "final_url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/3061a04d01644b82f32d3192b3afccfe2b21d9f8/.github/CONTRIBUTING.md",
+    "title": "PSAppDeployToolkit .github/CONTRIBUTING.md",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "You are working against the latest source on the *main* branch.",
+        "context": "architecture"
+      },
+      {
+        "text": "Modify the source; please focus on the specific change you are contributing.",
+        "context": "architecture"
+      },
+      {
+        "text": "Ensure local tests pass.",
+        "context": "architecture"
+      },
+      {
+        "text": "Commit to your fork using clear commit messages.",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "med",
+    "notes": "Contributing workflow (fork, main branch, focused change, local tests pass, clear commits). V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/3061a04d01644b82f32d3192b3afccfe2b21d9f8/build.ps1",
+    "final_url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/3061a04d01644b82f32d3192b3afccfe2b21d9f8/build.ps1",
+    "title": "PSAppDeployToolkit build.ps1",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Import-Module -Name ([System.Management.Automation.WildcardPattern]::Escape(\"$PSScriptRoot\\modules\\PSAppDeployToolkit.Build\\PSAppDeployToolkit.Build.psd1\"))",
+        "context": "architecture"
+      },
+      {
+        "text": "Invoke-ADTModuleBuild",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "high",
+    "notes": "build.ps1 is a thin wrapper: imports modules/PSAppDeployToolkit.Build and calls Invoke-ADTModuleBuild. V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/3061a04d01644b82f32d3192b3afccfe2b21d9f8/pester.ps1",
+    "final_url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/3061a04d01644b82f32d3192b3afccfe2b21d9f8/pester.ps1",
+    "title": "PSAppDeployToolkit pester.ps1",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Invoke-ADTModuleBuild -Steps Analyze, UnitTests",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Local test entry point runs the build module's Analyze + UnitTests steps (same pipeline as CI). V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/contents/.github/workflows",
+    "final_url": "https://api.github.com/repos/PSAppDeployToolkit/PSAppDeployToolkit/contents/.github/workflows",
+    "title": "GitHub API - contents of .github/workflows (PSAppDeployToolkit)",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"name\": \"module-build.yml\"",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "low",
+    "notes": "Workflows: module-build.yml and triage-labeler.yaml. V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/3061a04d01644b82f32d3192b3afccfe2b21d9f8/.github/workflows/module-build.yml",
+    "final_url": "https://raw.githubusercontent.com/PSAppDeployToolkit/PSAppDeployToolkit/3061a04d01644b82f32d3192b3afccfe2b21d9f8/.github/workflows/module-build.yml",
+    "title": "PSAppDeployToolkit .github/workflows/module-build.yml",
+    "publisher": "GitHub (PSAppDeployToolkit)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Install-Module -Name Pester -RequiredVersion 6.0.1 -Force -SkipPublisherCheck -Scope CurrentUser",
+        "context": "architecture"
+      },
+      {
+        "text": "key: ${{ runner.os }}-psmodule-PSScriptAnalyzer-1.25.0-Pester-6.1.0-platyPS-0.14.2-Alt3.Docusaurus.Powershell-1.0.37",
+        "context": "architecture"
+      },
+      {
+        "text": "dotnet tool install --global azuresigntool",
+        "context": "architecture"
+      },
+      {
+        "text": "& azuresigntool.exe sign -s -kvu https://psadt-kv-prod-codesign.vault.azure.net -kvc PSADT -kvm -tr http://timestamp.digicert.com -td sha256 -ifl FilesToSign.txt",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "high",
+    "notes": "CI: pinned actions by SHA; .NET SDK; Pester 6.0.1 + PSScriptAnalyzer 1.25.0 + platyPS + Docusaurus.Powershell cached; runs build.ps1 then AzureSignTool signing from Key Vault; uploads module artifacts. V7: repo commit 3061a04d01644b82f32d3192b3afccfe2b21d9f8, licence LGPL-3.0 (COPYING.Lesser; repo.json spdx LGPL-3.0).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/MicrosoftDocs/PowerShell-Docs/commits?per_page=1",
+    "final_url": "https://api.github.com/repos/MicrosoftDocs/PowerShell-Docs/commits?per_page=1",
+    "title": "GitHub API - commits for MicrosoftDocs/PowerShell-Docs",
+    "publisher": "GitHub (MicrosoftDocs)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"sha\": \"7fc681d1cd5cfb1a3129621e5be5d53fcee80f66\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"date\": \"2026-12-17T20:52:50Z\"",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "med",
+    "notes": "PowerShell-Docs HEAD commit 7fc681d1 (2026-12-17).",
+    "conflict": false
+  },
+  {
+    "url": "https://api.github.com/repos/MicrosoftDocs/PowerShell-Docs",
+    "final_url": "https://api.github.com/repos/MicrosoftDocs/PowerShell-Docs",
+    "title": "GitHub API - repo metadata for MicrosoftDocs/PowerShell-Docs",
+    "publisher": "GitHub (MicrosoftDocs)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "\"spdx_id\": \"NOASSERTION\"",
+        "context": "architecture"
+      },
+      {
+        "text": "\"default_branch\": \"main\"",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "med",
+    "notes": "API licence spdx_id NOASSERTION (CC-BY-4.0 usually for docs; not verified here - see unverified U32). V7: repo commit 7fc681d1cd5cfb1a3129621e5be5d53fcee80f66, licence not stated by API (NOASSERTION; unverified U33).",
+    "conflict": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/main/CONTRIBUTING.md",
+    "final_url": "https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/main/CONTRIBUTING.md",
+    "title": "PowerShell-Docs CONTRIBUTING.md (main)",
+    "publisher": "GitHub (MicrosoftDocs)",
+    "tier": "3",
+    "topic": "architecture",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Thank you for your interest in contributing to quality documentations.",
+        "context": "architecture"
+      },
+      {
+        "text": "Please see our Contributor's Guide at [https://aka.ms/PSDocsContributor](https://aka.ms/PSDocsContributor)",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Root CONTRIBUTING.md is a pointer to the Learn Contributor's Guide. V7: repo commit 7fc681d1cd5cfb1a3129621e5be5d53fcee80f66, licence not stated by API (NOASSERTION; unverified U33).",
+    "conflict": false
+  },
+  {
+    "url": "https://aka.ms/PSDocsContributor",
+    "final_url": "https://aka.ms/PSDocsContributor",
+    "title": "Contributing to PowerShell documentation - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "architecture",
+    "last_updated": "2025-11-20",
+    "fetched_utc": "2026-12-28T00:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Contributing to the documentation requires a GitHub account.",
+        "context": "architecture"
+      },
+      {
+        "text": "Use the full GitHub workflow when you're making significant changes.",
+        "context": "architecture"
+      },
+      {
+        "text": "Signing the CLA is only required the first time you submit a PR in the repository.",
+        "context": "architecture"
+      },
+      {
+        "text": "You must complete this step before we can review or accept your pull request.",
+        "context": "architecture"
+      },
+      {
+        "text": "All repositories that publish to Microsoft Learn adhere to the",
+        "context": "architecture"
+      }
+    ],
+    "relevance": "high",
+    "notes": "Docs-as-code mechanics: GitHub account, quick edits vs full GitHub workflow, PR validation bot asks non-Microsoft contributors to sign the online CLA (first PR per repo), Code of Conduct, links to PowerShell-specific style guide / editorial checklist / markdown best practices.",
+    "conflict": false
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/set-psresourcerepository",
+    "final_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.psresourceget/set-psresourcerepository?view=powershellget-3.x",
+    "title": "Set-PSResourceRepository (Microsoft.PowerShell.PSResourceGet) - PowerShell | Microsoft Learn",
+    "publisher": "Microsoft Learn",
+    "tier": "1",
+    "topic": "publishing",
+    "last_updated": "unknown",
+    "fetched_utc": "2026-12-28T01:20:00Z",
+    "http_status": 200,
+    "status": "ok",
+    "quotes": [
+      {
+        "text": "Sets information for a registered repository.",
+        "context": "publishing"
+      },
+      {
+        "text": "[-Trusted]",
+        "context": "publishing"
+      },
+      {
+        "text": "[-PassThru]",
+        "context": "publishing"
+      }
+    ],
+    "relevance": "high",
+    "notes": "MERGE addition: confirms Set-PSResourceRepository parameter names -Name, -Trusted, -Priority, -PassThru (cmdlet page).",
+    "conflict": false
+  }
+]
