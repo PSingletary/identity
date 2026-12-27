@@ -176,9 +176,14 @@ style 12/25, entra 13/25).
 
 ## 8. Open decisions (defaults chosen; one-line override accepted)
 
-- DP-1 push: (a) [rec] local commits only, no remote push until owner rules;
-  (b) push branch `research/source-evidence` to GitHub origin; (c) mirror to
-  Tangled remote `tangled`.
+- DP-1 push: OWNER RULED 2026-12-27: a+b+c.
+  (a) local commits — done (020f7ee, 936b766, 81e566c, 6d14080).
+  (b) GitHub origin push — BLOCKED: no working credential on this machine
+  (Bitwarden "GitHub" PAT returns Bad credentials, gh unauthenticated, no
+  registered GitHub SSH key). Needs `gh auth login` or a fresh PAT.
+  (c) Tangled mirror — done: remote `tangled` = git@tangled.org:did:plc:twwaknc7dyrvj3fwzcmcmpra
+  (repo psingletary.com/identity-mirror, main stayed at 6f02f60); branch
+  research/source-evidence pushed at 6d14080.
 - DP-2 model: (a) [rec] inherit the parent flash model, let the gate catch
   contract failures; (b) pin `delegation.model` to a stronger model first.
 - DP-3 what is committed: (a) [rec] commit deliverables + corpus + tools,
