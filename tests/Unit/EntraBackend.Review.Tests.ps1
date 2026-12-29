@@ -654,7 +654,10 @@ Describe 'Invoke-IdEntityEntraCommand binds parameters by alias (EN-1/EN-2)' {
     BeforeAll {
         New-Module -Name FakeGraphAliasReview -ScriptBlock {
             $script:aliasSplat = $null
-            function Get-MgUser {
+            # Deliberately NOT a name that exists in the real Microsoft.Graph
+            # module: a fake called Get-MgUser loses to the installed SDK
+            # cmdlet on CI runners that ship Microsoft.Graph preinstalled.
+            function Get-MgReviewAliasUser {
                 [CmdletBinding()]
                 param(
                     [string]$UserId,
@@ -665,7 +668,7 @@ Describe 'Invoke-IdEntityEntraCommand binds parameters by alias (EN-1/EN-2)' {
                 foreach ($key in $PSBoundParameters.Keys) { $script:aliasSplat[$key] = $PSBoundParameters[$key] }
                 [pscustomobject]@{ Id = $UserId; Search = $Search }
             }
-            Export-ModuleMember -Function Get-MgUser
+            Export-ModuleMember -Function Get-MgReviewAliasUser
         } | Import-Module
     }
     AfterAll {
@@ -678,7 +681,7 @@ Describe 'Invoke-IdEntityEntraCommand binds parameters by alias (EN-1/EN-2)' {
 
     It 'binds SearchString through the Search parameter alias instead of dropping it' {
         InModuleScope -ModuleName IdEntity {
-            $null = Invoke-IdEntityEntraCommand -Command 'Get-MgUser' -Parameters @{ SearchString = 'jdoe' }
+            $null = Invoke-IdEntityEntraCommand -Command 'Get-MgReviewAliasUser' -Parameters @{ SearchString = 'jdoe' }
         }
         $splat = & (Get-Module FakeGraphAliasReview) { $script:aliasSplat }
         $splat | Should -Not -BeNullOrEmpty
@@ -690,14 +693,16 @@ Describe 'Invoke-IdEntityEntraCommand fails loud on dropped filter parameters (E
     BeforeAll {
         New-Module -Name FakeGraphLimitedReview -ScriptBlock {
             $script:userSplat = $null
-            function Get-MgUser {
+            # Unique name (not Get-MgUser) so an installed Microsoft.Graph
+            # module on the runner can never shadow the fake.
+            function Get-MgReviewLimitedUser {
                 [CmdletBinding()]
                 param([string]$UserId, [int]$Top)
                 $script:userSplat = @{}
                 foreach ($key in $PSBoundParameters.Keys) { $script:userSplat[$key] = $PSBoundParameters[$key] }
                 [pscustomobject]@{ Id = $UserId }
             }
-            Export-ModuleMember -Function Get-MgUser
+            Export-ModuleMember -Function Get-MgReviewLimitedUser
         } | Import-Module
         New-Module -Name FakeEntraLimitedReview -ScriptBlock {
             $script:auditSplat = $null
@@ -727,7 +732,7 @@ Describe 'Invoke-IdEntityEntraCommand fails loud on dropped filter parameters (E
                 param($Key)
                 $parameters = @{}
                 $parameters[$Key] = 'value'
-                Invoke-IdEntityEntraCommand -Command 'Get-MgUser' -Parameters $parameters
+                Invoke-IdEntityEntraCommand -Command 'Get-MgReviewLimitedUser' -Parameters $parameters
             }
         } | Should -Throw -ErrorId 'IdEntityEntraParameterUnsupported'
     }
@@ -755,7 +760,7 @@ Describe 'Invoke-IdEntityEntraCommand fails loud on dropped filter parameters (E
         & (Get-Module FakeGraphLimitedReview) { $script:userSplat = $null }
         $outcome = InModuleScope -ModuleName IdEntity {
             $warnings = $null
-            $null = Invoke-IdEntityEntraCommand -Command 'Get-MgUser' -Parameters @{ UserId = 'jdoe'; BogusParameter = 'x' } -WarningVariable warnings -WarningAction SilentlyContinue
+            $null = Invoke-IdEntityEntraCommand -Command 'Get-MgReviewLimitedUser' -Parameters @{ UserId = 'jdoe'; BogusParameter = 'x' } -WarningVariable warnings -WarningAction SilentlyContinue
             [pscustomobject]@{ Warnings = @($warnings | ForEach-Object { "$_" }) }
         }
         @($outcome.Warnings).Count | Should -Be 1

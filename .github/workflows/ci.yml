@@ -166,6 +166,13 @@ jobs:
           Install-Module Pester -RequiredVersion 5.9.2 -Force -SkipPublisherCheck -Scope CurrentUser
           Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
 
+      - name: Free host port 53 (systemd-resolved stub occupies it on ubuntu runners)
+        shell: bash
+        run: |
+          sudo systemctl stop systemd-resolved.service || true
+          sudo systemctl disable systemd-resolved.service || true
+          (command -v ss >/dev/null && ss -luntp | grep ':53 ' ) || echo 'port 53 free'
+
       - name: Start Samba AD DC
         shell: bash
         run: docker compose -f docker-compose.integration.yml up -d

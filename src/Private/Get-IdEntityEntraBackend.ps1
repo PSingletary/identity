@@ -81,8 +81,14 @@ then run Connect-IdEntityEntra.
             }
         }
         if ($Import) {
-            $loaded = Get-Module -Name $backend.ModuleName -ErrorAction SilentlyContinue
-            if (-not $loaded) {
+            # Any already-loaded module of the backend family counts as loaded.
+            # With a submodule-only install (or a session where Microsoft.Graph.Users
+            # autoloaded) the meta module name is not in the session at all, and
+            # trying to import it would fail even though the backend is usable.
+            $loaded = @(Get-Module -ErrorAction SilentlyContinue | Where-Object {
+                    $null -ne $_ -and ([string]$_.Name -eq [string]$backend.ModuleName -or [string]$_.Name -like ("{0}.*" -f $backend.ModuleName))
+                })
+            if ($loaded.Count -eq 0) {
                 $importName = $backend.ModuleName
                 $metaModules = @(Get-Module -ListAvailable -Name $backend.ModuleName -ErrorAction SilentlyContinue | Where-Object { $null -ne $_ })
                 if ($metaModules.Count -eq 0) {
