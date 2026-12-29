@@ -68,6 +68,15 @@ Describe 'GEN-1 typed class filters on the read cmdlets' {
         $filter | Should -Match '\(objectClass=organizationalUnit\)'
     }
 
+    It 'Get-AdUser -LdapFilter keeps objectClass=user and objectCategory=person ANDed' {
+        $null = Get-AdUser -LdapFilter '(displayName=John*)'
+        $filter = InModuleScope -ModuleName IdEntity { [string]$script:reviewFilters[-1] }
+        $filter | Should -Match '^\(&'
+        $filter | Should -Match '\(objectClass=user\)'
+        $filter | Should -Match '\(objectCategory=person\)'
+        $filter | Should -Match '\(displayName=John\*\)'
+    }
+
     It 'Get-AdObject stays a generic search with no class or objectCategory restriction' {
         $null = Get-AdObject -Filter "Name -eq 'printer1'"
         $filter = InModuleScope -ModuleName IdEntity { [string]$script:reviewFilters[-1] }
