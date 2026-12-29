@@ -116,7 +116,9 @@ function Get-IdEntityAdObject {
             $emitted++
         }
         if ($Identity -and $emitted -eq 0) {
-            Write-Verbose ("No {0} matched identity '{1}'." -f $ObjectType, $Identity)
+            # RSAT semantics: Get-AD* -Identity on a missing object is an error
+            # (Cannot find an object with identity), not an empty pipeline.
+            throw (ConvertTo-IdEntityErrorRecord -Message ("No {0}object matched identity '{1}'." -f $(if ($ObjectClassFilter) { "$ObjectClassFilter " } else { '' }), $Identity) -ErrorId 'IdEntityObjectNotFound' -Category ObjectNotFound -TargetObject $Identity)
         }
     }
 }

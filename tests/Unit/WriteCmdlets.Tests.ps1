@@ -419,7 +419,8 @@ Describe 'Move / Rename-AdObject' {
         $move.DistinguishedName | Should -Be 'CN=PC1,OU=Old,DC=corp,DC=example,DC=com'
         $move.NewParentDistinguishedName | Should -Be 'OU=New,DC=corp,DC=example,DC=com'
         $move.NewName | Should -Be 'CN=PC1'
-        $move.DeleteOldRdn | Should -BeFalse
+        # Samba AD refuses DeleteOldRdn = $false on a move ("Old RDN must be deleted")
+        $move.DeleteOldRdn | Should -BeTrue
     }
 
     It 'renames keeping the RDN attribute prefix and removing the old value' {

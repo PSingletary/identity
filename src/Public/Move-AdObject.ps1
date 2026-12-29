@@ -42,7 +42,10 @@ function Move-AdObject {
         }
         if (-not $PSCmdlet.ShouldProcess($dn, "move AD object to '$TargetPath'")) { return }
         $request = [System.DirectoryServices.Protocols.ModifyDNRequest]::new($dn, $TargetPath, $rdn)
-        $request.DeleteOldRdn = $false
+        # DeleteOldRdn = $true even though the RDN is unchanged: Samba AD refuses
+        # a ModifyDN with DeleteOldRdn = $false ("Old RDN must be deleted");
+        # AD tolerates $true for a same-RDN move (the old value is the new value).
+        $request.DeleteOldRdn = $true
         $null = Invoke-IdEntityLdapRequest -Session $activeSession -Request $request
         Write-Verbose "Moved '$dn' under '$TargetPath'."
     }

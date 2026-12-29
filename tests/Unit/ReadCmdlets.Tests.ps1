@@ -357,7 +357,7 @@ Describe 'Get-AdUser (mocked transport)' {
                     [pscustomobject]@{ Entries = @([pscustomobject]@{ DistinguishedName = ''; Attributes = @($attribute) }); Controls = @() }
                 }
                 else {
-                    [pscustomobject]@{ Entries = @(); Controls = @() }
+                    [pscustomobject]@{ Entries = @([pscustomobject]@{ DistinguishedName = 'CN=jdoe,OU=Users,DC=corp,DC=example,DC=com'; Attributes = @() }); Controls = @() }
                 }
             }
             $null = Get-AdUser -Identity jdoe
@@ -379,7 +379,7 @@ Describe 'Get-AdUser (mocked transport)' {
                     [pscustomobject]@{ Entries = @([pscustomobject]@{ DistinguishedName = ''; Attributes = @($attribute) }); Controls = @() }
                 }
                 else {
-                    [pscustomobject]@{ Entries = @(); Controls = @() }
+                    [pscustomobject]@{ Entries = @([pscustomobject]@{ DistinguishedName = 'CN=jdoe,OU=Users,DC=corp,DC=example,DC=com'; Attributes = @() }); Controls = @() }
                 }
             }
             $null = Get-AdUser -Identity 'CN=jdoe,OU=Users,DC=corp,DC=example,DC=com'

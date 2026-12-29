@@ -37,8 +37,15 @@ function Invoke-IdEntityLdapSearch {
         [int]$SizeLimit = 0
     )
     process {
+        # Coerce the attribute list to string[]: SearchRequest has one
+        # string[] constructor overload, and PowerShell passes a dynamically
+        # built object[] (e.g. @($hashSet)) as ONE attribute whose value is the
+        # array's string join (observed against Samba: Attributes.Count = 1),
+        # so the server returns no requested attributes.
+        $attributeList = $null
+        if ($null -ne $Attributes) { $attributeList = [string[]]@($Attributes) }
         $request = [System.DirectoryServices.Protocols.SearchRequest]::new(
-            $Base, $Filter, [System.DirectoryServices.Protocols.SearchScope]::$Scope, $Attributes)
+            $Base, $Filter, [System.DirectoryServices.Protocols.SearchScope]::$Scope, $attributeList)
         $pageControl = [System.DirectoryServices.Protocols.PageResultRequestControl]::new($PageSize)
         [void]$request.Controls.Add($pageControl)
 

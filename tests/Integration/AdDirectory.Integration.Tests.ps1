@@ -108,11 +108,12 @@ Describe 'AdDirectory integration against Samba AD DC' -Tag 'Integration' {
         Rename-AdObject -Identity "CN=Test User,$base" -NewName 'Test User Renamed' -Confirm:$false
         Get-AdUser -Identity $script:userName | Should -Not -BeNullOrEmpty
 
-        # --- cleanup with tree delete
+        # --- cleanup: the computer lives inside the OU the tree delete removes,
+        # so delete it first (its sAMAccountName carries the '$' suffix).
+        Remove-AdComputer -Identity "identpc$($script:suffix)`$" -Confirm:$false
         Remove-AdOrganizationalUnit -Identity "OU=$($script:ouName),$base" -Recursive -Confirm:$false
         { Get-AdOrganizationalUnit -Identity $script:ouName } | Should -Throw
         Remove-AdUser -Identity $script:userName -Confirm:$false
-        Remove-AdComputer -Identity "identpc$($script:suffix)" -Confirm:$false
     }
 }
 
