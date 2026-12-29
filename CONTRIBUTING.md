@@ -12,10 +12,13 @@ src/Public/*.ps1           exported cmdlets (one function per file,
                            derived from the basenames)
 tests/Unit/*.Tests.ps1     domain-free Pester 5 tests (must run with no
                            DC, no network, no Graph/Entra modules)
+tests/Fakes/              shared fake builders for the Entra seam tests
 tests/Integration/        gated tests (tag 'Integration') + Samba harness
-docs/                      AUTH-MATRIX, MIGRATION, COMPARISON, scopes,
-                           macOS Kerberos setup
+docs/                      AUTH-MATRIX, MIGRATION, COMPARISON, VALIDATION,
+                           entra-scopes, macOS Kerberos setup
 build.ps1                  composes the single-file module into output/
+AGENTS.md                  guardrails for agents/humans (SDK verification,
+                           no first-match, fail-loud parameters, ...)
 ```
 
 ## Rules of the road
@@ -37,6 +40,11 @@ build.ps1                  composes the single-file module into output/
    args — hoist the `-f` out; typed `catch [SomeType]` misses wrapped
    exceptions — walk `InnerException`; the .NET Unix `ResultCode` enum
    carries indices, not wire codes — always use `LdapException.ErrorCode`.
+5. **Verify SDK names against the installed module, never assume.** Resolve
+   Graph/Entra cmdlets by module-name prefix (`Microsoft.Graph*`,
+   `Microsoft.Entra*`) — `Get-Command -Module Microsoft.Graph` returns
+   nothing with submodule-only installs. See AGENTS.md before changing a
+   cmdlet name, parameter or error ID.
 
 ## Gates (every PR)
 
@@ -48,7 +56,15 @@ Invoke-ScriptAnalyzer -Path ./src -Recurse -Severity Information   # 0 findings
 ```
 
 CI runs the same gates on macOS, Ubuntu, and Windows
-(`.github/workflows/ci.yml`).
+(`.github/workflows/ci.yml`), plus two extra jobs:
+
+- `sdk-contract` (ubuntu) — installs the real Microsoft.Graph 2.42.0 and
+  Microsoft.Entra 1.3.0 submodules and runs the unit suite, so
+  `tests/Unit/RealSdkContract.Tests.ps1` checks command-map entries and
+  parameter surfaces against the real SDK.
+- `integration-samba` (ubuntu) — brings up the Samba AD DC from
+  `docker-compose.integration.yml` and runs `./tests/run-tests.ps1
+  -Integration`.
 
 ## Remotes: GitHub + Tangled
 

@@ -8,7 +8,9 @@ function Search-AdDirectory {
 .DESCRIPTION
     The raw escape hatch behind the Get-Ad* cmdlets: any RFC 4515 filter, any
     base, any scope. Entries are decoded into IdEntity.AdObject output with
-    the object's class inferred for the PSTypeName.
+    the object's class inferred for the PSTypeName. The filter is sent as
+    given - no objectClass/objectCategory restriction is ANDed in (unlike the
+    typed Get-Ad* cmdlets), so class selection is the caller's job.
 
 .PARAMETER LdapFilter
     Native LDAP filter used as-is against the directory, for example
@@ -21,7 +23,9 @@ function Search-AdDirectory {
     Additional LDAP attribute names to fetch and expose on the returned
     objects.
 .PARAMETER ResultSetSize
-    Maximum number of objects to return (0 = unlimited).
+    Maximum number of objects to return (0 = unlimited). When more objects
+    match than this limit, the search stops at the limit and a warning is
+    written.
 .PARAMETER Session
     The IdEntity AD session to run against. Omit to use the current default
     session (see Connect-AdDirectory).

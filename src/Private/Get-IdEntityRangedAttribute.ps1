@@ -38,7 +38,7 @@ function Get-IdEntityRangedAttribute {
             $rangeEnd = $null
             $isFinal = $false
             foreach ($entry in $entries) {
-                foreach ($attribute_ in $entry.Attributes) {
+                foreach ($attribute_ in @(Get-IdEntityEntryAttributeList -Entry $entry)) {
                     $name = [string]$attribute_.Name
                     if ($name -ieq $Attribute) {
                         $rangedName = $null

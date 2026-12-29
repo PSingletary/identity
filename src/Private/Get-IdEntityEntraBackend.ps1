@@ -17,8 +17,16 @@ function Get-IdEntityEntraBackend {
       5. Otherwise an actionable error: the AD (LDAP) half of IdEntity works
          fully without either module; installing one enables the Entra half.
 
-    -Import loads the backend module into the session on first use.
-    Returns a hashtable: @{ ModuleName; Type; Connected; ConnectedAtUtc }.
+    Availability is probed by module-name prefix: a submodule-only install
+    (Microsoft.Graph.Users, Microsoft.Entra.Authentication, ...) counts as
+    available even though no module named exactly 'Microsoft.Graph' or
+    'Microsoft.Entra' exists.
+
+    -Import loads the backend into the session on first use: the meta module
+    when it exists, otherwise the backend's Authentication submodule (the
+    remaining submodule cmdlets autoload through Get-Command).
+
+    Returns a hashtable: @{ ModuleName; ModulePrefix; Type; Connected; ConnectedAtUtc }.
 #>
     [CmdletBinding()]
     param(
@@ -30,8 +38,16 @@ function Get-IdEntityEntraBackend {
             $backend = $script:IdEntityEntraBackend
         }
         else {
-            $graphAvailable = [bool](Get-Module -ListAvailable -Name Microsoft.Graph)
-            $entraAvailable = [bool](Get-Module -ListAvailable -Name Microsoft.Entra)
+            $graphModules = @(Get-Module -ListAvailable -Name 'Microsoft.Graph' -ErrorAction SilentlyContinue | Where-Object { $null -ne $_ })
+            if ($graphModules.Count -eq 0) {
+                $graphModules = @(Get-Module -ListAvailable -Name 'Microsoft.Graph.*' -ErrorAction SilentlyContinue | Where-Object { $null -ne $_ })
+            }
+            $graphAvailable = $graphModules.Count -gt 0
+            $entraModules = @(Get-Module -ListAvailable -Name 'Microsoft.Entra' -ErrorAction SilentlyContinue | Where-Object { $null -ne $_ })
+            if ($entraModules.Count -eq 0) {
+                $entraModules = @(Get-Module -ListAvailable -Name 'Microsoft.Entra.*' -ErrorAction SilentlyContinue | Where-Object { $null -ne $_ })
+            }
+            $entraAvailable = $entraModules.Count -gt 0
             if ($UseEntraModule) {
                 if (-not $entraAvailable) {
                     throw (ConvertTo-IdEntityErrorRecord -Message @'
@@ -43,13 +59,13 @@ requested. Install it with:
 (or omit -UseEntraModule to use Microsoft.Graph instead).
 '@ -ErrorId 'IdEntityEntraBackendMissing' -Category NotInstalled)
                 }
-                $backend = @{ ModuleName = 'Microsoft.Entra'; Type = 'Entra'; Connected = $false }
+                $backend = @{ ModuleName = 'Microsoft.Entra'; ModulePrefix = 'Microsoft.Entra'; Type = 'Entra'; Connected = $false }
             }
             elseif ($graphAvailable) {
-                $backend = @{ ModuleName = 'Microsoft.Graph'; Type = 'Graph'; Connected = $false }
+                $backend = @{ ModuleName = 'Microsoft.Graph'; ModulePrefix = 'Microsoft.Graph'; Type = 'Graph'; Connected = $false }
             }
             elseif ($entraAvailable) {
-                $backend = @{ ModuleName = 'Microsoft.Entra'; Type = 'Entra'; Connected = $false }
+                $backend = @{ ModuleName = 'Microsoft.Entra'; ModulePrefix = 'Microsoft.Entra'; Type = 'Entra'; Connected = $false }
             }
             else {
                 throw (ConvertTo-IdEntityErrorRecord -Message @'
@@ -65,10 +81,24 @@ then run Connect-IdEntityEntra.
             }
         }
         if ($Import) {
-            $loaded = Get-Module -Name $backend.ModuleName -ErrorAction SilentlyContinue
-            if (-not $loaded) {
-                Write-Verbose ("Importing '{0}' (first Entra cmdlet use this session)." -f $backend.ModuleName)
-                Import-Module -Name $backend.ModuleName -ErrorAction Stop
+            # Any already-loaded module of the backend family counts as loaded.
+            # With a submodule-only install (or a session where Microsoft.Graph.Users
+            # autoloaded) the meta module name is not in the session at all, and
+            # trying to import it would fail even though the backend is usable.
+            $loaded = @(Get-Module -ErrorAction SilentlyContinue | Where-Object {
+                    $null -ne $_ -and ([string]$_.Name -eq [string]$backend.ModuleName -or [string]$_.Name -like ("{0}.*" -f $backend.ModuleName))
+                })
+            if ($loaded.Count -eq 0) {
+                $importName = $backend.ModuleName
+                $metaModules = @(Get-Module -ListAvailable -Name $backend.ModuleName -ErrorAction SilentlyContinue | Where-Object { $null -ne $_ })
+                if ($metaModules.Count -eq 0) {
+                    $subModules = @(Get-Module -ListAvailable -Name ("{0}.*" -f $backend.ModuleName) -ErrorAction SilentlyContinue | Where-Object { $null -ne $_ })
+                    if ($subModules.Count -gt 0) {
+                        $importName = "{0}.Authentication" -f $backend.ModuleName
+                    }
+                }
+                Write-Verbose ("Importing '{0}' (first Entra cmdlet use this session)." -f $importName)
+                Import-Module -Name $importName -ErrorAction Stop
             }
         }
         return $backend

@@ -3,8 +3,9 @@
 function Remove-EntraGroupMember {
 <#
 .SYNOPSIS
-    Removes members from an Entra ID group (Remove-MgGroupMember via the
-    backend).
+    Removes members from an Entra ID group (Remove-MgGroupMemberDirectoryObjectByRef
+    via the Graph backend; Remove-EntraGroupMember via the Microsoft.Entra
+    backend, where DirectoryObjectId maps to MemberId).
 
 .PARAMETER Identity
     The Entra object this command acts on: a user, group, or service
@@ -25,7 +26,7 @@ function Remove-EntraGroupMember {
     process {
         foreach ($member in $Members) {
             if (-not $PSCmdlet.ShouldProcess("group '$Identity'", "remove member '$member'")) { continue }
-            Invoke-IdEntityEntraCommand -Command 'Remove-MgGroupMember' -Parameters @{
+            Invoke-IdEntityEntraCommand -Command 'Remove-MgGroupMemberDirectoryObjectByRef' -Parameters @{
                 GroupId          = $Identity
                 DirectoryObjectId = $member
             }

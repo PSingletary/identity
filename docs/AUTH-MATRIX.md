@@ -37,13 +37,29 @@ TLS are acceptable because Kerberos signs/seals the channel itself.
 **Note C (certificate validation).**
 
 - Windows: full control — `-SessionOption @{ CertificateAuthorityPath = ... }`
-  (custom CA chain via the `VerifyServerCertificate` callback) and
-  `SkipCertificateValidation` both work.
+  installs a real `VerifyServerCertificateCallback` (built by
+  `New-IdEntityCertificateValidator`) on the connection, and
+  `SkipCertificateValidation` works. The callback:
+  - **Chain**: builds an `X509Chain` with `CustomRootTrust` from the CA file —
+    a PEM file (all certificates in it are trusted as roots) or a single DER
+    certificate. A missing, unreadable, or empty CA file throws
+    `IdEntityCaCertificateNotFound` when the option is created.
+  - **Hostname**: matches the connection's server name against the certificate's
+    Subject Alternative Names — DNS SANs case-insensitively, a wildcard
+    `*.example.com` covering exactly one left-most label (`dc.example.com`, not
+    `a.b.example.com`), IP SANs when the server name is an IP literal. If the
+    certificate has no SAN extension at all, the Subject CN is used.
+  - **Fail-closed**: returns `$true` only when both the chain and the hostname
+    pass; any failure or exception returns `$false`.
+  - `SkipCertificateValidation` (without a CA path) returns a delegate that
+    accepts any certificate and writes a warning — labs only.
+  - Neither option set: the platform default (system trust store) applies.
 - macOS/Linux: **.NET does not allow setting the certificate-validation
   callback or `TrustedCertificatesDirectory` before the connection exists**
   (the property setters fail with LDAP 0x51). Consequences:
-  - `CertificateAuthorityPath` is ignored (a warning explains this) —
-    trust the CA in the **system trust store** instead, e.g. on macOS:
+  - `CertificateAuthorityPath` cannot be installed (a warning explains this) —
+    the chain + hostname validator above is honoured on **Windows only**.
+    Trust the CA in the **system trust store** instead, e.g. on macOS:
     `sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ca.pem`
     (Linux: add to the system CA bundle and run `update-ca-trust` /
     `update-ca-certificates`).
@@ -113,3 +129,27 @@ reconnect after a server failure (LDAP 0x51). Two properties of this design:
 
 Negotiate/Kerberos sessions store no credential at all (the GSSAPI ticket
 cache is used).
+
+## Entra ID authentication notes
+
+`Connect-IdEntityEntra` signs in through `Connect-MgGraph` (Microsoft.Graph,
+primary) or `Connect-Entra` (`-UseEntraModule`, Microsoft.Entra). Both work
+with submodule-only installs (`Microsoft.Graph.*` / `Microsoft.Entra.*`):
+availability is probed by module-name prefix and the connect cmdlet is
+resolved without `-Module` (`Get-Command -Module Microsoft.Graph` returns
+nothing when only submodules are installed).
+
+- **Interactive delegated (default)**: browser sign-in with `-Scopes`.
+- **Device code**: `-UseDeviceCode` passes `UseDeviceCode` to the backend
+  connect cmdlet (the Graph parameter name; `UseDeviceAuthentication` is
+  only an alias). It requires a backend whose connect cmdlet accepts
+  `UseDeviceCode` or an alias — Microsoft.Graph 2.42.0 and
+  Microsoft.Entra 1.3.0 both do. If the loaded SDK does not accept it (or
+  any other parameter that defines the auth flow: `ClientSecretCredential`,
+  `CertificateThumbprint`, `ClientId`, `TenantId`, `Environment`, `Scopes`,
+  `NoWelcome`), the call fails with `IdEntityEntraParameterUnsupported`
+  instead of dropping the parameter.
+- **App-only**: `-AppOnly -TenantId -ClientId -CertificateThumbprint` or
+  `-ClientSecret` (passed as the SDK's `-ClientSecretCredential`) —
+  unchanged. Permissions and directory roles per cmdlet are in
+  `docs/entra-scopes.md`.

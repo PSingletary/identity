@@ -61,7 +61,7 @@ function Set-AdGroup {
         $entry = Get-IdEntityAdObjectDn -Session $activeSession -Identity $Identity -ClassFilter 'group' -ExtraAttributes $extra
         $dn = [string]$entry.DistinguishedName
         $currentGroupType = $null
-        foreach ($attribute in $entry.Attributes) {
+        foreach ($attribute in @(Get-IdEntityEntryAttributeList -Entry $entry)) {
             if ($attribute.Name -ieq 'groupType') {
                 $currentGroupType = [int](@($attribute.GetValues([string]))[0])
             }

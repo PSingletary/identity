@@ -522,9 +522,9 @@ class IdEntityFilterParser {
             switch ($operatorName) {
                 'eq' { return ('(' + $entry.Attribute + '=' + $numeric + ')') }
                 'ne' { return ('(!(' + $entry.Attribute + '=' + $numeric + '))') }
-                'gt' { return ('(' + $entry.Attribute + '>=' + $numeric + ')') }
+                'gt' { return ('(&(' + $entry.Attribute + '>=' + $numeric + ')(!(' + $entry.Attribute + '=' + $numeric + ')))') }
                 'ge' { return ('(' + $entry.Attribute + '>=' + $numeric + ')') }
-                'lt' { return ('(' + $entry.Attribute + '<=' + $numeric + ')') }
+                'lt' { return ('(&(' + $entry.Attribute + '<=' + $numeric + ')(!(' + $entry.Attribute + '=' + $numeric + ')))') }
                 'le' { return ('(' + $entry.Attribute + '<=' + $numeric + ')') }
                 default {
                     throw [System.ArgumentException]::new(("Operator '{0}' is not supported for property '{1}'." -f $OperatorToken.Value, $propertyName))
@@ -542,9 +542,9 @@ class IdEntityFilterParser {
             'ne' { return ('(!(' + $entry.Attribute + '=' + $escaped + '))') }
             'like' { return ('(' + $entry.Attribute + '=' + $escaped + ')') }
             'notlike' { return ('(!(' + $entry.Attribute + '=' + $escaped + '))') }
-            'gt' { return ('(' + $entry.Attribute + '>=' + $escaped + ')') }
+            'gt' { return ('(&(' + $entry.Attribute + '>=' + $escaped + ')(!(' + $entry.Attribute + '=' + $escaped + ')))') }
             'ge' { return ('(' + $entry.Attribute + '>=' + $escaped + ')') }
-            'lt' { return ('(' + $entry.Attribute + '<=' + $escaped + ')') }
+            'lt' { return ('(&(' + $entry.Attribute + '<=' + $escaped + ')(!(' + $entry.Attribute + '=' + $escaped + ')))') }
             'le' { return ('(' + $entry.Attribute + '<=' + $escaped + ')') }
             default {
                 throw [System.ArgumentException]::new(("Operator '{0}' is not supported." -f $OperatorToken.Value))

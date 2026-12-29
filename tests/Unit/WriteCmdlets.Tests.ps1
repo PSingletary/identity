@@ -46,12 +46,35 @@ BeforeAll {
                         if ($Request.DistinguishedName -match '^(?i)CN=|^OU=') {
                             $dnToReturn = $Request.DistinguishedName
                         }
+                        # AD-2: a real AD entry always carries objectClass and
+                        # objectCategory; a DN identity is now type-checked
+                        # against them. Derive a realistic class from the DN
+                        # (tests may still pass explicit attributes).
+                        $inferredClass = 'user'
+                        if ($dnToReturn -match '^(?i)OU=') { $inferredClass = 'organizationalUnit' }
+                        elseif ($dnToReturn -match '^(?i)CN=PC') { $inferredClass = 'computer' }
+                        elseif ($dnToReturn -match '^(?i)CN=Lab Users') { $inferredClass = 'group' }
+                        $classValues = switch ($inferredClass) {
+                            'organizationalUnit' { @('top', 'organizationalUnit') }
+                            'computer' { @('top', 'person', 'user', 'computer') }
+                            'group' { @('top', 'group') }
+                            default { @('top', 'person', 'user') }
+                        }
+                        $categoryValue = switch ($inferredClass) {
+                            'organizationalUnit' { 'CN=organizationalUnit,CN=Schema,CN=Configuration,DC=corp,DC=example,DC=com' }
+                            'computer' { 'CN=Computer,CN=Schema,CN=Configuration,DC=corp,DC=example,DC=com' }
+                            'group' { 'CN=Group,CN=Schema,CN=Configuration,DC=corp,DC=example,DC=com' }
+                            default { 'CN=Person,CN=Schema,CN=Configuration,DC=corp,DC=example,DC=com' }
+                        }
                         $entryAttributes = [System.Collections.Generic.List[object]]::new()
-                        foreach ($name in $script:mockObjectAttributes) {
+                        $attributeNames = @($script:mockObjectAttributes) + @('objectClass', 'objectCategory')
+                        foreach ($name in $attributeNames) {
                             $value = switch ($name) {
                                 'userAccountControl' { $script:mockUac }
                                 'groupType' { '-2147483646' }
                                 'lockoutTime' { '132537252820000000' }
+                                'objectClass' { $classValues }
+                                'objectCategory' { $categoryValue }
                                 default { 'value' }
                             }
                             $attribute = [pscustomobject]@{ Name = $name; TestValues = @($value) }
@@ -396,7 +419,8 @@ Describe 'Move / Rename-AdObject' {
         $move.DistinguishedName | Should -Be 'CN=PC1,OU=Old,DC=corp,DC=example,DC=com'
         $move.NewParentDistinguishedName | Should -Be 'OU=New,DC=corp,DC=example,DC=com'
         $move.NewName | Should -Be 'CN=PC1'
-        $move.DeleteOldRdn | Should -BeFalse
+        # Samba AD refuses DeleteOldRdn = $false on a move ("Old RDN must be deleted")
+        $move.DeleteOldRdn | Should -BeTrue
     }
 
     It 'renames keeping the RDN attribute prefix and removing the old value' {

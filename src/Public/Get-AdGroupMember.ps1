@@ -19,6 +19,11 @@ function Get-AdGroupMember {
     AdComputer) with Name, SamAccountName, DistinguishedName, ObjectClass,
     ObjectGUID, ObjectSID.
 
+    -Identity must resolve to exactly one group: no match throws
+    IdEntityGroupNotFound, several matches throw IdEntityAmbiguousIdentity
+    (listing the candidate group DNs), and a distinguished name that names a
+    non-group object throws IdEntityObjectTypeMismatch.
+
 .PARAMETER Identity
     The AD group whose members are listed. Accepts a Distinguished Name,
     GUID, SID, or sAMAccountName.
@@ -59,9 +64,27 @@ function Get-AdGroupMember {
             $groupBase = $base
             $groupFilter = '(&(objectClass=group)' + $groupFilter + ')'
         }
-        $groupEntries = @(Invoke-IdEntityLdapSearch -Session $activeSession -Base $groupBase -Filter $groupFilter -Scope $groupScope -Attributes @('distinguishedName') -PageSize 1000 -SizeLimit 0)
+        $groupEntries = @(Invoke-IdEntityLdapSearch -Session $activeSession -Base $groupBase -Filter $groupFilter -Scope $groupScope -Attributes @('distinguishedName', 'objectClass', 'objectCategory') -PageSize 1000 -SizeLimit 0)
         if ($groupEntries.Count -eq 0) {
             throw (ConvertTo-IdEntityErrorRecord -Message ("No group matched identity '{0}'." -f $Identity) -ErrorId 'IdEntityGroupNotFound' -Category ObjectNotFound -TargetObject $Identity)
+        }
+        if ($groupEntries.Count -gt 1) {
+            $matchedDns = @($groupEntries | ForEach-Object { [string]$_.DistinguishedName })
+            $listedDns = if ($matchedDns.Count -le 5) { $matchedDns } else { @($matchedDns[0..4]) + ("(and {0} more)" -f ($matchedDns.Count - 5)) }
+            throw (ConvertTo-IdEntityErrorRecord -Message ("Identity '{0}' matched {1} groups; exactly one group is required. Matching distinguished names: {2}. Pass a distinguished name, objectGUID, or objectSID to disambiguate." -f $Identity, $groupEntries.Count, ($listedDns -join '; ')) -ErrorId 'IdEntityAmbiguousIdentity' -Category InvalidArgument -TargetObject $Identity)
+        }
+        if ($groupPlan.Scope -eq 'Base' -and $groupPlan.Filter -eq '(objectClass=*)') {
+            $hasClassMetadata = $false
+            $groupEntryAttributes = @()
+            $groupEntryAttributes = @(Get-IdEntityEntryAttributeList -Entry $groupEntries[0])
+            foreach ($attribute in $groupEntryAttributes) {
+                if ($null -ne $attribute -and $null -ne $attribute.PSObject.Properties['Name'] -and ([string]$attribute.Name -iin @('objectClass', 'objectCategory'))) {
+                    $hasClassMetadata = $true
+                }
+            }
+            if ($hasClassMetadata -and -not (Test-IdEntityObjectClass -Entry $groupEntries[0] -ClassName 'group')) {
+                throw (ConvertTo-IdEntityErrorRecord -Message ("Identity '{0}' is not of class 'group'." -f $Identity) -ErrorId 'IdEntityObjectTypeMismatch' -Category InvalidType -TargetObject $Identity)
+            }
         }
         $groupDn = [string]$groupEntries[0].DistinguishedName
         $escapedDn = ConvertTo-IdEntityLdapEscapedString -Value $groupDn

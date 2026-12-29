@@ -58,13 +58,15 @@ Describe 'ConvertTo-IdEntityLdapFilter' {
     Context 'timestamps' {
         It 'converts date values to FILETIME comparisons' {
             $result = InModuleScope -ModuleName IdEntity { ConvertTo-IdEntityLdapFilter -Filter "LastLogonDate -gt '2026-01-01'" }
-            # 134116992000000000 = 2026-01-01T00:00:00Z (verified independently)
-            $result | Should -BeExactly '(lastLogonTimestamp>=134116992000000000)'
+            # 134116992000000000 = 2026-01-01T00:00:00Z (verified independently).
+            # -gt is strict: inclusive bound AND inequality exclusion.
+            $result | Should -BeExactly '(&(lastLogonTimestamp>=134116992000000000)(!(lastLogonTimestamp=134116992000000000)))'
         }
 
         It 'accepts raw FILETIME integers for timestamp properties' {
             $result = InModuleScope -ModuleName IdEntity { ConvertTo-IdEntityLdapFilter -Filter 'AccountExpirationDate -lt 9223372036854775807' }
-            $result | Should -BeExactly '(accountExpires<=9223372036854775807)'
+            # -lt is strict: inclusive bound AND inequality exclusion.
+            $result | Should -BeExactly '(&(accountExpires<=9223372036854775807)(!(accountExpires=9223372036854775807)))'
         }
 
         It "rejects an invalid date string" {

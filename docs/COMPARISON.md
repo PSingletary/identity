@@ -19,11 +19,14 @@ AD connector established before this module existed.
 | Why | full control: client certificates, TLS callbacks, StartTLS, raw protocol access on macOS/Linux | zero extra binary dependencies, first-party library, automatic SSPI/GSSAPI negotiation paths |
 
 The trade-off is explicit: PSOpenAD buys cross-platform capability that
-S.D.S.P does not expose (Unix StartTLS, certificate callbacks — both
-verified absent by reflection against .NET 10 / pwsh 7.5 during IdEntity's
-build); IdEntity accepts those limitations (documented in
+S.D.S.P does not expose (Unix StartTLS, certificate callbacks at all on Unix
+— both verified absent by reflection against .NET 10 / pwsh 7.5 during
+IdEntity's build); IdEntity accepts those limitations (documented in
 docs/AUTH-MATRIX.md) in exchange for never shipping its own LDAP
-implementation. On Windows both projects use the same S.D.S.P stack.
+implementation. On Windows both projects use the same S.D.S.P stack, and
+IdEntity's custom-CA validation is a real `VerifyServerCertificateCallback`
+that checks the chain against the given CA and the server hostname
+(see docs/AUTH-MATRIX.md note C).
 
 ## Feature comparison (AD half)
 
@@ -48,7 +51,7 @@ implementation. On Windows both projects use the same S.D.S.P stack.
 
 | Capability | PSOpenAD | IdEntity |
 |---|---|---|
-| Entra ID (Graph) cmdlets | ❌ | ✅ 12 cmdlets + `Connect-IdEntityEntra` (Graph SDK primary, `Microsoft.Entra` alternative) |
+| Entra ID (Graph) cmdlets | ❌ | ✅ 12 cmdlets + `Connect-IdEntityEntra` (Graph SDK primary; `Microsoft.Entra` alternative via `-UseEntraModule` — the `Microsoft.Entra` meta-module whose cmdlets live in `Microsoft.Entra.*` submodules; both backends work with submodule-only installs) |
 | Hybrid on-prem + Entra object view | ❌ | ✅ `Get-AdHybridUser` |
 
 ## Choosing

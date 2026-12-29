@@ -12,7 +12,9 @@ function Get-EntraGroup {
     Microsoft Graph OData filter expression, for example
     "startswith(displayName,'Lab')".
 .PARAMETER SearchString
-    Substring matched against displayName, UPN, and mail (Graph $search).
+    Substring search. Sent as Search with ConsistencyLevel=eventual on the
+    Microsoft.Graph backend (Get-MgGroup has no SearchString) and as
+    SearchString on the Microsoft.Entra backend.
 .PARAMETER All
     Return every page of results instead of the first page.
 .EXAMPLE
@@ -33,7 +35,10 @@ function Get-EntraGroup {
         }
         $parameters = @{}
         if ($Filter) { $parameters['Filter'] = $Filter }
-        if ($SearchString) { $parameters['SearchString'] = $SearchString }
+        if ($SearchString) {
+            $parameters['Search'] = $SearchString
+            $parameters['ConsistencyLevel'] = 'eventual'
+        }
         if ($All) { $parameters['All'] = $true }
         if ($parameters.Count -eq 0) {
             throw (ConvertTo-IdEntityErrorRecord -Message 'Provide -Identity (display name or object id), -Filter, or -SearchString.' -ErrorId 'IdEntityEntraGroupCriteriaRequired' -Category InvalidArgument)

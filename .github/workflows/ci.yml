@@ -62,3 +62,167 @@ jobs:
           $elapsed = Measure-Command { Import-Module ./output/IdEntity/IdEntity.psd1 -Force -ErrorAction Stop }
           if ($elapsed.TotalMilliseconds -gt 3000) { throw "Module import took $($elapsed.TotalMilliseconds) ms (gate: < 3000 ms)." }
           "Import: $([int]$elapsed.TotalMilliseconds) ms; exported: $((Get-Command -Module IdEntity).Count) cmdlets."
+
+  sdk-contract:
+    name: sdk-contract (ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (SEC-02: SHA-pinned)
+
+      - name: Install pwsh (non-Windows)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if ! command -v pwsh >/dev/null 2>&1; then
+            if [[ "$(uname -s)" == "Darwin" ]]; then
+              brew install --cask powershell
+            else
+              sudo apt-get update && sudo apt-get install -y powershell
+            fi
+          fi
+          pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+
+      - name: Install Pester 5 + ScriptAnalyzer
+        shell: pwsh
+        run: |
+          # SEC-03: exact pins - unpinned Gallery installs would let a
+          # compromised 5.x/1.x release execute with runner privileges.
+          Install-Module Pester -RequiredVersion 5.9.2 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
+
+      - name: Install Microsoft Graph + Entra submodules (pinned)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # SEC-03: exact pins. The meta modules Microsoft.Graph / Microsoft.Entra
+          # are NOT installed (submodule-only install, same as developer boxes).
+          $graphVersion = '2.42.0'
+          $entraVersion = '1.3.0'
+          $graphModules = @(
+            'Microsoft.Graph.Authentication',
+            'Microsoft.Graph.Users',
+            'Microsoft.Graph.Groups',
+            'Microsoft.Graph.Reports',
+            'Microsoft.Graph.Identity.DirectoryManagement',
+            'Microsoft.Graph.Applications'
+          )
+          $entraModules = @(
+            'Microsoft.Entra.Authentication',
+            'Microsoft.Entra.Users',
+            'Microsoft.Entra.Groups',
+            'Microsoft.Entra.Reports',
+            'Microsoft.Entra.DirectoryManagement',
+            'Microsoft.Entra.Applications'
+          )
+          # Install-Module (not Install-PSResource): the Entra packages can emit
+          # a spurious "Not Found" message while still installing correctly.
+          foreach ($moduleName in $graphModules) {
+            Install-Module -Name $moduleName -RequiredVersion $graphVersion -Scope CurrentUser -Force -AllowClobber -SkipPublisherCheck -Repository PSGallery
+          }
+          foreach ($moduleName in $entraModules) {
+            Install-Module -Name $moduleName -RequiredVersion $entraVersion -Scope CurrentUser -Force -AllowClobber -SkipPublisherCheck -Repository PSGallery
+          }
+          $missing = @($graphModules + $entraModules | Where-Object { -not (Get-Module -ListAvailable -Name $_) })
+          if ($missing.Count -gt 0) { throw "Modules missing after install: $($missing -join ', ')" }
+          "Installed $((@($graphModules + $entraModules)).Count) Graph/Entra submodules."
+
+      - name: Unit tests incl. real-SDK contract tests
+        shell: pwsh
+        run: ./tests/run-tests.ps1
+
+      - name: ScriptAnalyzer gate (0 findings at Information)
+        shell: pwsh
+        run: |
+          $findings = @(Invoke-ScriptAnalyzer -Path ./src -Recurse -Severity Information)
+          if ($findings.Count -gt 0) {
+            $findings | Format-Table RuleName, Severity, ScriptName, Line, Message -AutoSize
+            throw "ScriptAnalyzer reported $($findings.Count) finding(s)."
+          }
+          "ScriptAnalyzer: clean."
+
+  integration-samba:
+    name: integration-samba (ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (SEC-02: SHA-pinned)
+
+      - name: Install pwsh (non-Windows)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if ! command -v pwsh >/dev/null 2>&1; then
+            if [[ "$(uname -s)" == "Darwin" ]]; then
+              brew install --cask powershell
+            else
+              sudo apt-get update && sudo apt-get install -y powershell
+            fi
+          fi
+          pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+
+      - name: Install Pester 5 + ScriptAnalyzer
+        shell: pwsh
+        run: |
+          # SEC-03: exact pins.
+          Install-Module Pester -RequiredVersion 5.9.2 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
+
+      - name: Start Samba AD DC
+        shell: bash
+        run: docker compose -f docker-compose.integration.yml up -d
+
+      - name: Wait for the Samba AD DC (LDAP rootDSE on localhost:389, up to 120s)
+        shell: pwsh
+        run: |
+          $deadline = (Get-Date).AddSeconds(120)
+          $ready = $false
+          while ((Get-Date) -lt $deadline) {
+            try {
+              $identifier = [System.DirectoryServices.Protocols.LdapDirectoryIdentifier]::new('localhost', 389)
+              $connection = [System.DirectoryServices.Protocols.LdapConnection]::new($identifier)
+              $connection.AuthType = [System.DirectoryServices.Protocols.AuthType]::Anonymous
+              $connection.Timeout = [timespan]::FromSeconds(5)
+              $request = [System.DirectoryServices.Protocols.SearchRequest]::new(
+                '', '(objectClass=*)', [System.DirectoryServices.Protocols.SearchScope]::Base, @('defaultNamingContext'))
+              $response = $connection.SendRequest($request)
+              $connection.Dispose()
+              if ($response.Entries.Count -gt 0 -and $response.Entries[0].Attributes['defaultNamingContext'].Count -gt 0) {
+                $ready = $true
+                break
+              }
+            }
+            catch {
+              # not ready yet
+            }
+            Start-Sleep -Seconds 2
+          }
+          if (-not $ready) {
+            docker compose -f docker-compose.integration.yml logs --tail 200
+            throw 'Samba AD DC did not become ready within 120s.'
+          }
+          'Samba AD DC is accepting LDAP on localhost:389.'
+
+      - name: Trust the Samba DC certificate and resolve its hostname
+        shell: bash
+        run: |
+          # Samba's autogenerated LDAPS certificate is CN=DC01.corp.example.com
+          # (no SAN) and signed by its local CA (/var/lib/samba/private/tls/ca.pem).
+          # Trust that CA in the system store and point the CN at loopback so
+          # the Linux LDAPS hostname check passes.
+          docker cp idententity-samba-dc:/var/lib/samba/private/tls/ca.pem ./samba-dc-ca.pem
+          sudo cp ./samba-dc-ca.pem /usr/local/share/ca-certificates/samba-dc-ca.crt
+          sudo update-ca-certificates
+          echo '127.0.0.1 DC01.corp.example.com' | sudo tee -a /etc/hosts
+
+      - name: Integration tests against Samba AD DC
+        shell: pwsh
+        env:
+          IDENTITY_TEST_DC: DC01.corp.example.com
+          IDENTITY_TEST_USER: 'CORP\Administrator'
+          IDENTITY_TEST_PASSWORD: 'P@ssw0rd-lab!'
+          IDENTITY_TEST_LDAPS_TRUSTED: '1'
+        run: ./tests/run-tests.ps1 -Integration
+
+      - name: Stop Samba AD DC
+        if: always()
+        shell: bash
+        run: docker compose -f docker-compose.integration.yml down -v
