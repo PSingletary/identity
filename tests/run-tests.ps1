@@ -41,8 +41,11 @@ $configuration = New-PesterConfiguration @{
 if ($Integration) {
     # -Integration must never degrade into a green run with the integration
     # file skipped: require its harness variables up front and fail loudly.
-    $missingVariables = @('IDENTITY_TEST_DC', 'IDENTITY_TEST_USER', 'IDENTITY_TEST_PASSWORD') |
-        Where-Object { [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($_)) }
+    # @() is required: under Set-StrictMode an empty or single-item pipeline
+    # result has no .Count property, which turns "nothing missing" into a
+    # PropertyNotFoundException and a one-item result into $null.Count.
+    $missingVariables = @(@('IDENTITY_TEST_DC', 'IDENTITY_TEST_USER', 'IDENTITY_TEST_PASSWORD') |
+        Where-Object { [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($_)) })
     if ($missingVariables.Count -gt 0) {
         throw ("-Integration requires IDENTITY_TEST_DC, IDENTITY_TEST_USER and IDENTITY_TEST_PASSWORD (missing: {0}); refusing to skip the integration suite silently." -f ($missingVariables -join ', '))
     }
