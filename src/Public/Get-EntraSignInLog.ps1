@@ -9,8 +9,9 @@ function Get-EntraSignInLog {
 .DESCRIPTION
     -Filter takes Graph OData filter syntax (e.g.
     "userDisplayName eq 'John Doe'"); -Top limits the count; -All pages
-    through everything matching. Requires AuditLog.Read.All / the
-    'Audit Reader' role.
+    through everything matching. Requires AuditLog.Read.All and a directory
+    role that can read sign-in logs: Global Reader, Reports Reader, Security
+    Administrator, Security Operator, or Security Reader.
 
 .PARAMETER Filter
     OData filter over sign-in log entries, for example "userPrincipalName eq

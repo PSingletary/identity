@@ -2,10 +2,14 @@
 <#
     Unit tests for the Entra ID layer: backend detection (Microsoft.Graph
     primary / Microsoft.Entra alternative), the command-execution seam
-    (Entra name translation, adaptive parameter filtering, error wrapping),
+    (explicit Entra name map, adaptive parameter filtering, error wrapping),
     the CRUD cmdlet orchestration, and the hybrid bridge. All domain-free:
     backend modules are faked with New-Module dynamic modules and Pester
     mocks - neither Microsoft.Graph nor Microsoft.Entra needs to be installed.
+
+    The fakes declare the real SDK parameter surface (see the conformance
+    Describe at the bottom, which compares them to the installed modules and
+    skips with an explicit reason when the real modules are absent).
 #>
 BeforeAll {
     $moduleManifest = Join-Path -Path (Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent) -ChildPath 'src/IdEntity.psd1'
@@ -15,6 +19,184 @@ BeforeAll {
         param([string]$Text)
         [pscredential]::new('u', (ConvertTo-SecureString $Text -AsPlainText -Force)).Password
     }
+
+    # ---- fake backend modules ------------------------------------------------
+    # NOTE: fake functions must NOT collide with IdEntity's own exported names
+    # (a dynamic-module export shadows the module's export and poisons
+    # resolution even after Remove-Module). The Entra translation test uses
+    # Get-MgAuditLogSignIn -> Get-EntraAuditSignInLog, which IdEntity never
+    # exports. Parameters mirror the real cmdlets (conformance-tested below).
+    New-Module -Name FakeGraph {
+        $script:seenSplat = $null
+        $script:fakeBehavior = 'ok'
+        function Get-MgUser {
+            [CmdletBinding()]
+            param(
+                [string]$UserId,
+                [string]$Filter,
+                [string]$Search,
+                [int]$Top,
+                [string]$ConsistencyLevel,
+                [switch]$All,
+                [string[]]$Property,
+                [string[]]$ExpandProperty,
+                [int]$PageSize,
+                [string]$CountVariable,
+                [hashtable]$Headers
+            )
+            $script:seenSplat = $PSBoundParameters
+            if ($script:fakeBehavior -eq 'throw') { throw 'Graph said no' }
+            [pscustomobject]@{ Id = $UserId; Backend = 'Graph' }
+        }
+        function Get-EntraAuditSignInLog {
+            [CmdletBinding()]
+            param([string]$SignInId, [int]$Top, [switch]$All, [string]$Filter)
+            $script:seenSplat = $PSBoundParameters
+            [pscustomobject]@{ Top = $Top; Backend = 'Entra' }
+        }
+        function Update-MgUser {
+            [CmdletBinding()]
+            param(
+                [string]$UserId,
+                [bool]$AccountEnabled,
+                [string]$DisplayName,
+                [string]$JobTitle,
+                [string]$Department,
+                [string]$City,
+                [string]$State,
+                [string]$PostalCode,
+                [string]$MobilePhone,
+                [string]$StreetAddress,
+                [string]$GivenName,
+                [string]$Surname,
+                [System.Collections.IDictionary]$PasswordProfile,
+                [string]$MailNickname,
+                [string]$UserPrincipalName,
+                [string]$CompanyName,
+                [string]$OfficeLocation,
+                [string]$Country,
+                [string]$UsageLocation
+            )
+            [pscustomobject]@{ Id = $UserId; Backend = 'Graph' }
+        }
+        function New-MgUser {
+            [CmdletBinding()]
+            param(
+                [bool]$AccountEnabled,
+                [string]$DisplayName,
+                [string]$UserPrincipalName,
+                [string]$MailNickname,
+                [System.Collections.IDictionary]$PasswordProfile,
+                [string]$GivenName,
+                [string]$Surname,
+                [string]$CompanyName,
+                [string]$OfficeLocation,
+                [string]$UsageLocation
+            )
+            [pscustomobject]@{ Id = $UserPrincipalName; Backend = 'Graph' }
+        }
+        function Remove-MgUser {
+            [CmdletBinding()]
+            param([string]$UserId)
+        }
+        function Get-MgGroup {
+            [CmdletBinding()]
+            param(
+                [string]$GroupId,
+                [string]$Filter,
+                [string]$Search,
+                [int]$Top,
+                [string]$ConsistencyLevel,
+                [switch]$All,
+                [string[]]$Property,
+                [string[]]$ExpandProperty,
+                [int]$PageSize,
+                [string]$CountVariable
+            )
+            [pscustomobject]@{ Id = $GroupId; Backend = 'Graph' }
+        }
+        function New-MgGroup {
+            [CmdletBinding()]
+            param(
+                [string]$DisplayName,
+                [string]$MailNickname,
+                [string[]]$GroupTypes,
+                [string]$Description,
+                [bool]$SecurityEnabled,
+                [bool]$MailEnabled
+            )
+            [pscustomobject]@{ DisplayName = $DisplayName; Backend = 'Graph' }
+        }
+        function Remove-MgGroup {
+            [CmdletBinding()]
+            param([string]$GroupId)
+        }
+        function New-MgGroupMember {
+            [CmdletBinding()]
+            param([string]$GroupId, [string]$DirectoryObjectId)
+        }
+        function Remove-MgGroupMemberDirectoryObjectByRef {
+            [CmdletBinding()]
+            param([string]$GroupId, [string]$DirectoryObjectId)
+        }
+        function Get-MgAuditLogSignIn {
+            [CmdletBinding()]
+            param([string]$Filter, [int]$Top, [switch]$All, [string]$SignInId)
+            [pscustomobject]@{ Top = $Top; Backend = 'Graph' }
+        }
+        function Get-MgServicePrincipal {
+            [CmdletBinding()]
+            param(
+                [string]$ServicePrincipalId,
+                [string]$Filter,
+                [string]$Search,
+                [int]$Top,
+                [string]$ConsistencyLevel,
+                [switch]$All,
+                [string[]]$Property,
+                [int]$PageSize,
+                [string]$CountVariable
+            )
+            [pscustomobject]@{ Id = $ServicePrincipalId; Backend = 'Graph' }
+        }
+        Export-ModuleMember -Function Get-MgUser, Get-EntraAuditSignInLog, Update-MgUser, New-MgUser, Remove-MgUser, Get-MgGroup, New-MgGroup, Remove-MgGroup, New-MgGroupMember, Remove-MgGroupMemberDirectoryObjectByRef, Get-MgAuditLogSignIn, Get-MgServicePrincipal
+    } | Import-Module
+
+    New-Module -Name FakeGraphConnect {
+        $script:connectSplat = $null
+        function Connect-MgGraph {
+            [CmdletBinding()]
+            param(
+                [Alias('UseDeviceAuthentication')]
+                [switch]$UseDeviceCode,
+                [string[]]$Scopes,
+                [string]$TenantId,
+                [string]$ClientId,
+                [string]$CertificateThumbprint,
+                [pscredential]$ClientSecretCredential,
+                [string]$Environment
+            )
+            # NOTE: deliberately NO -NoWelcome parameter (EN-1: auth-flow
+            # parameters that cannot bind must fail loud, not be skipped).
+            $script:connectSplat = $PSBoundParameters
+        }
+        function Connect-Entra {
+            [CmdletBinding()]
+            param(
+                [Alias('UseDeviceAuthentication')]
+                [switch]$UseDeviceCode,
+                [string[]]$Scopes,
+                [string]$TenantId,
+                [string]$ClientId,
+                [string]$CertificateThumbprint,
+                [string]$CertificateSubjectName,
+                [pscredential]$ClientSecretCredential,
+                [string]$Environment
+            )
+            $script:connectSplat = $PSBoundParameters
+        }
+        Export-ModuleMember -Function Connect-MgGraph, Connect-Entra
+    } | Import-Module
 }
 AfterAll {
     Remove-Module -Name IdEntity -Force -ErrorAction SilentlyContinue
@@ -37,8 +219,12 @@ Describe 'Get-IdEntityEntraBackend' {
 
     It 'prefers Microsoft.Graph when it is installed' {
         $backend = InModuleScope -ModuleName IdEntity {
-            Mock Get-Module { if ($ListAvailable) { 'Microsoft.Graph' } else { $null } } -ParameterFilter { $ListAvailable }
-            Mock Get-Module { $null } -ParameterFilter { -not $ListAvailable }
+            $script:reviewInstalled = @('Microsoft.Graph')
+            Mock Get-Module {
+                if (-not $ListAvailable) { return $null }
+                $pattern = if ($Name) { $Name } else { '*' }
+                @($script:reviewInstalled | Where-Object { $_ -like $pattern } | ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]'2.42.0' } })
+            }
             Get-IdEntityEntraBackend
         }
         $backend.ModuleName | Should -Be 'Microsoft.Graph'
@@ -47,16 +233,40 @@ Describe 'Get-IdEntityEntraBackend' {
 
     It 'falls back to Microsoft.Entra when Graph is absent' {
         $backend = InModuleScope -ModuleName IdEntity {
-            Mock Get-Module { if ($Name -eq 'Microsoft.Entra' -and $ListAvailable) { 'Microsoft.Entra' } else { $null } }
+            $script:reviewInstalled = @('Microsoft.Entra')
+            Mock Get-Module {
+                if (-not $ListAvailable) { return $null }
+                $pattern = if ($Name) { $Name } else { '*' }
+                @($script:reviewInstalled | Where-Object { $_ -like $pattern } | ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]'1.3.0' } })
+            }
             Get-IdEntityEntraBackend
         }
         $backend.ModuleName | Should -Be 'Microsoft.Entra'
         $backend.Type | Should -Be 'Entra'
     }
 
+    It 'treats a submodule-only install (Microsoft.Graph.Authentication) as available' {
+        $backend = InModuleScope -ModuleName IdEntity {
+            $script:reviewInstalled = @('Microsoft.Graph.Authentication', 'Microsoft.Graph.Users')
+            Mock Get-Module {
+                if (-not $ListAvailable) { return $null }
+                $pattern = if ($Name) { $Name } else { '*' }
+                @($script:reviewInstalled | Where-Object { $_ -like $pattern } | ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]'2.42.0' } })
+            }
+            Get-IdEntityEntraBackend
+        }
+        $backend.ModuleName | Should -Be 'Microsoft.Graph'
+        $backend.Type | Should -Be 'Graph'
+    }
+
     It 'honors -UseEntraModule when Microsoft.Entra is installed' {
         $backend = InModuleScope -ModuleName IdEntity {
-            Mock Get-Module { if ($Name -eq 'Microsoft.Entra') { 'Microsoft.Entra' } else { $null } }
+            $script:reviewInstalled = @('Microsoft.Entra')
+            Mock Get-Module {
+                if (-not $ListAvailable) { return $null }
+                $pattern = if ($Name) { $Name } else { '*' }
+                @($script:reviewInstalled | Where-Object { $_ -like $pattern } | ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]'1.3.0' } })
+            }
             Get-IdEntityEntraBackend -UseEntraModule
         }
         $backend.ModuleName | Should -Be 'Microsoft.Entra'
@@ -64,7 +274,12 @@ Describe 'Get-IdEntityEntraBackend' {
 
     It 'refuses -UseEntraModule when Microsoft.Entra is not installed' {
         { InModuleScope -ModuleName IdEntity {
-            Mock Get-Module { if ($Name -eq 'Microsoft.Graph') { 'Microsoft.Graph' } else { $null } }
+            $script:reviewInstalled = @('Microsoft.Graph')
+            Mock Get-Module {
+                if (-not $ListAvailable) { return $null }
+                $pattern = if ($Name) { $Name } else { '*' }
+                @($script:reviewInstalled | Where-Object { $_ -like $pattern } | ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]'2.42.0' } })
+            }
             $null = Get-IdEntityEntraBackend -UseEntraModule
         } } | Should -Throw -ErrorId 'IdEntityEntraBackendMissing'
     }
@@ -78,48 +293,40 @@ Describe 'Get-IdEntityEntraBackend' {
         $backend.ModuleName | Should -Be 'FakeGraph'
     }
 
-    It 'imports the backend module with -Import when not yet loaded' {
+    It 'imports the meta module with -Import when it is available' {
         $imported = InModuleScope -ModuleName IdEntity {
-            $script:IdEntityEntraBackend = @{ ModuleName = 'Microsoft.Graph'; Type = 'Graph'; Connected = $true }
-            Mock Get-Module { $null }
+            $script:IdEntityEntraBackend = @{ ModuleName = 'Microsoft.Graph'; ModulePrefix = 'Microsoft.Graph'; Type = 'Graph'; Connected = $true }
+            $script:reviewInstalled = @('Microsoft.Graph')
+            Mock Get-Module {
+                if (-not $ListAvailable) { return $null }
+                $pattern = if ($Name) { $Name } else { '*' }
+                @($script:reviewInstalled | Where-Object { $_ -like $pattern } | ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]'2.42.0' } })
+            }
             Mock Import-Module { $script:importedName = $Name }
             $null = Get-IdEntityEntraBackend -Import
             $script:importedName
         }
         $imported | Should -Be 'Microsoft.Graph'
     }
+
+    It 'imports the Authentication submodule with -Import when only submodules are installed' {
+        $imported = InModuleScope -ModuleName IdEntity {
+            $script:IdEntityEntraBackend = @{ ModuleName = 'Microsoft.Graph'; ModulePrefix = 'Microsoft.Graph'; Type = 'Graph'; Connected = $true }
+            $script:reviewInstalled = @('Microsoft.Graph.Authentication', 'Microsoft.Graph.Users')
+            Mock Get-Module {
+                if (-not $ListAvailable) { return $null }
+                $pattern = if ($Name) { $Name } else { '*' }
+                @($script:reviewInstalled | Where-Object { $_ -like $pattern } | ForEach-Object { [pscustomobject]@{ Name = $_; Version = [version]'2.42.0' } })
+            }
+            Mock Import-Module { $script:importedName = $Name }
+            $null = Get-IdEntityEntraBackend -Import
+            $script:importedName
+        }
+        $imported | Should -Be 'Microsoft.Graph.Authentication'
+    }
 }
 
 Describe 'Invoke-IdEntityEntraCommand' {
-    BeforeAll {
-        # A dynamic module that stands in for a loaded Graph backend.
-        # NOTE: fake functions must NOT collide with IdEntity's own exported
-        # names (a dynamic-module export shadows the module's export and
-        # poisons resolution even after Remove-Module) - hence the translation
-        # test uses Get-MgAuditLogSignIn -> Get-EntraAuditLogSignIn, which
-        # IdEntity never exports.
-        New-Module -Name FakeGraph {
-            $script:seenSplat = $null
-            $script:fakeBehavior = 'ok'
-            function Get-MgUser {
-                [CmdletBinding()]
-                param($UserId)
-                $script:seenSplat = $PSBoundParameters
-                if ($script:fakeBehavior -eq 'throw') { throw 'Graph said no' }
-                [pscustomobject]@{ Id = $UserId; Backend = 'Graph' }
-            }
-            function Get-EntraAuditLogSignIn {
-                [CmdletBinding()]
-                param($Top)
-                $script:seenSplat = $PSBoundParameters
-                [pscustomobject]@{ Top = $Top; Backend = 'Entra' }
-            }
-            Export-ModuleMember -Function Get-MgUser, Get-EntraAuditLogSignIn
-        } | Import-Module
-    }
-    AfterAll {
-        Remove-Module -Name FakeGraph -Force -ErrorAction SilentlyContinue
-    }
     BeforeEach {
         InModuleScope -ModuleName IdEntity {
             $script:IdEntityEntraBackend = @{ ModuleName = 'FakeGraph'; Type = 'Graph'; Connected = $true }
@@ -162,38 +369,20 @@ Describe 'Invoke-IdEntityEntraCommand' {
 }
 
 Describe 'Connect-IdEntityEntra' {
-    BeforeAll {
-        New-Module -Name FakeGraphConnect {
-            $script:connectSplat = $null
-            function Connect-MgGraph {
-                [CmdletBinding()]
-                param($Scopes, $UseDeviceAuthentication, $TenantId, $ClientId, $CertificateThumbprint, $ClientSecretCredential, $Environment)
-                # NOTE: deliberately NO -NoWelcome parameter (tests adaptation).
-                $script:connectSplat = $PSBoundParameters
-            }
-            function Connect-Entra {
-                [CmdletBinding()]
-                param($Scopes, $TenantId, $ClientId, $CertificateThumbprint)
-                $script:connectSplat = $PSBoundParameters
-            }
-            Export-ModuleMember -Function Connect-MgGraph, Connect-Entra
-        } | Import-Module
-    }
-    AfterAll {
-        Remove-Module -Name FakeGraphConnect -Force -ErrorAction SilentlyContinue
-    }
     BeforeEach {
         InModuleScope -ModuleName IdEntity {
             $script:IdEntityEntraBackend = $null
             Mock Get-IdEntityEntraBackend { @{ ModuleName = 'FakeGraphConnect'; Type = 'Graph'; Connected = $false } }
         }
+        & (Get-Module FakeGraphConnect) { $script:connectSplat = $null }
     }
 
     It 'connects with delegated scopes and the device-code switch mapped' {
         Connect-IdEntityEntra -Scopes 'User.Read.All' -UseDeviceCode
         $splat = & (Get-Module FakeGraphConnect) { $script:connectSplat }
         $splat['Scopes'] | Should -Be @('User.Read.All')
-        $splat['UseDeviceAuthentication'] | Should -BeTrue
+        $splat['UseDeviceCode'] | Should -BeTrue
+        $splat.Keys | Should -Not -Contain 'UseDeviceAuthentication'
         $backend = InModuleScope -ModuleName IdEntity { $script:IdEntityEntraBackend }
         $backend.Connected | Should -BeTrue
     }
@@ -206,11 +395,19 @@ Describe 'Connect-IdEntityEntra' {
         $splat['CertificateThumbprint'] | Should -Be 'abc123'
     }
 
-    It 'adapts the splat: parameters the SDK does not accept are skipped' {
-        Connect-IdEntityEntra -Scopes 'User.Read.All' -NoWelcome
+    It 'fails loud when an auth-flow parameter (-NoWelcome) is not accepted by the SDK' {
+        $errorRecord = $null
+        try {
+            Connect-IdEntityEntra -Scopes 'User.Read.All' -NoWelcome
+        }
+        catch {
+            $errorRecord = $_
+        }
+        $errorRecord | Should -Not -BeNullOrEmpty
+        $errorRecord.FullyQualifiedErrorId | Should -Be 'IdEntityEntraParameterUnsupported'
+        [string]$errorRecord.TargetObject | Should -Be 'NoWelcome'
         $splat = & (Get-Module FakeGraphConnect) { $script:connectSplat }
-        $splat.Keys | Should -Not -Contain 'NoWelcome'   # fake has no -NoWelcome
-        $splat.Keys | Should -Contain 'Scopes'
+        $splat | Should -BeNullOrEmpty
     }
 
     It 'converts -ClientSecret into the SDK ClientSecretCredential' {
@@ -308,10 +505,12 @@ Describe 'Entra CRUD cmdlets (mocked seam)' {
         $calls[1].Parameters['DirectoryObjectId'] | Should -Be 'b@x'
     }
 
-    It 'Remove-EntraGroupMember maps to Remove-MgGroupMember' {
+    It 'Remove-EntraGroupMember maps to Remove-MgGroupMemberDirectoryObjectByRef' {
         Remove-EntraGroupMember -Identity 'Lab Users' -Members 'a@x' -Confirm:$false
         $call = (InModuleScope -ModuleName IdEntity { $script:entraCalls })[0]
-        $call.Command | Should -Be 'Remove-MgGroupMember'
+        $call.Command | Should -Be 'Remove-MgGroupMemberDirectoryObjectByRef'
+        $call.Parameters['GroupId'] | Should -Be 'Lab Users'
+        $call.Parameters['DirectoryObjectId'] | Should -Be 'a@x'
     }
 
     It 'Get-EntraServicePrincipal by identity maps to Get-MgServicePrincipal' {
@@ -405,5 +604,92 @@ Describe 'Get-AdHybridUser' {
         $result.Entra | Should -BeNullOrEmpty
         $result.MatchedOn | Should -Be 'None'
         $result.OnPremises.SamAccountName | Should -Be 'jdoe'
+    }
+}
+
+Describe 'Fake module conformance with the real SDK' {
+    BeforeAll {
+        $script:conformanceModules = [System.Collections.Generic.List[string]]::new()
+        foreach ($moduleName in @(
+                'Microsoft.Graph.Users',
+                'Microsoft.Graph.Authentication',
+                'Microsoft.Graph.Groups',
+                'Microsoft.Graph.Reports',
+                'Microsoft.Graph.Applications',
+                'Microsoft.Entra.Reports',
+                'Microsoft.Entra.Authentication')) {
+            if (Get-Module -ListAvailable -Name $moduleName) {
+                $null = Import-Module -Name $moduleName -Force -ErrorAction SilentlyContinue
+                $script:conformanceModules.Add($moduleName)
+            }
+        }
+    }
+    AfterAll {
+        foreach ($moduleName in $script:conformanceModules) {
+            Remove-Module -Name $moduleName -Force -ErrorAction SilentlyContinue
+        }
+    }
+
+    It '<FakeModule>.<FakeFunction> declares only parameters the real <RealCommand> has, and covers the ones IdEntity passes' -ForEach @(
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Get-MgUser'; RealCommand = 'Get-MgUser'; RealModule = 'Microsoft.Graph.Users'; Prefix = 'Microsoft.Graph'; Required = @('UserId', 'Filter', 'Search', 'Top', 'ConsistencyLevel', 'All', 'Property') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Get-EntraAuditSignInLog'; RealCommand = 'Get-EntraAuditSignInLog'; RealModule = 'Microsoft.Entra.Reports'; Prefix = 'Microsoft.Entra'; Required = @('Top', 'All', 'Filter') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Update-MgUser'; RealCommand = 'Update-MgUser'; RealModule = 'Microsoft.Graph.Users'; Prefix = 'Microsoft.Graph'; Required = @('UserId', 'AccountEnabled', 'DisplayName', 'JobTitle', 'Department', 'City', 'State', 'PostalCode', 'MobilePhone', 'StreetAddress', 'GivenName', 'Surname', 'PasswordProfile') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'New-MgUser'; RealCommand = 'New-MgUser'; RealModule = 'Microsoft.Graph.Users'; Prefix = 'Microsoft.Graph'; Required = @('AccountEnabled', 'DisplayName', 'UserPrincipalName', 'MailNickname', 'PasswordProfile') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Remove-MgUser'; RealCommand = 'Remove-MgUser'; RealModule = 'Microsoft.Graph.Users'; Prefix = 'Microsoft.Graph'; Required = @('UserId') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Get-MgGroup'; RealCommand = 'Get-MgGroup'; RealModule = 'Microsoft.Graph.Groups'; Prefix = 'Microsoft.Graph'; Required = @('GroupId', 'Filter', 'Search', 'Top', 'All', 'ConsistencyLevel', 'Property') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'New-MgGroup'; RealCommand = 'New-MgGroup'; RealModule = 'Microsoft.Graph.Groups'; Prefix = 'Microsoft.Graph'; Required = @('DisplayName', 'MailNickname', 'GroupTypes') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Remove-MgGroup'; RealCommand = 'Remove-MgGroup'; RealModule = 'Microsoft.Graph.Groups'; Prefix = 'Microsoft.Graph'; Required = @('GroupId') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'New-MgGroupMember'; RealCommand = 'New-MgGroupMember'; RealModule = 'Microsoft.Graph.Groups'; Prefix = 'Microsoft.Graph'; Required = @('GroupId', 'DirectoryObjectId') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Remove-MgGroupMemberDirectoryObjectByRef'; RealCommand = 'Remove-MgGroupMemberDirectoryObjectByRef'; RealModule = 'Microsoft.Graph.Groups'; Prefix = 'Microsoft.Graph'; Required = @('GroupId', 'DirectoryObjectId') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Get-MgAuditLogSignIn'; RealCommand = 'Get-MgAuditLogSignIn'; RealModule = 'Microsoft.Graph.Reports'; Prefix = 'Microsoft.Graph'; Required = @('Filter', 'Top', 'All', 'SignInId') }
+        @{ FakeModule = 'FakeGraph'; FakeFunction = 'Get-MgServicePrincipal'; RealCommand = 'Get-MgServicePrincipal'; RealModule = 'Microsoft.Graph.Applications'; Prefix = 'Microsoft.Graph'; Required = @('ServicePrincipalId', 'Filter', 'Search', 'Top', 'All', 'ConsistencyLevel', 'Property') }
+        @{ FakeModule = 'FakeGraphConnect'; FakeFunction = 'Connect-MgGraph'; RealCommand = 'Connect-MgGraph'; RealModule = 'Microsoft.Graph.Authentication'; Prefix = 'Microsoft.Graph'; Required = @('UseDeviceCode', 'Scopes', 'TenantId', 'ClientId', 'CertificateThumbprint', 'ClientSecretCredential', 'Environment') }
+        @{ FakeModule = 'FakeGraphConnect'; FakeFunction = 'Connect-Entra'; RealCommand = 'Connect-Entra'; RealModule = 'Microsoft.Entra.Authentication'; Prefix = 'Microsoft.Entra'; Required = @('UseDeviceCode', 'Scopes', 'TenantId', 'ClientId', 'CertificateThumbprint', 'ClientSecretCredential', 'Environment') }
+    ) {
+        $case = $_
+        if (-not (Get-Module -ListAvailable -Name $case.RealModule)) {
+            Set-ItResult -Skipped -Because "$($case.RealModule) is not installed, so real-SDK conformance cannot be checked."
+            return
+        }
+        $prefix = $case.Prefix
+        $realName = $case.RealCommand
+        $real = @(Get-Command -Module ($prefix + '.*') -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -eq $realName } | Select-Object -First 1)
+        if (@($real).Count -eq 0 -or -not $real[0]) {
+            Set-ItResult -Skipped -Because "$realName is not available in a $prefix* module."
+            return
+        }
+        $realCommand = $real[0]
+        $fakeModule = Get-Module -Name $case.FakeModule
+        $fakeCommand = $fakeModule.ExportedCommands[$case.FakeFunction]
+        $fakeCommand | Should -Not -BeNullOrEmpty
+        $common = @([System.Management.Automation.PSCmdlet]::CommonParameters + [System.Management.Automation.PSCmdlet]::OptionalCommonParameters)
+        $fakeParameterNames = @($fakeCommand.Parameters.Keys | Where-Object { $_ -notin $common })
+        $realParameterNames = @()
+        if ($realCommand.Parameters -is [System.Collections.IDictionary]) {
+            $realParameterNames = @($realCommand.Parameters.Keys)
+        }
+        if ($realParameterNames.Count -eq 0) {
+            # Connect-Entra exposes no parameter metadata in a fresh process;
+            # validate the fake's declared names against the definition text.
+            $definition = [string]$realCommand.Definition
+            foreach ($name in $fakeParameterNames) {
+                [bool]($definition -match ('\$' + [regex]::Escape($name) + '\b')) | Should -BeTrue -Because "$($case.FakeModule).$($case.FakeFunction) declares -$name and $realName.Definition must contain it"
+            }
+        }
+        else {
+            $accepted = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+            foreach ($key in $realParameterNames) { [void]$accepted.Add([string]$key) }
+            foreach ($metadata in @($realCommand.Parameters.Values)) {
+                foreach ($alias in @($metadata.Aliases)) { [void]$accepted.Add([string]$alias) }
+            }
+            foreach ($name in $fakeParameterNames) {
+                $accepted.Contains([string]$name) | Should -BeTrue -Because "$($case.FakeModule).$($case.FakeFunction) declares -$name which must exist (by name or alias) on the real $realName"
+            }
+        }
+        foreach ($name in @($case.Required)) {
+            $present = @($fakeParameterNames | Where-Object { $_ -ieq $name }).Count -gt 0
+            $present | Should -BeTrue -Because "$($case.FakeModule).$($case.FakeFunction) must declare -$name (a parameter the code under test passes)"
+        }
     }
 }

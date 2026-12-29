@@ -71,3 +71,13 @@ The AD half of IdEntity never *requires* Kerberos — LDAPS + simple bind is
 always available. Kerberos adds SSO (no password prompt) and a
 self-sealing channel that satisfies the password-operation confidentiality
 requirement without TLS.
+
+## Certificate validation on macOS
+
+A custom directory CA cannot be supplied through the LDAP certificate
+callback on macOS: .NET cannot set `VerifyServerCertificate` before the
+connection exists. On Windows `-SessionOption @{ CertificateAuthorityPath =
+... }` installs `New-IdEntityCertificateValidator`'s callback, which checks
+the chain against the CA file and the server hostname (SAN DNS/IP, wildcard,
+CN fallback; fail-closed). On macOS/Linux trust the CA in the system trust
+store instead (see docs/AUTH-MATRIX.md note C).

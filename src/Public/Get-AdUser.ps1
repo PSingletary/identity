@@ -18,6 +18,11 @@ function Get-AdUser {
 
     Requires an active Connect-AdDirectory session (-Session to pick one).
 
+    -Filter and -LdapFilter searches are always restricted to user objects:
+    (&(objectCategory=person)(objectClass=user)) is ANDed into the filter, so
+    computer accounts (whose objectClass chain includes user) are never
+    returned. -Identity lookups keep the plain name/DN/GUID/SID filter shape.
+
 .PARAMETER Identity
     The AD object this command acts on: a group for the group cmdlets, the
     account for the user/computer cmdlets. Accepts a Distinguished Name,
@@ -26,7 +31,8 @@ function Get-AdUser {
 .PARAMETER Filter
     RSAT-style PowerShell filter string, for example {(Enabled -eq $true)
     -and (DisplayName -like 'Lab*')}. Translated to an LDAP filter before
-    being sent to the server.
+    being sent to the server. Searches are restricted to user objects:
+    (&(objectCategory=person)(objectClass=user)) is ANDed into the filter.
 .PARAMETER LdapFilter
     Native LDAP filter used as-is against the directory, for example
     '(objectCategory=person)'.
@@ -38,7 +44,9 @@ function Get-AdUser {
 .PARAMETER SearchScope
     How deep to search from SearchBase: Base, OneLevel, or Subtree.
 .PARAMETER ResultSetSize
-    Maximum number of objects to return (0 = unlimited).
+    Maximum number of objects to return (0 = unlimited). When more objects
+    match than this limit, the search stops at the limit and a warning is
+    written.
 .PARAMETER Session
     The IdEntity AD session to run against. Omit to use the current default
     session (see Connect-AdDirectory).
@@ -63,7 +71,7 @@ function Get-AdUser {
         [object]$Session
     )
     process {
-        Get-IdEntityAdObject -ObjectType 'IdEntity.AdUser' -ObjectClassFilter 'user' -NameAttribute 'sAMAccountName' `
+        Get-IdEntityAdObject -ObjectType 'IdEntity.AdUser' -ObjectClassFilter 'user' -ObjectCategoryFilter 'person' -NameAttribute 'sAMAccountName' `
             -DefaultProperties @('DistinguishedName', 'Enabled', 'GivenName', 'Name', 'ObjectClass', 'ObjectGUID', 'SamAccountName', 'ObjectSID', 'Surname', 'UserPrincipalName') `
             -MandatoryAttributes @('userAccountControl') `
             -Identity $Identity -Filter $Filter -LdapFilter $LdapFilter -Properties $Properties `

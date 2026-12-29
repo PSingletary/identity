@@ -8,8 +8,10 @@ function Invoke-IdEntityLdapSearch {
 
 .DESCRIPTION
     - Attributes: pass $null for all attributes, or a list.
-    - SizeLimit: 0 = unlimited; otherwise the search stops after that many
-      entries (local enforcement + server SizeLimit).
+    - SizeLimit: 0 = unlimited; otherwise the search stops locally after that
+      many entries and writes a single warning when more results exist. The
+      request's server SizeLimit is never set (a client-side cap truncates
+      instead of letting the server fail the search with sizeLimitExceeded).
     - Servers that ignore the paging control are handled gracefully (single
       page).
 
@@ -37,9 +39,6 @@ function Invoke-IdEntityLdapSearch {
     process {
         $request = [System.DirectoryServices.Protocols.SearchRequest]::new(
             $Base, $Filter, [System.DirectoryServices.Protocols.SearchScope]::$Scope, $Attributes)
-        if ($SizeLimit -gt 0) {
-            $request.SizeLimit = $SizeLimit
-        }
         $pageControl = [System.DirectoryServices.Protocols.PageResultRequestControl]::new($PageSize)
         [void]$request.Controls.Add($pageControl)
 
@@ -49,10 +48,18 @@ function Invoke-IdEntityLdapSearch {
             $response = Invoke-IdEntityLdapRequest -Session $Session -Request $request
             $pages++
             $entries = @($response.Entries)
-            foreach ($entry in $entries) {
-                Write-Output $entry
+            for ($index = 0; $index -lt $entries.Count; $index++) {
+                Write-Output $entries[$index]
                 $emitted++
                 if ($SizeLimit -gt 0 -and $emitted -ge $SizeLimit) {
+                    $pageResponse = $response.Controls | Where-Object { $null -ne $_.PSObject.Properties['Cookie'] } | Select-Object -First 1
+                    $hasMore = ($index + 1) -lt $entries.Count
+                    if (-not $hasMore -and $pageResponse) {
+                        $hasMore = @($pageResponse.Cookie).Count -gt 0
+                    }
+                    if ($hasMore) {
+                        Write-Warning ("The search returned more than {0} matching object(s); results are truncated at -ResultSetSize {0}. Raise -ResultSetSize or narrow the filter." -f $SizeLimit)
+                    }
                     return
                 }
             }

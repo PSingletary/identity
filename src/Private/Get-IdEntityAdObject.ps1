@@ -20,6 +20,8 @@ function Get-IdEntityAdObject {
         [Parameter(Mandatory)]
         [AllowEmptyString()]
         [string]$ObjectClassFilter,    # 'user', 'group', ... ('' = any)
+        [AllowEmptyString()]
+        [string]$ObjectCategoryFilter = '',  # 'person', 'group', ... ('' = any)
         [Parameter(Mandatory)]
         [string]$NameAttribute,       # sAMAccountName or name
         [Parameter(Mandatory)]
@@ -69,8 +71,18 @@ function Get-IdEntityAdObject {
         else {
             $ldapFilter = $LdapFilter
         }
+        $classClauses = ''
         if ($ObjectClassFilter) {
-            $ldapFilter = '(&(objectClass={0}){1})' -f $ObjectClassFilter, $ldapFilter
+            $classClauses += '(objectClass={0})' -f $ObjectClassFilter
+        }
+        if ($ObjectCategoryFilter -and -not $Identity) {
+            # Identity lookups keep their existing filter shape; identity
+            # resolution is handled separately by Get-IdEntityAdObjectDn.
+            $escapedCategory = ConvertTo-IdEntityLdapEscapedString -Value $ObjectCategoryFilter
+            $classClauses += '(objectCategory={0})' -f $escapedCategory
+        }
+        if ($classClauses) {
+            $ldapFilter = '(&{0}{1})' -f $classClauses, $ldapFilter
         }
 
         # ---- resolve the attribute list -------------------------------

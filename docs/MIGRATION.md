@@ -36,7 +36,9 @@
 | `Search-ADAccount` | not implemented | use `Search-AdDirectory -LdapFilter` with a UAC bitwise filter, or `Get-AdUser -Filter 'Enabled -eq $false'` |
 | RSAT `-WhatIf` / `-Confirm` | identical | on every write cmdlet |
 
-## AzureAD module (retired April 2025) → IdEntity Entra cmdlets
+## AzureAD module (end of functioning 2025-03-30) → IdEntity Entra cmdlets
+
+Microsoft's AzureAD overview gives 2025-03-30 as the end of functioning (the retirement blog was not fetched; re-verify dates against it if it matters). The IdEntity names below are IdEntity's own cmdlets — they are not Microsoft cmdlet names.
 
 | AzureAD cmdlet | IdEntity cmdlet |
 |---|---|
@@ -45,7 +47,7 @@
 | `New-AzureADUser` | `New-EntraUser` |
 | `Set-AzureADUser` | `Set-EntraUser` |
 | `Remove-AzureADUser` | `Remove-EntraUser` |
-| `Set-AzureADUserPassword` | `Set-EntraUserPassword` |
+| `Set-AzureADUserPassword` | `Set-EntraUserPassword` (IdEntity cmdlet; wraps `Update-MgUser -PasswordProfile`. Microsoft's AzureAD/MSOnline cmdlet map maps `Set-AzureADUserPassword` → `Update-MgUser`.) |
 | `Get-AzureADGroup` | `Get-EntraGroup` |
 | `New-AzureADGroup` | `New-EntraGroup` |
 | `Remove-AzureADGroup` | `Remove-EntraGroup` |
@@ -53,14 +55,18 @@
 | `Remove-AzureADGroupMember` | `Remove-EntraGroupMember` |
 | `Get-AzureADServicePrincipal` | `Get-EntraServicePrincipal` |
 
-## MSOnline module (retired July 2025) → IdEntity Entra cmdlets
+## MSOnline module (retiring) → IdEntity Entra cmdlets
+
+MSOnline is deprecated with AzureAD (deprecated 2024-03-30; the current
+retirement date is announced in Microsoft's retirement blog, which was not
+fetched for this doc).
 
 | MSOnline cmdlet | IdEntity cmdlet |
 |---|---|
 | `Connect-MsolService` | `Connect-IdEntityEntra` |
 | `Get-MsolUser` | `Get-EntraUser` |
 | `Set-MsolUser` | `Set-EntraUser` |
-| `Set-MsolUserPassword` | `Set-EntraUserPassword` |
+| `Set-MsolUserPassword` | `Set-EntraUserPassword` (IdEntity cmdlet; wraps `Update-MgUser -PasswordProfile`) |
 | `Get-MsolGroup` / `New-MsolGroup` | `Get-EntraGroup` / `New-EntraGroup` |
 | `Get-MsolCompanyInformation` | `Get-MgOrganization` (via the Graph SDK) |
 
@@ -73,5 +79,8 @@ Get-AdHybridUser -Identity jdoe                      # both objects side by side
 ```
 
 `Get-AdHybridUser` matches on `onPremisesSecurityIdentifier` (the synced
-objectSid) first, then `userPrincipalName` — built for migration inventories
-and audits.
+objectSid) first, then `userPrincipalName` — a module heuristic built for
+migration inventories and audits. Microsoft's documented hard-match key is
+`onPremisesImmutableId` (the Base64 of `sourceAnchor`); UPN is a soft match
+there. The interpolated SID/UPN values are escaped for the OData string
+literal (apostrophes doubled).

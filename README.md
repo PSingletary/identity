@@ -15,7 +15,9 @@ Linux, and Windows.
   create/update/delete for Entra ID users and groups through Microsoft Graph.
 - **Entra is optional.** The AD half works fully without
   `Microsoft.Graph` / `Microsoft.Entra` installed; the Entra cmdlets detect
-  their absence and offer to install.
+  their absence and offer to install. Submodule-only installs (for example
+  `Microsoft.Graph.Authentication`, `.Users`, `.Groups`, ...) count as
+  installed — there is no need for the meta-module.
 
 Status: **0.1.0** — complete AD CRUD + Entra layer; see
 [CHANGELOG.md](CHANGELOG.md).
@@ -26,7 +28,10 @@ Status: **0.1.0** — complete AD CRUD + Entra layer; see
 - On-prem AD: reachability to a domain controller (LDAPS 636 recommended)
   and either a domain credential (simple bind over TLS) or a Kerberos ticket
 - Entra ID: `Microsoft.Graph` (primary) or `Microsoft.Entra` (alternative) —
-  auto-detected with an install offer, and only needed for the Entra half
+  auto-detected with an install offer, and only needed for the Entra half.
+  Both work with submodule-only installs (`Microsoft.Graph.*` /
+  `Microsoft.Entra.*`); the meta-module is optional. The Entra backend is
+  selected with `-UseEntraModule`.
 
 ## Install
 
@@ -70,7 +75,10 @@ Set-AdAccountPassword -Identity jdoe -New (Read-Host -AsSecureString)
 
 Custom CA on macOS/Linux must live in the **system trust store** (.NET does
 not allow a pre-connect certificate callback on Unix — see
-docs/AUTH-MATRIX.md note C):
+docs/AUTH-MATRIX.md note C). On Windows, `-SessionOption
+@{ CertificateAuthorityPath = 'ca.pem' }` validates the server certificate's
+chain against that CA file (PEM or DER) and the server hostname (SAN DNS/IP,
+wildcard, CN fallback; fail-closed):
 
 ```bash
 sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ca.pem
@@ -101,7 +109,12 @@ Get-EntraUser -Identity jdoe@corp.example.com
 ```
 
 `-UseDeviceCode` for the device-code flow; `-UseEntraModule` switches the
-backend to the `Microsoft.Entra` module instead of the Graph SDK.
+backend to the `Microsoft.Entra` module instead of the Graph SDK (either
+backend works from its submodules alone). Device code sends the backend's
+`UseDeviceCode` parameter and requires a backend that accepts it (or one of
+its aliases); if the loaded SDK does not, the call fails with
+`IdEntityEntraParameterUnsupported` instead of quietly dropping the switch.
+App-only certificate and client-secret flows are unchanged.
 
 ### (f) Entra app-only with certificate
 
@@ -135,11 +148,12 @@ Get-AdHybridUser -Identity jdoe   # on-prem + Entra objects side by side
 
 ```
 src/            Module source (IdEntity.psd1 / IdEntity.psm1 / Public / Private)
-tests/          Pester 5 tests (Unit/ = domain-free, Integration/ = gated)
-docs/           AUTH-MATRIX.md, MIGRATION.md, COMPARISON.md, setup guides
+tests/          Pester 5 tests (Unit/ = domain-free, Integration/ = gated, Fakes/ = shared fakes)
+docs/           AUTH-MATRIX.md, MIGRATION.md, COMPARISON.md, VALIDATION.md, setup guides
 examples/       Recipes for common admin tasks
 build.ps1       Composes the shippable single-file module into output/
-.github/        CI workflows (pwsh matrix: macOS, Ubuntu, Windows)
+.github/        CI workflows (pwsh matrix: macOS, Ubuntu, Windows; sdk-contract; integration-samba)
+AGENTS.md       Ground rules for agents/humans adding or changing cmdlets
 ```
 
 ## Development

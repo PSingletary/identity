@@ -10,6 +10,10 @@ function Get-AdGroup {
     Name, GroupCategory, GroupScope, ObjectClass, ObjectGUID, SamAccountName,
     ObjectSID (GroupCategory/GroupScope are computed from groupType).
 
+    -Filter and -LdapFilter searches are always restricted to group objects:
+    (objectCategory=group) is ANDed into the filter. -Identity lookups keep
+    the plain name/DN/GUID/SID filter shape.
+
 .PARAMETER Identity
     The AD object this command acts on: a group for the group cmdlets, the
     account for the user/computer cmdlets. Accepts a Distinguished Name,
@@ -30,7 +34,9 @@ function Get-AdGroup {
 .PARAMETER SearchScope
     How deep to search from SearchBase: Base, OneLevel, or Subtree.
 .PARAMETER ResultSetSize
-    Maximum number of objects to return (0 = unlimited).
+    Maximum number of objects to return (0 = unlimited). When more objects
+    match than this limit, the search stops at the limit and a warning is
+    written.
 .PARAMETER Session
     The IdEntity AD session to run against. Omit to use the current default
     session (see Connect-AdDirectory).
@@ -55,7 +61,7 @@ function Get-AdGroup {
         [object]$Session
     )
     process {
-        Get-IdEntityAdObject -ObjectType 'IdEntity.AdGroup' -ObjectClassFilter 'group' -NameAttribute 'sAMAccountName' `
+        Get-IdEntityAdObject -ObjectType 'IdEntity.AdGroup' -ObjectClassFilter 'group' -ObjectCategoryFilter 'group' -NameAttribute 'sAMAccountName' `
             -DefaultProperties @('DistinguishedName', 'GroupCategory', 'GroupScope', 'Name', 'ObjectClass', 'ObjectGUID', 'SamAccountName', 'ObjectSID') `
             -MandatoryAttributes @('groupType') `
             -Identity $Identity -Filter $Filter -LdapFilter $LdapFilter -Properties $Properties `

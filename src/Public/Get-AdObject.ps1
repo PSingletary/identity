@@ -10,6 +10,10 @@ function Get-AdObject {
     distinguished name, GUID, or SID; without an object-class restriction the
     output type is IdEntity.AdObject with all fetched attributes decoded.
 
+    No object-class restriction is ANDed into the filter (unlike
+    Get-AdUser/Get-AdGroup/Get-AdComputer/Get-AdOrganizationalUnit), so
+    -Filter and -LdapFilter searches match any object class.
+
 .PARAMETER Identity
     The AD object this command acts on: a group for the group cmdlets, the
     account for the user/computer cmdlets. Accepts a Distinguished Name,
@@ -30,7 +34,9 @@ function Get-AdObject {
 .PARAMETER SearchScope
     How deep to search from SearchBase: Base, OneLevel, or Subtree.
 .PARAMETER ResultSetSize
-    Maximum number of objects to return (0 = unlimited).
+    Maximum number of objects to return (0 = unlimited). When more objects
+    match than this limit, the search stops at the limit and a warning is
+    written.
 .PARAMETER Session
     The IdEntity AD session to run against. Omit to use the current default
     session (see Connect-AdDirectory).

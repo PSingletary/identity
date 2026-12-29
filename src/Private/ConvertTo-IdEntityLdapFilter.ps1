@@ -22,8 +22,10 @@ function ConvertTo-IdEntityLdapFilter {
     - Enabled / PasswordNeverExpires / etc. expand to bitwise userAccountControl
       tests using the LDAP_MATCHING_RULE_BIT_AND rule (1.2.840.113556.1.4.803).
     - LockedOut maps to lockoutTime (>= 1 locked, = 0 unlocked).
-    - -gt/-lt are approximated with LDAP >=/<= (RFC 4511 defines no strict
-      greater/less operators).
+    - -gt/-lt are expressed as an inclusive bound plus an inequality exclusion
+      (RFC 4511 defines no strict greater/less operators), so the boundary
+      value is excluded: -gt -> (&(attr>=v)(!(attr=v))), -lt ->
+      (&(attr<=v)(!(attr=v))). -ge/-le stay (attr>=v)/(attr<=v).
     - Date values for timestamp properties (LastLogonDate, PasswordLastSet,
       AccountExpirationDate, ...) are converted to FILETIME integers.
     - String values are escaped per RFC 4515; for -like, * stays a wildcard

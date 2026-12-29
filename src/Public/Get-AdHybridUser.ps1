@@ -18,6 +18,11 @@ function Get-AdHybridUser {
     When the Entra side is unavailable (not connected), the AD half is
     still returned with a warning and Entra = $null.
 
+    The SID -> UPN order is the module's heuristic. Microsoft's documented
+    hard-match key for Entra Connect is onPremisesImmutableId (the Base64 of
+    sourceAnchor); UPN is a soft match there. The interpolated SID and UPN
+    values are escaped for the OData string literal (apostrophes doubled).
+
 .PARAMETER Identity
     The AD account (Distinguished Name, GUID, SID, or sAMAccountName). Its
     SID is matched against the Entra onPremisesSecurityIdentifier, falling
@@ -48,11 +53,13 @@ function Get-AdHybridUser {
         $matchedOn = 'None'
         $sid = if ($onPremises.PSObject.Properties['objectSid']) { [string]$onPremises.objectSid } else { $null }
         $upn = if ($onPremises.PSObject.Properties['userPrincipalName']) { [string]$onPremises.userPrincipalName } else { $null }
+        $escapedSid = if ($sid) { ConvertTo-IdEntityODataEscapedString -Value $sid } else { $null }
+        $escapedUpn = if ($upn) { ConvertTo-IdEntityODataEscapedString -Value $upn } else { $null }
 
         try {
             if ($sid) {
                 $entraUser = @(Invoke-IdEntityEntraCommand -Command 'Get-MgUser' -Parameters @{
-                    Filter = "onPremisesSecurityIdentifier eq '$sid'"
+                    Filter = "onPremisesSecurityIdentifier eq '$escapedSid'"
                     All    = $true
                 })
                 if (@($entraUser).Count -gt 0) {
@@ -63,7 +70,7 @@ function Get-AdHybridUser {
             }
             if (-not $entraUser -and $upn) {
                 $entraUser = @(Invoke-IdEntityEntraCommand -Command 'Get-MgUser' -Parameters @{
-                    Filter = "userPrincipalName eq '$upn'"
+                    Filter = "userPrincipalName eq '$escapedUpn'"
                     All    = $true
                 })
                 if (@($entraUser).Count -gt 0) {

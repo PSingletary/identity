@@ -10,6 +10,10 @@ function Get-AdOrganizationalUnit {
     the OU name, distinguished name, or GUID. Defaults: DistinguishedName,
     Name, ObjectClass, ObjectGUID, Description, ManagedBy.
 
+    -Filter and -LdapFilter searches are always restricted to organizational
+    unit objects: (objectCategory=organizationalUnit) is ANDed into the
+    filter. -Identity lookups keep the plain name/DN/GUID filter shape.
+
 .PARAMETER Identity
     The AD object this command acts on: a group for the group cmdlets, the
     account for the user/computer cmdlets. Accepts a Distinguished Name,
@@ -30,7 +34,9 @@ function Get-AdOrganizationalUnit {
 .PARAMETER SearchScope
     How deep to search from SearchBase: Base, OneLevel, or Subtree.
 .PARAMETER ResultSetSize
-    Maximum number of objects to return (0 = unlimited).
+    Maximum number of objects to return (0 = unlimited). When more objects
+    match than this limit, the search stops at the limit and a warning is
+    written.
 .PARAMETER Session
     The IdEntity AD session to run against. Omit to use the current default
     session (see Connect-AdDirectory).
@@ -52,7 +58,7 @@ function Get-AdOrganizationalUnit {
         [object]$Session
     )
     process {
-        Get-IdEntityAdObject -ObjectType 'IdEntity.AdOrganizationalUnit' -ObjectClassFilter 'organizationalUnit' -NameAttribute 'name' `
+        Get-IdEntityAdObject -ObjectType 'IdEntity.AdOrganizationalUnit' -ObjectClassFilter 'organizationalUnit' -ObjectCategoryFilter 'organizationalUnit' -NameAttribute 'name' `
             -DefaultProperties @('DistinguishedName', 'Name', 'ObjectClass', 'ObjectGUID', 'Description', 'ManagedBy') `
             -MandatoryAttributes @() `
             -Identity $Identity -Filter $Filter -LdapFilter $LdapFilter -Properties $Properties `

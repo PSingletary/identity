@@ -9,14 +9,21 @@ function Invoke-IdEntityEntraCommand {
 
 .DESCRIPTION
     - $Command is the MICROSOFT GRAPH SDK command name (e.g. 'Get-MgUser');
-      with the Microsoft.Entra backend it is translated by the naming rule
-      '-Mg' -> '-Entra' (Get-MgUser -> Get-EntraUser).
-    - The splat is filtered against the resolved command's parameters, so
-      parameter drift between SDK versions degrades gracefully (dropped with
-      a verbose message) instead of erroring.
-    - The command is resolved explicitly within the backend module
-      (Get-Command -Module), so name collisions with IdEntity's own
-      Get-EntraUser (or other modules) can never shadow or be shadowed.
+      with the Microsoft.Entra backend it is translated through the explicit
+      name map in Get-IdEntityEntraCommandMap (Get-MgUser -> Get-EntraUser,
+      including any required parameter renames such as
+      DirectoryObjectId -> MemberId). Unknown Entra command names fail with
+      IdEntityEntraCommandNotFound.
+    - The command is resolved with Resolve-IdEntityEntraCommand across
+      submodule installs (Microsoft.Graph.* / Microsoft.Entra.*), so name
+      collisions with IdEntity's own Get-EntraUser (or other modules) can
+      never shadow or be shadowed.
+    - The splat is filtered against the resolved command's parameters and
+      aliases. A parameter that constrains the query (Filter, Search,
+      SearchString, ConsistencyLevel) is never dropped silently - a backend
+      that does not accept it fails with IdEntityEntraParameterUnsupported
+      instead of running an unfiltered query. Other parameters the SDK does
+      not accept are dropped with a warning (SEC-05).
 
     This function is the mock seam for the domain-free unit tests.
 #>
@@ -29,27 +36,55 @@ function Invoke-IdEntityEntraCommand {
     )
     process {
         $backend = Get-IdEntityEntraBackend -Import
-        $backendCommand = $Command
-        if ($backend.Type -eq 'Entra') {
-            $backendCommand = $Command -replace '-Mg', '-Entra'
+        $resolution = Resolve-IdEntityEntraCommand -Command $Command -Backend $backend
+        if (-not $resolution) {
+            throw (ConvertTo-IdEntityErrorRecord -Message ("The backend module '{0}' does not expose the command '{1}' (requested as '{2}'). Its SDK version may not support this operation - check Get-Command -Module {0} or update the module." -f $backend.ModuleName, $Command, $Command) -ErrorId 'IdEntityEntraCommandNotFound' -Category ObjectNotFound -TargetObject $Command)
         }
-        $resolved = Get-Command -Name $backendCommand -Module $backend.ModuleName -ErrorAction SilentlyContinue
-        if (-not $resolved) {
-            throw (ConvertTo-IdEntityErrorRecord -Message ("The backend module '{0}' does not expose the command '{1}' (requested as '{2}'). Its SDK version may not support this operation - check Get-Command -Module {0} or update the module." -f $backend.ModuleName, $backendCommand, $Command) -ErrorId 'IdEntityEntraCommandNotFound' -Category ObjectNotFound -TargetObject $Command)
+        $resolved = $resolution.Command
+        $backendCommand = $resolution.Name
+        $parameterMap = $resolution.ParameterMap
+        $constrainingParameters = @('Filter', 'Search', 'SearchString', 'ConsistencyLevel')
+
+        # Resolve a splat key against the command's parameter names and aliases.
+        $resolveParameterName = {
+            param([string]$Name)
+            if ($resolved.Parameters.ContainsKey($Name)) {
+                return $Name
+            }
+            foreach ($parameter in $resolved.Parameters.Values) {
+                if (@($parameter.Aliases) -contains $Name) {
+                    return $Name
+                }
+            }
+            return $null
         }
 
-        # Adapt the splat: keep only parameters the resolved command accepts.
+        # Apply the name map, then adapt the splat: keep only parameters the
+        # resolved command accepts (by name or alias).
         $splat = @{}
         foreach ($key in @($Parameters.Keys)) {
-            if ($resolved.Parameters.ContainsKey([string]$key)) {
-                $splat[$key] = $Parameters[$key]
+            $requestedKey = [string]$key
+            $mappedKey = $requestedKey
+            if ($parameterMap.ContainsKey($requestedKey)) {
+                $mappedKey = [string]$parameterMap[$requestedKey]
+                if ($mappedKey -eq '') {
+                    # Graph-only concept with no Entra equivalent (dropped by
+                    # the explicit name map, not an SDK drift drop).
+                    continue
+                }
             }
-            else {
-                # SEC-05: a dropped parameter can silently change what the
-                # operation did (e.g. a renamed PasswordProfile after SDK
-                # drift) - surface it in default output, not just verbose.
-                Write-Warning ("Parameter '-{0}' is not accepted by '{1}'; the operation ran without it (SDK version difference)." -f $key, $backendCommand)
+            $boundKey = & $resolveParameterName $mappedKey
+            if ($boundKey) {
+                $splat[$boundKey] = $Parameters[$key]
+                continue
             }
+            if ($constrainingParameters -contains $requestedKey -or $constrainingParameters -contains $mappedKey) {
+                throw (ConvertTo-IdEntityErrorRecord -Message ("The backend command '{0}' does not accept the query parameter '-{1}'; refusing to run the operation without it (SDK version difference)." -f $backendCommand, $requestedKey) -ErrorId 'IdEntityEntraParameterUnsupported' -Category InvalidArgument -TargetObject $requestedKey)
+            }
+            # SEC-05: a dropped parameter can silently change what the
+            # operation did (e.g. a renamed PasswordProfile after SDK
+            # drift) - surface it in default output, not just verbose.
+            Write-Warning ("Parameter '-{0}' is not accepted by '{1}'; the operation ran without it (SDK version difference)." -f $requestedKey, $backendCommand)
         }
 
         try {

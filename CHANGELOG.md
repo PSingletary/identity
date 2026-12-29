@@ -7,6 +7,84 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+External-review remediation: twelve findings fixed in AD lookup safety, the
+Entra backend seam, and filter/result-limit handling. No cmdlet was renamed
+or removed; behaviour changes are stricter validation and loud errors where
+the previous code silently fell back. Full contract:
+`agent/REVIEW-FIX-CONTRACT.md`; details in `docs/VALIDATION.md` §3.5.
+
+### Fixed
+
+- **AD-1 — no first-match identity selection.** `Get-IdEntityAdObjectDn` and
+  `Get-AdGroupMember` require exactly one match; several matches throw
+  `IdEntityAmbiguousIdentity` and list the candidate DNs. Destructive
+  cmdlets no longer act on the first of several objects.
+- **AD-2 — DN identities are class-checked.** New objectCategory-aware class
+  filters (`Get-IdEntityObjectClassFilter`, `Test-IdEntityObjectClass`); a
+  bare DN naming an object of another class throws
+  `IdEntityObjectTypeMismatch` (a computer DN is no longer accepted as a
+  user).
+- **AD-3 — real TLS certificate callback.** `New-IdEntityCertificateValidator`
+  now returns a `VerifyServerCertificateCallback` that validates the chain
+  against the given CA (PEM chain or DER, `CustomRootTrust`) and the server
+  hostname (SAN DNS/IP, one-label wildcard, CN fallback, fail-closed); a bad
+  CA file throws `IdEntityCaCertificateNotFound`.
+- **EN-1 — device code is no longer dropped.** `Connect-IdEntityEntra` sends
+  `UseDeviceCode`, binds parameters by name or alias, and throws
+  `IdEntityEntraParameterUnsupported` when an auth-flow parameter cannot
+  bind instead of skipping it with a verbose note.
+- **EN-2 / EN-4 — explicit Graph→Entra command map.** `Get-IdEntityEntraCommandMap`
+  and `Resolve-IdEntityEntraCommand` replace the `-Mg`→`-Entra` regex
+  (`Update-MgUser`→`Set-EntraUser`, `Get-MgAuditLogSignIn`→`Get-EntraAuditSignInLog`,
+  `DirectoryObjectId`→`MemberId`, `Search`→`SearchString`); availability,
+  import and resolution work with submodule-only installs by module-name
+  prefix; dropped filter parameters throw `IdEntityEntraParameterUnsupported`.
+- **EN-3 — `Remove-EntraGroupMember`** now calls the existing
+  `Remove-MgGroupMemberDirectoryObjectByRef`.
+- **EN-5 — `-SearchString` filters on both backends.** Graph gets `Search`
+  (`"displayName:…" OR "userPrincipalName:…" OR "mail:…"`) plus
+  `ConsistencyLevel=eventual`; `Microsoft.Entra` gets `SearchString`.
+  `Get-EntraGroup` / `Get-EntraServicePrincipal` send `Search` instead of a
+  non-existent Graph `SearchString`.
+- **EN-6 — OData string literals are escaped.** `ConvertTo-IdEntityODataEscapedString`
+  doubles `'`; `Get-AdHybridUser` uses it for the interpolated SID/UPN
+  filters.
+- **GEN-1 — `Get-AdUser` no longer returns computers.** `Get-AdUser`,
+  `Get-AdGroup`, `Get-AdComputer` and `Get-AdOrganizationalUnit` AND
+  `(objectCategory=…)` into `-Filter` searches; `Get-AdObject` stays generic.
+- **GEN-2 — strict `-gt` / `-lt` filter comparisons.** `-gt` becomes
+  `(&(attr>=v)(!(attr=v)))`, `-lt` becomes `(&(attr<=v)(!(attr=v)))`;
+  `-ge`/`-le` unchanged.
+- **GEN-3 — `-ResultSetSize` truncates instead of failing.** The LDAP search
+  no longer sets `SearchRequest.SizeLimit`; it stops locally at the limit
+  and writes one warning when more results exist.
+
+### Added
+
+- Regression suites: `tests/Unit/AdSafety.Review.Tests.ps1`,
+  `EntraBackend.Review.Tests.ps1`, `FilterLimit.Review.Tests.ps1`,
+  `RealSdkContract.Tests.ps1`, shared fake builders under `tests/Fakes/`,
+  and fake-conformance tests against the real Graph/Entra cmdlets.
+- CI jobs `sdk-contract` (temporary Microsoft.Graph 2.42.0 / Microsoft.Entra
+  1.3.0 submodule install, runs the unit suite) and `integration-samba`
+  (Samba AD DC + `-Integration`) in `.github/workflows/ci.yml`.
+- `AGENTS.md` — repo guardrails for agents and contributors.
+
+### Changed
+
+- Documentation reconciled with the fixed behaviour and the installed SDK:
+  `research/03-source-entra/discrepancies.md` (dated reconciliation),
+  `docs/entra-scopes.md` (least-privilege rewrite), `docs/AUTH-MATRIX.md`
+  (certificate callback, Entra auth notes), `docs/MIGRATION.md` (dates,
+  hybrid heuristic), `docs/COMPARISON.md`, `docs/VALIDATION.md`,
+  `README.md`, `CONTRIBUTING.md`, and comment-based help for
+  `Connect-IdEntityEntra`, `Get-EntraUser`, `Get-EntraGroup`,
+  `Get-EntraServicePrincipal`, `Remove-EntraGroupMember`,
+  `Get-EntraSignInLog`, `Set-EntraUserPassword`, `Get-AdUser`,
+  `Get-AdGroup`, `Get-AdComputer`, `Get-AdOrganizationalUnit`,
+  `Get-AdGroupMember`, `Get-AdHybridUser`, `New-IdEntityCertificateValidator`
+  and `Invoke-IdEntityLdapSearch`.
+
 ## [0.1.0] - Unreleased
 
 Initial release: complete cross-platform AD (LDAP) CRUD plus the Entra ID

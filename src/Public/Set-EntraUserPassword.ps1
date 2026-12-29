@@ -4,14 +4,17 @@ function Set-EntraUserPassword {
 <#
 .SYNOPSIS
     Resets an Entra ID user password (Update-MgUser -PasswordProfile via the
-    active backend).
+    active backend; Set-EntraUser on the Microsoft.Entra backend).
 
 .DESCRIPTION
-    The new password is written to the Graph passwordProfile over TLS; it
-    is never logged or echoed. Requires application permissions
-    (UserAuthenticationMethod.ReadWrite.All / Directory.AccessAsUser.All
-    depending on the backend session type) - delegated user sessions
-    typically cannot reset other users' passwords.
+    The new password is written to the Graph passwordProfile property over
+    TLS; it is never logged or echoed. The passwordProfile flow needs the
+    User-PasswordProfile.ReadWrite.All permission: delegated writes also need
+    the User Administrator role (Privileged Authentication Administrator for
+    admin targets); app-only writes need the application permission plus at
+    least the User Administrator role. This is not the resetPassword action,
+    which is a separate delegated-only flow (Authentication Administrator /
+    Privileged Authentication Administrator).
 
 .PARAMETER Identity
     The Entra object this command acts on: a user, group, or service
