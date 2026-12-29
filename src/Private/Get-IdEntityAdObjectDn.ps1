@@ -55,7 +55,7 @@ function Get-IdEntityAdObjectDn {
                 $hasClassMetadata = $false
                 $foundClasses = [System.Collections.Generic.List[string]]::new()
                 $entryAttributes = @()
-                if ($null -ne $entry.PSObject.Properties['Attributes']) { $entryAttributes = @($entry.Attributes) }
+                $entryAttributes = @(Get-IdEntityEntryAttributeList -Entry $entry)
                 foreach ($attribute in $entryAttributes) {
                     if ($null -eq $attribute -or $null -eq $attribute.PSObject.Properties['Name']) { continue }
                     $attributeName = [string]$attribute.Name

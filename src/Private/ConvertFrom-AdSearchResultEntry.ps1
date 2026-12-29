@@ -41,7 +41,7 @@ function ConvertFrom-AdSearchResultEntry {
             DistinguishedName = [string]$Entry.DistinguishedName
         }
         $classValues = [System.Collections.Generic.List[string]]::new()
-        foreach ($attribute in $Entry.Attributes) {
+        foreach ($attribute in @(Get-IdEntityEntryAttributeList -Entry $Entry)) {
             $rawValues = $null
             try {
                 $rawValues = @($attribute.GetValues([byte[]]))

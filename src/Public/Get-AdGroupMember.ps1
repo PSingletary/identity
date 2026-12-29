@@ -76,7 +76,7 @@ function Get-AdGroupMember {
         if ($groupPlan.Scope -eq 'Base' -and $groupPlan.Filter -eq '(objectClass=*)') {
             $hasClassMetadata = $false
             $groupEntryAttributes = @()
-            if ($null -ne $groupEntries[0].PSObject.Properties['Attributes']) { $groupEntryAttributes = @($groupEntries[0].Attributes) }
+            $groupEntryAttributes = @(Get-IdEntityEntryAttributeList -Entry $groupEntries[0])
             foreach ($attribute in $groupEntryAttributes) {
                 if ($null -ne $attribute -and $null -ne $attribute.PSObject.Properties['Name'] -and ([string]$attribute.Name -iin @('objectClass', 'objectCategory'))) {
                     $hasClassMetadata = $true

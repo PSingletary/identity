@@ -30,7 +30,7 @@ function Disable-AdAccount {
         $entry = Get-IdEntityAdObjectDn -Session $activeSession -Identity $Identity -ExtraAttributes @('userAccountControl')
         $dn = [string]$entry.DistinguishedName
         $current = 0
-        foreach ($attribute in $entry.Attributes) {
+        foreach ($attribute in @(Get-IdEntityEntryAttributeList -Entry $entry)) {
             if ($attribute.Name -ieq 'userAccountControl') {
                 $current = [int](@($attribute.GetValues([string]))[0])
             }

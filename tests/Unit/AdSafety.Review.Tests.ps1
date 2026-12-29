@@ -469,3 +469,32 @@ Describe 'AD-3 certificate validator callback' {
         @('throw:IdEntityCaCertificateNotFound', 'invoke:False') | Should -Contain $outcome
     }
 }
+
+Describe 'Get-IdEntityEntryAttributeList (real vs fake Attributes shapes)' {
+    It 'reads attribute objects from an IDictionary-shaped Attributes collection' {
+        # A real SearchResultEntry.Attributes is a SearchResultAttributeCollection
+        # (IDictionary); PowerShell hands the collection back as a single object in
+        # foreach / array sub-expressions. A Hashtable models that shape.
+        $attribute = [pscustomobject]@{ Name = 'objectClass'; Values = @('top', 'user') }
+        $entry = [pscustomobject]@{ DistinguishedName = 'CN=x'; Attributes = @{ 'objectclass' = $attribute } }
+        $list = InModuleScope -ModuleName IdEntity -Parameters @{ Entry = $entry } {
+            param($Entry)
+            @(Get-IdEntityEntryAttributeList -Entry $Entry)
+        }
+        $list.Count | Should -Be 1
+        $list[0].Name | Should -Be 'objectClass'
+        $list[0].PSObject.Properties['Values'] | Should -Not -BeNullOrEmpty
+    }
+
+    It 'keeps array-shaped fake Attributes working' {
+        $attribute = New-TestFakeAttribute -Name 'objectCategory' -Values @('CN=Person,CN=Schema')
+        $entry = New-TestFakeEntry -DistinguishedName 'CN=x' -Attributes @($attribute)
+        $list = InModuleScope -ModuleName IdEntity -Parameters @{ Entry = $entry } {
+            param($Entry)
+            @(Get-IdEntityEntryAttributeList -Entry $Entry)
+        }
+        @($list).Count | Should -Be 1
+        $list[0].Name | Should -Be 'objectCategory'
+        $list[0].PSObject.Methods['GetValues'] | Should -Not -BeNullOrEmpty
+    }
+}

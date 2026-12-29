@@ -26,7 +26,7 @@ function Test-IdEntityObjectClass {
         $objectCategoryValues = [System.Collections.Generic.List[string]]::new()
         $attributes = @()
         if ($null -ne $Entry -and $null -ne $Entry.PSObject.Properties['Attributes']) {
-            $attributes = @($Entry.Attributes)
+            $attributes = @(Get-IdEntityEntryAttributeList -Entry $Entry)
         }
         foreach ($attribute in $attributes) {
             if ($null -eq $attribute -or $null -eq $attribute.PSObject.Properties['Name']) { continue }

@@ -23,7 +23,7 @@ function Get-IdEntityDefaultNamingContext {
         }
         $entry = $entries[0]
         $value = $null
-        foreach ($attribute in $entry.Attributes) {
+        foreach ($attribute in @(Get-IdEntityEntryAttributeList -Entry $entry)) {
             if ($attribute.Name -eq 'defaultNamingContext') {
                 $value = @($attribute.GetValues([string]))[0]
                 break
