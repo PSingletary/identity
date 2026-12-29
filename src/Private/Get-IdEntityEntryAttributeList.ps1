@@ -18,7 +18,7 @@ function Get-IdEntityEntryAttributeList {
     to an array of attribute objects.
 #>
     [CmdletBinding()]
-    [OutputType([object[]])]
+    [OutputType([array])]
     param(
         [Parameter(Mandatory)]
         [object]$Entry
