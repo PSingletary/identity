@@ -6,18 +6,23 @@ services:
     image: nowsci/samba-domain:latest
     container_name: idententity-samba-dc
     environment:
-      DOMAIN: CORP
+      # The image derives the NetBIOS name from the first label of DOMAIN and
+      # the AD realm from the whole value (realm CORP.EXAMPLE.COM, short CORP).
+      # DOMAIN: CORP alone makes realm == short name and samba-tool provision
+      # refuses with "Realm must not be equal to short domain name".
+      DOMAIN: corp.example.com
       DOMAINPASS: P@ssw0rd-lab!
-      DNS: true
-      DNS_FORWARDER: "8.8.8.8"
-      NBT: false
+      DNSFORWARDER: "8.8.8.8"
     ports:
-      - "53:53/udp"
-      - "88:88"          # Kerberos
-      - "389:389"        # LDAP (plaintext + StartTLS)
-      - "636:636"        # LDAPS
-      - "464:464"
-      - "135:135"
+      # Loopback-only: a host DNS stub bound on another loopback address
+      # (systemd-resolved uses 127.0.0.53 / 127.0.0.100) must not collide with
+      # the 0.0.0.0 wildcard bind.
+      - "127.0.0.1:53:53/udp"
+      - "127.0.0.1:88:88"          # Kerberos
+      - "127.0.0.1:389:389"        # LDAP (plaintext + StartTLS)
+      - "127.0.0.1:636:636"        # LDAPS
+      - "127.0.0.1:464:464"
+      - "127.0.0.1:135:135"
     cap_add:
       - SYS_ADMIN
     tmpfs:
