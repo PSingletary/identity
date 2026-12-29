@@ -84,6 +84,15 @@ wildcard, CN fallback; fail-closed):
 sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ca.pem
 ```
 
+Platform/test coverage: the certificate callback is Windows-only at runtime
+(Unix uses the system trust store). Its unit tests in
+`tests/Unit/AdSafety.Review.Tests.ps1` generate certificates in-process and
+invoke the `(LdapConnection, X509Certificate)` delegate directly on every OS,
+including the `windows-latest` CI job; they cover untrusted chains, hostname
+mismatch, SAN match, wildcard/IP SANs, CN fallback, and fail-closed behaviour
+without opening a live LDAPS connection. The `integration-samba` job covers
+only the Linux system-trust path (see `tests/Integration/README.md`).
+
 ### (c) Client certificate / SASL EXTERNAL (Windows)
 
 ```powershell

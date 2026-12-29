@@ -143,6 +143,7 @@ jobs:
   integration-samba:
     name: integration-samba (ubuntu-latest)
     runs-on: ubuntu-latest
+    needs: [test, sdk-contract]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (SEC-02: SHA-pinned)
 
@@ -165,6 +166,15 @@ jobs:
           # SEC-03: exact pins.
           Install-Module Pester -RequiredVersion 5.9.2 -Force -SkipPublisherCheck -Scope CurrentUser
           Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
+
+      - name: Generate disposable lab password
+        shell: bash
+        run: |
+          # Per-run random lab-only credential: no literal in ci.yml, masked in
+          # logs, exported to subsequent steps (docker compose + the test run).
+          password="Lab-$(openssl rand -hex 12)-Aa1!"
+          echo "::add-mask::$password"
+          echo "IDENTITY_TEST_PASSWORD=$password" >> "$GITHUB_ENV"
 
       - name: Start Samba AD DC
         shell: bash
@@ -218,7 +228,6 @@ jobs:
         env:
           IDENTITY_TEST_DC: DC01.corp.example.com
           IDENTITY_TEST_USER: 'CORP\Administrator'
-          IDENTITY_TEST_PASSWORD: 'P@ssw0rd-lab!'
           IDENTITY_TEST_LDAPS_TRUSTED: '1'
         run: ./tests/run-tests.ps1 -Integration
 

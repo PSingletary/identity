@@ -1,6 +1,8 @@
 # Throwaway Samba AD DC for the IdEntity integration tests.
-# Realm: corp.example.com  Admin: CORP\Administrator / P@ssw0rd-lab!
-# See tests/Integration/README.md before using.
+# Realm: corp.example.com  Admin: CORP\Administrator
+# CI generates a random per-run password into IDENTITY_TEST_PASSWORD; the
+# local fallback below is a disposable lab-only credential - see
+# tests/Integration/README.md before using.
 services:
   samba-dc:
     image: nowsci/samba-domain:latest
@@ -11,7 +13,7 @@ services:
       # DOMAIN: CORP alone makes realm == short name and samba-tool provision
       # refuses with "Realm must not be equal to short domain name".
       DOMAIN: corp.example.com
-      DOMAINPASS: P@ssw0rd-lab!
+      DOMAINPASS: ${IDENTITY_TEST_PASSWORD:-P@ssw0rd-lab!}
       DNSFORWARDER: "8.8.8.8"
     ports:
       # Loopback-only: a host DNS stub bound on another loopback address
