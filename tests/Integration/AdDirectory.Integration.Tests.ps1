@@ -36,7 +36,12 @@ BeforeAll {
 
 Describe 'AdDirectory integration against Samba AD DC' -Tag 'Integration' {
     BeforeAll {
-        if (-not $skipAllIntegration) {
+        # Recompute here: Pester runs container BeforeAll in its own scope, so the
+        # file-level $skipAllIntegration (used only for -Skip: at discovery) is
+        # not visible inside this block.
+        $skipIntegrationHere = (-not $env:IDENTITY_TEST_DC) -or (-not $env:IDENTITY_TEST_USER) -or (-not $env:IDENTITY_TEST_PASSWORD)
+        $skipLdapsIntegrationHere = $IsLinux -and ($env:IDENTITY_TEST_LDAPS_TRUSTED -ne '1')
+        if (-not ($skipIntegrationHere -or $skipLdapsIntegrationHere)) {
             $script:credential = [pscredential]::new($script:user, (ConvertTo-SecureString $script:password -AsPlainText -Force))
             # A unique suffix keeps objects from colliding between runs.
             $script:suffix = (Get-Date -Format 'HHmmss')
