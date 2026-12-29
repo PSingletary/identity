@@ -25,7 +25,8 @@ if (-not $skipIntegration -and $skipLdapsIntegration) {
 }
 
 BeforeAll {
-    $moduleManifest = Join-Path -Path (Split-Path -Path (Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent) -Parent) -ChildPath 'src/IdEntity.psd1'
+    $repoRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
+    $moduleManifest = Join-Path -Path $repoRoot -ChildPath 'src/IdEntity.psd1'
     Import-Module $moduleManifest -Force -ErrorAction Stop
 
     $script:dc = $env:IDENTITY_TEST_DC
